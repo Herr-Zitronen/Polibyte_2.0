@@ -230,7 +230,7 @@
 }
 
 .pb-rowcard:has(.pb-row.sel) {
-  background: rgba(242, 244, 250, 0.1);
+  background: linear-gradient(160deg, #1d2f92, #142063);
 }
 
 /* Fila: botón nativo (teclado gratis). */

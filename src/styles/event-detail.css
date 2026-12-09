@@ -168,10 +168,6 @@
   margin-top: 0;
 }
 
-.pb-dfacts {
-  background: rgba(12, 22, 80, 0.35);
-}
-
 .pb-dfacts dl {
   position: relative;
   z-index: 1;
@@ -271,10 +267,6 @@
 .pb-dreg {
   padding-top: 120px;
   padding-bottom: 140px;
-}
-
-.pb-dreg__panel {
-  background: rgba(12, 22, 80, 0.28);
 }
 
 .pb-dreg__body {

@@ -6,7 +6,7 @@
 .pb-join-h1 { margin: 0; font-weight: 800; font-size: var(--pb-fs-page); letter-spacing: -0.075em; line-height: 0.94; }
 .pb-join-lead { margin: 0; max-width: 600px; font-size: 18px; line-height: 1.6; }
 
-.pb-join-form { margin-top: 72px; background: rgba(12, 22, 80, 0.32); }
+.pb-join-form { margin-top: 72px; }
 .pb-join-form__grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
 .pb-join-form__grid > div { padding: 44px; }
 .pb-join-form__cta {
