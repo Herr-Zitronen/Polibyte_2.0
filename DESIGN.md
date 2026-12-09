@@ -40,7 +40,7 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 
 Líneas sobre oscuro: `rgba(242,244,250,.25)` (separadores), `.45` (marcos), `.6`–`.7` (líneas principales).
 
-**Reglas del acento celeste:** solo en el indicador de píxel, la etiqueta "Próximo", la barra del evento seleccionado, el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
+**Reglas del acento celeste:** solo en el indicador de píxel, la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
 
 ### 2.2 Tipografía
 
@@ -113,7 +113,7 @@ Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únet
 
 ### 3.6 Filas de eventos
 
-La fila seleccionada es un poco más clara, con barra izquierda celeste de 3px y brillo superior de 1px. Sin luz que siga al cursor.
+La fila seleccionada es un poco más clara, con brillo superior de 1px y sin barra en el borde. Sin luz que siga al cursor.
 
 ### 3.7 Franja de píxeles (divisor de secciones)
 

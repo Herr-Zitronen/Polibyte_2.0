@@ -283,25 +283,7 @@
   }
 }
 
-/* Seleccionada: barra amarilla de 3px, brillo superior de 1px. */
-.pb-row::after {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--pb-accent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.pb-row.sel::after {
-  opacity: 1;
-}
-
+/* Seleccionada: un poco más clara y con brillo superior de 1px; sin barra en el borde. */
 .pb-row.sel {
   box-shadow: inset 0 1px 0 rgba(242, 244, 250, 0.35);
 }
@@ -440,7 +422,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .pb-row::before,
-  .pb-row::after,
   .pb-row .pb-name {
     animation: none !important;
     transition: none !important;
