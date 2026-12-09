@@ -28,7 +28,7 @@
   background: currentColor;
 }
 
-/* WOR-200: dos filas de píxeles. Quieto por defecto; en un panel se arma una sola vez al entrar. */
+/* WOR-200: dos filas de píxeles que se arman y se desarman en bucle, en su sitio (solo transform y opacity). */
 .pb-dot {
   --pb-dot-color: var(--pb-accent);
   position: relative;
@@ -45,6 +45,7 @@
   width: 100%;
   height: 50%;
   background: var(--pb-dot-color);
+  animation: pb-armA 3.2s steps(4) infinite;
 }
 
 .pb-dot::before {
@@ -55,20 +56,26 @@
   bottom: 0;
 }
 
-[data-fx].is-in .pb-dot::before,
-[data-fx].is-in .pb-dot::after {
-  animation: pb-pix 0.45s steps(3) both;
+.pb-dot::after {
+  animation-name: pb-armB;
 }
 
-[data-fx].is-in .pb-dot::before {
-  animation-delay: 0.25s;
+/* Fuera de pantalla no gasta cuadros. */
+[data-fx].is-off .pb-dot::before,
+[data-fx].is-off .pb-dot::after {
+  animation-play-state: paused;
 }
 
-@keyframes pb-pix {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
+@keyframes pb-armA {
+  0% { opacity: 0; transform: translateY(-10px); }
+  22%, 66% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: translateY(-10px); }
+}
+
+@keyframes pb-armB {
+  0% { opacity: 0; transform: translateY(10px); }
+  22%, 66% { opacity: 1; transform: none; }
+  88%, 100% { opacity: 0; transform: translateY(10px); }
 }
 
 /* Estado: el texto siempre centrado; el punto va fuera del flujo y no lo empuja. */
@@ -125,8 +132,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  [data-fx].is-in .pb-dot::before,
-  [data-fx].is-in .pb-dot::after {
+  .pb-dot::before,
+  .pb-dot::after {
     animation: none;
   }
 }
