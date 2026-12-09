@@ -19,3 +19,7 @@ describe('WOR-200 · radios', () => {
     expect(loose).toEqual([]);
   });
 });
+
+it('las pestañas redondean solo sus extremos', () => {
+  expect(read('tabs.css')).toMatch(/\.pb-tab:first-child \{[^}]*var\(--pb-r-control\)/);
+});
