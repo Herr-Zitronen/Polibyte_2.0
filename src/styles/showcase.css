@@ -189,7 +189,7 @@
 }
 
 .pb-phone .pb-shot {
-  border-radius: 18px;
+  border-radius: 17px; /* 26 − (1.5 + 8) */
 }
 
 .pb-swap {

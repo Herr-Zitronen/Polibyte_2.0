@@ -40,6 +40,9 @@
   --pb-gutter: 32px;
   --pb-section-y: 116px;
 
+  /* §3 Radios (WOR-200). Concéntricos: interior = exterior − (borde + padding). */
+  --pb-r-control: 8px;
+
   /* §4 Curvas */
   --pb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --pb-ease-stroke: cubic-bezier(0.7, 0, 0.2, 1);
