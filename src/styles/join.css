@@ -39,7 +39,8 @@
   .pb-join-form__grid > div { padding: 28px 20px; }
   .pb-join-form__cta { border-left: 0; border-top: 1px solid rgba(242, 244, 250, 0.28); }
   .pb-join-steps__grid { grid-template-columns: minmax(0, 1fr); gap: 32px; }
-  .pb-step { grid-template-columns: 56px minmax(0, 1fr); gap: 8px; }
+  .pb-step { grid-template-columns: auto minmax(0, 1fr); gap: 12px; }
+  .pb-stepn { font-size: 24px; }
   .pb-step > .pb-stepn { padding-left: 13px; }
   .pb-step > div { padding-right: 13px; }
 }
