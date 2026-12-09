@@ -15,3 +15,7 @@ describe('WOR-200 · scroll', () => {
 it('la fila seleccionada ya no tiene barrido infinito', () => {
   expect(read('styles/upcoming.css')).not.toMatch(/pb-row-sweep/);
 });
+
+it('Lenis responde antes que por defecto (lerp 0.14)', () => {
+  expect(read('scripts/lenis.ts')).toMatch(/lerp: 0\.14/);
+});

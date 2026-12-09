@@ -21,7 +21,7 @@ async function start(): Promise<void> {
   const { default: LenisCtor } = await import('lenis');
   // rAF propio en vez de autoRaf: se puede pausar sin lenis.stop(), que pone overflow: clip en <html>
   // (quitaría la barra de scroll justo antes de capturar la página saliente y la haría saltar).
-  const lenis = new LenisCtor({ autoRaf: false, anchors: true });
+  const lenis = new LenisCtor({ autoRaf: false, anchors: true, lerp: 0.14 });
   host.lenis = lenis;
   const loop = createOnDemandLoop({
     step: (t) => lenis.raf(t),
