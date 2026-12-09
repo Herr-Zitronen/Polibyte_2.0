@@ -173,7 +173,7 @@ Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 | Cubo iso del calendario gira | Scroll | línea de tiempo `--pb-cal` de `.pb-calgrid` (`view-timeline-name`), rango `cover 0% → 100%`; `rotateY` de −62° a −12°, pose media (−37°) sin soporte o con movimiento reducido |
 | Indicador de píxel se arma una vez (no late); celdas de progreso se llenan; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; sin parpadeos infinitos en el indicador |
 | "soft" + "ware" se unen | Scroll | `view()`, rango `cover 0% → 40%` |
-| Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 24%` |
+| Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 16%`, sube 24px (WOR-200) |
 | Scroll con inercia | Rueda | **Lenis** en escritorio (no se carga en táctiles ni con movimiento reducido: ahí el scroll es nativo); se pausa al salir de la página. Su rAF solo corre mientras hay movimiento (`createOnDemandLoop`). Lenis también suaviza los saltos a anclas: `global.css` no pone `scroll-behavior: smooth` |
 
 Curvas: `cubic-bezier(.16,1,.3,1)` (entrada suave), `cubic-bezier(.7,0,.2,1)` (trazos). Pixel art: `steps()`.

@@ -43,12 +43,12 @@
   [data-reveal] {
     animation: pb-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 24%;
+    animation-range: entry 0% cover 16%;
   }
 }
 
 @keyframes pb-reveal {
-  from { opacity: 0; transform: translateY(70px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
 }
 
