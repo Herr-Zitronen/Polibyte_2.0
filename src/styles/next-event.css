@@ -265,6 +265,23 @@
   }
 }
 
+/* Sin fecha: la misma tarjeta, con la cuenta en guiones. */
+.pb-tbd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 40px 44px;
+}
+
+.pb-tbd-count {
+  margin: 0;
+  font-family: var(--pb-font-pixel);
+  font-size: clamp(32px, 6vw, 56px);
+  letter-spacing: 0.1em;
+  color: var(--pb-muted-dark);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pb-sep,
   .pb-cursor,

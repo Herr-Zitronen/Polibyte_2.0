@@ -109,6 +109,29 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
   )
 }
 
+{
+  !event && (
+    <div class="pb-container pb-next-wrap">
+      <Card nodes id="proximo" class="pb-panel pb-panel--tbd">
+        <div class="pb-tbd">
+          <span class="pb-plabel">
+            <span class="pb-dot" aria-hidden="true" />
+            Próximo evento
+          </span>
+          <p class="pb-tbd-count" aria-hidden="true">-- : -- : --</p>
+          <h2 class="pb-pname">Fecha por confirmar</h2>
+          <p class="pb-reg">Aún no hay un evento con fecha. Únete al club y te avisamos cuando se abra la siguiente convocatoria.</p>
+          <div class="pb-actions">
+            <Button variant="primary" href="/unirme/">
+              Unirme al club
+            </Button>
+          </div>
+        </div>
+      </Card>
+    </div>
+  )
+}
+
 <script>
   import { initCountdown } from '../../scripts/countdown';
   initCountdown();
