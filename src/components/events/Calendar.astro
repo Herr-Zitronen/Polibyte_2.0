@@ -3,8 +3,7 @@
 // la isla calendar-filter.ts solo oculta filas. Sin JS se ven todas.
 import type { CalendarRow } from '../../lib/filter';
 import Button from '../Button.astro';
-import FrameCrosses from '../FrameCrosses.astro';
-import LiveLine from '../LiveLine.astro';
+import Card from '../Card.astro';
 import Status from '../Status.astro';
 import '../../styles/fx.css';
 import '../../styles/tabs.css';
@@ -46,8 +45,6 @@ const filters = [
       }
     </div>
     <div class="pb-calendar__list">
-      <LiveLine style="left: 0; right: 0; top: -1px" />
-      <FrameCrosses />
       {
         empty && (
           <div class="pb-cal-none" data-none>
@@ -58,7 +55,7 @@ const filters = [
       }
       <ul hidden={empty}>
         {rows.map((r) => (
-          <li class="pb-urow" data-type={r.type}>
+          <Card as="li" nodes class="pb-urow" data-type={r.type}>
             <div class="pb-urow__date">
               <span class="pb-uday">{r.day}</span>
               <span class="pb-umonth">{r.month}</span>
@@ -72,7 +69,7 @@ const filters = [
             <span class="pb-ulink">
               <Button variant="secondary" size="sm" href={`/eventos/${r.id}/`}>Ver detalles</Button>
             </span>
-          </li>
+          </Card>
         ))}
       </ul>
       <p class="pb-cal-empty" data-empty hidden>No hay eventos de este tipo por ahora.{hasArchive && ' Revisa el archivo más abajo.'}</p>

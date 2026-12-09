@@ -1,0 +1,21 @@
+// WOR-200 ronda 3 · Zonas blancas con profundidad: tarjetas blancas con sombra en dos capas y nodos.
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+
+const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
+
+describe('zonas blancas', () => {
+  it('la tarjeta sobre claro es blanca con sombra en dos capas', () => {
+    const c = read('styles/card.css');
+    expect(c).toMatch(/:where\(\.pb-on-light \.pb-card\) \{[^}]*background: #ffffff[^}]*box-shadow:[^;]*,[^;]*;/);
+  });
+  it('Qué hacemos, Pasos y Docente usan tarjetas con nodos', () => {
+    expect(read('components/home/WhatWeDo.astro')).toMatch(/<Card nodes class="pb-qitem"/);
+    expect(read('components/home/WhatWeDo.astro')).toMatch(/class="pb-wwd pb-on-light"/);
+    expect(read('components/join/JoinSteps.astro')).toMatch(/<Card as="li" nodes class="pb-step"/);
+    expect(read('components/team/Tutor.astro')).toMatch(/<Card nodes class="pb-tutor"/);
+  });
+  it('el calendario del archivo también va en tarjetas', () => {
+    expect(read('components/events/Calendar.astro')).toMatch(/<Card /);
+  });
+});
