@@ -96,20 +96,16 @@
 
 .pb-qgrid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 32px;
-  padding: 72px 0 128px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 32px 48px;
+  padding: 64px 0 120px;
   border-top: 1px solid rgb(19 32 90 / 0.35);
 }
 
-/* Tarjeta de contenido: aire propio (la Card base solo trae 6 px), mismo alto en la fila y texto alineado a la izquierda. */
 .pb-qitem {
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
-  gap: 16px;
-  min-width: 0;
-  padding: 32px 32px 36px;
+  gap: 10px;
 }
 
 .pb-qitem p {
@@ -188,19 +184,6 @@
 
   .pb-qright {
     padding: 0 0 40px;
-  }
-}
-
-/* Tres columnas hasta 960; debajo, una sola (punto de quiebre explícito). */
-@media (max-width: 960px) {
-  .pb-qgrid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
-    padding: 48px 0 96px;
-  }
-
-  .pb-qitem {
-    padding: 28px 24px 30px;
   }
 }
 
