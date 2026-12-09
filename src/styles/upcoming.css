@@ -281,7 +281,7 @@
   }
 }
 
-/* Seleccionada: barra amarilla de 3px, brillo superior de 1px y barrido tenue cada 7s. */
+/* Seleccionada: barra amarilla de 3px, brillo superior de 1px. */
 .pb-row::after {
   content: '';
   position: absolute;
@@ -302,25 +302,6 @@
 
 .pb-row.sel {
   box-shadow: inset 0 1px 0 rgba(242, 244, 250, 0.35);
-}
-
-.pb-row.sel .pb-glow::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(123, 227, 164, 0), rgba(123, 227, 164, 0.1), rgba(123, 227, 164, 0));
-  transform: translateX(-100%);
-  animation: pb-row-sweep 7s cubic-bezier(0.45, 0, 0.2, 1) 1s infinite;
-}
-
-@keyframes pb-row-sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  30%,
-  100% {
-    transform: translateX(100%);
-  }
 }
 
 .pb-row:focus-visible {
@@ -456,8 +437,7 @@
 @media (prefers-reduced-motion: reduce) {
   .pb-row::before,
   .pb-row::after,
-  .pb-row .pb-name,
-  .pb-row.sel .pb-glow::before {
+  .pb-row .pb-name {
     animation: none !important;
     transition: none !important;
   }

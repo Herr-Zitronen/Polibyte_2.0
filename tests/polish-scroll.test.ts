@@ -11,3 +11,7 @@ describe('WOR-200 · scroll', () => {
     expect(css).toMatch(/from \{ opacity: 0; transform: translateY\(24px\); \}/);
   });
 });
+
+it('la fila seleccionada ya no tiene barrido infinito', () => {
+  expect(read('styles/upcoming.css')).not.toMatch(/pb-row-sweep/);
+});

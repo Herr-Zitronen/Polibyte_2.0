@@ -114,7 +114,7 @@ Próximo evento, proyecto destacado, datos clave, formulario de ingreso, cuadro 
 
 ### 3.6 Filas de eventos
 
-Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con barra izquierda verde de 3px, brillo superior de 1px y un barrido de luz verde tenue cada 7s.
+Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con barra izquierda verde de 3px y brillo superior de 1px.
 
 ### 3.7 Franja de píxeles (divisor de secciones)
 
