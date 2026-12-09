@@ -4,12 +4,13 @@
   align-items: center;
   padding: 9px 14px;
   border: 1px solid currentColor;
+  border-radius: var(--pb-r-control);
   font-size: 13px;
   line-height: 1;
 }
 
 .pb-tag.pill {
-  border-radius: 999px;
+  border-radius: var(--pb-r-control);
   padding: 9px 16px;
 }
 
@@ -79,7 +80,7 @@
   min-width: 136px;
   padding: 9px 26px;
   border: 1px solid currentColor;
-  border-radius: 999px;
+  border-radius: var(--pb-r-control);
   font-size: 13px;
   line-height: 1;
   text-align: center;

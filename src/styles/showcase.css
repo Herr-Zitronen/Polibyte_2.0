@@ -266,6 +266,7 @@
 .pb-tech {
   padding: 7px 12px;
   border: 1px solid rgba(242, 244, 250, 0.4);
+  border-radius: var(--pb-r-control);
   font-size: 12px;
 }
 
