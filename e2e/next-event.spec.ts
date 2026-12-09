@@ -26,7 +26,7 @@ test('40 celdas y la actual en el acento', async ({ page }) => {
   await expect(cells).toHaveCount(40);
   const now = page.locator('#proximo .pb-cell.now');
   await expect(now).toHaveCount(1);
-  await expect(now).toHaveCSS('background-color', 'rgb(123, 227, 164)');
+  await expect(now).toHaveCSS('background-color', 'rgb(143, 211, 255)');
 });
 
 test('sin próximo evento el panel no está en el DOM', async ({ page }) => {
