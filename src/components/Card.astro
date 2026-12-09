@@ -1,0 +1,16 @@
+---
+// WOR-200 · Tarjeta del sitio: borde suave, radio exterior 20 px y 8 px hasta el contenido interior (12 px).
+import type { HTMLAttributes } from 'astro/types';
+import '../styles/card.css';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'article' | 'li';
+  /** La destacada se eleva un poco sobre las demás. */
+  active?: boolean;
+  [key: `data-${string}`]: unknown;
+}
+
+const { as: Tag = 'div', active = false, class: cls, ...rest } = Astro.props;
+---
+
+<Tag class:list={['pb-card', active && 'is-active', cls]} {...rest}><slot /></Tag>

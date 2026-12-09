@@ -78,6 +78,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 ### 3.1 Botones (solo dos)
 
 - **Radios (WOR-200, HIG):** concéntricos — radio interior = exterior − (borde + padding). Controles: `--pb-r-control` (8px). Líneas, cruces, paneles y etiquetas siguen rectos.
+- **Tarjeta** (`Card.astro`): borde tenue `--pb-card-line` (10 %), radio 20px, 7px de padding, interior 12px (concéntrico). La activa se aclara. Esquina continua (`corner-shape`) donde hay soporte. Usos: pasos de Unirme y vitrina.
 - **Primario** (`.pb-b1`): marco de 1px `rgba(242,244,250,.7)`, radio 8px (`--pb-r-control`), padding 4px; dentro, caja blanca `#FFFFFF` con texto `#1A2C78`, radio 3px (concéntrico: 8 − 1 − 4), padding 14px 22px, 15px/500. Hover: la caja sube 2px.
 - **Secundario** (`.pb-b2`): contorno de 1px, radio 8px, padding 18px 26px (misma altura total que el primario). Hover: fondo blanco, texto azul.
 - Tamaño pequeño `.sm` para barra y listas.
