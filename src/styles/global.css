@@ -61,17 +61,18 @@ p:not(.pb-h1) {
   color: var(--pb-ink);
 }
 
-/* WOR-200: matriz de puntos estática que nace de la esquina superior derecha y se desvanece en rectángulo
-   (mismo criterio que los puntos del hero: nada circular). Decorativa. */
+/* WOR-200: contorno punteado de esquina muy redondeada que se sale del cuadro por la derecha y se desvanece
+   hacia el contenido. Estático y decorativo; el padre lo recorta (overflow: clip). */
 .pb-dots {
   position: absolute;
-  inset: 0;
+  top: 0;
+  right: 0;
+  width: min(56vw, 760px);
+  height: 460px;
   pointer-events: none;
-  background: radial-gradient(circle, rgba(242, 244, 250, 0.28) 1px, transparent 1.6px) 0 0 / 14px 14px;
-  -webkit-mask-image: linear-gradient(to left, #000, transparent min(44vw, 640px)), linear-gradient(to bottom, #000, transparent 460px);
-  mask-image: linear-gradient(to left, #000, transparent min(44vw, 640px)), linear-gradient(to bottom, #000, transparent 460px);
-  -webkit-mask-composite: source-in;
-  mask-composite: intersect;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 460'%3E%3Crect x='150' y='-160' width='800' height='560' rx='150' fill='none' stroke='%23F2F4FA' stroke-opacity='.55' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='0 10'/%3E%3Crect x='110' y='-200' width='880' height='640' rx='190' fill='none' stroke='%23F2F4FA' stroke-opacity='.3' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='0 8'/%3E%3C/svg%3E") right top / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent);
+  mask-image: linear-gradient(to left, #000 55%, transparent);
 }
 
 .pb-sr-only {
