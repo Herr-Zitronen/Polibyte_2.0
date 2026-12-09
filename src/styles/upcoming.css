@@ -434,6 +434,13 @@
   }
 }
 
+/* WOR-200: un solo punto de atención; los siguientes eventos van en contorno. */
+.pb-row ~ .pb-row .pb-st--upcoming {
+  border-color: var(--pb-line-frame);
+  background: transparent;
+  color: var(--pb-white);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pb-row::before,
   .pb-row::after,

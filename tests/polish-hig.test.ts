@@ -26,3 +26,7 @@ it('la columna de estado de las filas de Inicio admite "Por confirmar"', () => {
   expect(css).not.toMatch(/grid-template-columns:[^;]*136px/);
   expect(css).toMatch(/grid-template-columns: 44px minmax\(0, 1fr\) 128px 160px;/);
 });
+
+it('solo el primer evento lleva la pastilla rellena', () => {
+  expect(read('upcoming.css')).toMatch(/\.pb-row ~ \.pb-row \.pb-st--upcoming \{[^}]*background: transparent/);
+});
