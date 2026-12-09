@@ -1,9 +1,9 @@
-/* WOR-200 · Tarjeta. Concéntrica: radio interior = exterior − (borde 1 + padding 7). */
+/* WOR-200 · Tarjeta. Concéntrica: radio interior = exterior − (borde 1 + padding 6). */
 .pb-card {
-  --pb-r-inner: calc(var(--pb-r-card) - 8px);
+  --pb-r-inner: calc(var(--pb-r-card) - 7px);
   border: 1px solid var(--pb-card-line);
   border-radius: var(--pb-r-card);
-  padding: 7px;
+  padding: 6px;
   background: rgba(242, 244, 250, 0.04);
 }
 
@@ -21,15 +21,3 @@
   box-shadow: 0 16px 40px -24px rgba(19, 32, 90, 0.35);
 }
 
-/* Esquina continua (como en Apple) donde el navegador la soporta; el radio crece para verse igual. */
-@supports (corner-shape: squircle) {
-  .pb-card {
-    --pb-r-card: 28px;
-    corner-shape: squircle;
-  }
-
-  /* El marco interior sigue la misma curva que la tarjeta. */
-  .pb-card .pb-browser {
-    corner-shape: squircle;
-  }
-}
