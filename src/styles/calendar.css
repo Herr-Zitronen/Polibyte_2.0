@@ -174,3 +174,7 @@
   line-height: 1.08;
 }
 
+/* WOR-200: marco de líneas con cruces en las cuatro esquinas. */
+.pb-calendar__list {
+  border-bottom: 1px solid #13205a;
+}

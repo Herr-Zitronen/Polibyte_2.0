@@ -353,6 +353,17 @@
   }
 }
 
+/* WOR-200: la vitrina va dentro de un marco de líneas con cruces; las tarjetas llevan cuadrados. */
+.pb-vframe {
+  position: relative;
+  border-block: 1px solid var(--pb-line-main);
+  padding-block: 32px;
+}
+
+.pb-plist {
+  border-bottom: 1px solid rgba(242, 244, 250, 0.6);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pb-swap,
   .pb-pn {

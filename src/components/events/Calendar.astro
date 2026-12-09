@@ -3,7 +3,7 @@
 // la isla calendar-filter.ts solo oculta filas. Sin JS se ven todas.
 import type { CalendarRow } from '../../lib/filter';
 import Button from '../Button.astro';
-import Cross from '../Cross.astro';
+import FrameCrosses from '../FrameCrosses.astro';
 import LiveLine from '../LiveLine.astro';
 import Status from '../Status.astro';
 import '../../styles/fx.css';
@@ -47,8 +47,7 @@ const filters = [
     </div>
     <div class="pb-calendar__list">
       <LiveLine style="left: 0; right: 0; top: -1px" />
-      <Cross x="0" y="0" />
-      <Cross x="100%" y="0" />
+      <FrameCrosses />
       {
         empty && (
           <div class="pb-cal-none" data-none>

@@ -8,7 +8,7 @@ import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import type { ShowcaseLayout } from '../../lib/showcase';
 import Card from '../Card.astro';
-import Cross from '../Cross.astro';
+import FrameCrosses from '../FrameCrosses.astro';
 import SectionChip from '../SectionChip.astro';
 import ProjectActions from './ProjectActions.astro';
 import '../../styles/showcase.css';
@@ -52,7 +52,9 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
     </div>
     <p class="pb-showcase__lead">Lo que construyeron nuestros equipos, publicado para que cualquiera lo pruebe.</p>
 
-    <Card as="article" class="pb-feat" data-shot-toggle>
+    <div class="pb-vframe">
+    <FrameCrosses />
+    <Card as="article" nodes class="pb-feat" data-shot-toggle>
       <div class="pb-featL">
         {
           hero.shotMobile && (
@@ -101,7 +103,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
       cards.length > 0 && (
         <div class:list={['pb-pgrid2', cards.length === 1 && 'is-one']}>
           {cards.map((p) => (
-            <Card as="article" class="pb-pcard">
+            <Card as="article" nodes class="pb-pcard">
               <div class="pb-browser">
                 <div class="pb-bbar" aria-hidden="true">
                   <span class="pb-sq" /><span class="pb-sq" /><span class="pb-sq" />
@@ -121,14 +123,14 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
         </div>
       )
     }
+    </div>
 
     {
       rows.length > 0 && (
         <div class="pb-more">
           <h3>Más proyectos del evento</h3>
           <div class="pb-plist">
-            <Cross x="0" y="0" />
-            <Cross x="100%" y="0" />
+            <FrameCrosses />
             {rows.map((p) => (
               <div class="pb-prow">
                 <div class="pb-pn">

@@ -436,6 +436,11 @@
   color: var(--pb-white);
 }
 
+/* WOR-200: marco de líneas con cruces en las cuatro esquinas. */
+.pb-rows {
+  border-bottom: 1px solid var(--pb-line-main);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pb-row::before,
   .pb-row::after,

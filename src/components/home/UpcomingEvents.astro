@@ -3,6 +3,7 @@
 // funciona sin código extra. El detalle de la izquierda vive en un contenedor aria-live; sin JS
 // se ve el primero. La isla event-picker.ts solo cambia la selección y mueve la luz del cursor.
 import type { UpcomingRow } from '../../lib/upcoming';
+import FrameCrosses from '../FrameCrosses.astro';
 import Button from '../Button.astro';
 import SectionChip from '../SectionChip.astro';
 import Status from '../Status.astro';
@@ -76,6 +77,7 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
             <p class="pb-cal-quote">Un ciclo para construir en serio: competimos fuera, enseñamos dentro y nos juntamos siempre.</p>
             <div class="pb-rows">
               <span class="pb-hl top" aria-hidden="true" />
+              <FrameCrosses />
               {rows.map((r, i) => (
                 <button type="button" class:list={['pb-row', { sel: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-pick={r.id}>
                   <span class="pb-num">{r.num}</span>
