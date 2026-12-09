@@ -38,3 +38,9 @@ describe('WOR-200 · nodos de la tarjeta', () => {
     expect(read('components/Card.astro')).toMatch(/<i class="pb-card__n n1" aria-hidden="true"/);
   });
 });
+
+describe('WOR-200 · concentricidad dentro de la tarjeta', () => {
+  it('la foto de la directiva usa el radio interior de su tarjeta', () => {
+    expect(read('styles/team.css')).toMatch(/\.pb-photo \{[^}]*border-radius: var\(--pb-r-inner\)/);
+  });
+});
