@@ -11,9 +11,6 @@
   inset: 0;
   overflow: clip;
   pointer-events: none;
-  background:
-    radial-gradient(36% 24% at 85% 30%, rgba(45, 79, 196, 0.4), rgba(45, 79, 196, 0) 100%),
-    radial-gradient(30% 20% at 10% 70%, rgba(53, 124, 140, 0.26), rgba(53, 124, 140, 0) 100%);
 }
 
 .pb-showcase__wrap {
@@ -52,26 +49,29 @@
   line-height: 1.08;
 }
 
-/* Panel grande */
-.pb-feat {
-  position: relative;
+/* Panel y tarjeta horizontal: misma retícula, mismo margen y mismo marco (WOR-200). */
+.pb-feat,
+.pb-pgrid2.is-one .pb-pcard {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  border: 1px solid var(--pb-line-frame);
-  background: rgba(12, 22, 80, 0.35);
+  gap: 7px;
 }
 
 .pb-featL {
-  padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  border-right: 1px solid rgba(242, 244, 250, 0.3);
+  justify-content: center;
+  gap: 8px;
   min-width: 0;
 }
 
+.pb-featR,
+.pb-pgrid2.is-one .pb-pcardb {
+  justify-content: center;
+  padding: 33px;
+}
+
 .pb-featR {
-  padding: 40px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -122,7 +122,9 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(242, 244, 250, 0.5);
+  overflow: clip;
+  border: 1px solid var(--pb-card-line);
+  border-radius: var(--pb-r-inner, 12px);
   background: #0b1440;
   box-sizing: border-box;
 }
@@ -209,28 +211,25 @@
 
 /* Tarjetas */
 .pb-pgrid2 {
-  margin-top: 32px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 24px;
 }
 
 .pb-pcard {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--pb-line-frame);
-  background: rgba(12, 22, 80, 0.3);
+  gap: 7px;
 }
 
 .pb-pcard .pb-browser {
-  border: 0;
-  border-bottom: 1px solid rgba(242, 244, 250, 0.35);
   aspect-ratio: 16 / 10;
   height: auto;
 }
 
 .pb-pcardb {
-  padding: 28px;
+  padding: 25px;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -282,18 +281,8 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.pb-pgrid2.is-one .pb-pcard {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-}
-
 .pb-pgrid2.is-one .pb-pcard .pb-browser {
-  border-bottom: 0;
-  border-right: 1px solid rgba(242, 244, 250, 0.35);
-}
-
-.pb-pgrid2.is-one .pb-pcardb {
-  justify-content: center;
+  align-self: center;
 }
 
 /* Filas */
@@ -347,29 +336,16 @@
 
 /* Dos columnas: se apilan en un punto de quiebre explícito. */
 @media (max-width: 960px) {
-  .pb-feat {
-    grid-template-columns: 1fr;
-  }
-
-  .pb-featL {
-    border-right: 0;
-    border-bottom: 1px solid rgba(242, 244, 250, 0.3);
-    padding: 20px;
-  }
-
-  .pb-featR {
-    padding: 28px 20px;
+  .pb-featR,
+  .pb-pgrid2.is-one .pb-pcardb {
+    padding: 21px 13px;
   }
 
   .pb-pgrid2,
   .pb-prow,
+  .pb-feat,
   .pb-pgrid2.is-one .pb-pcard {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pb-pgrid2.is-one .pb-pcard .pb-browser {
-    border-right: 0;
-    border-bottom: 1px solid rgba(242, 244, 250, 0.35);
   }
 
   .pb-prow {
