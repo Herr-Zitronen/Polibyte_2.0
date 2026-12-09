@@ -3,11 +3,11 @@ import { expect, test } from '@playwright/test';
 
 const LAB = '/lab/upcoming/';
 
-test('con 6 próximos → 4 filas ordenadas por fecha, con tipo, fecha y estado', async ({ page }) => {
+test('con 6 próximos → 3 filas ordenadas por fecha, con tipo, fecha y estado', async ({ page }) => {
   await page.goto(LAB);
   const rows = page.locator('#calendario .pb-row');
-  await expect(rows).toHaveCount(4);
-  await expect(rows.locator('.pb-rname')).toHaveText(['Fixture A', 'Fixture B', 'Fixture C con un nombre bastante largo', 'Fixture D']);
+  await expect(rows).toHaveCount(3);
+  await expect(rows.locator('.pb-rname')).toHaveText(['Fixture A', 'Fixture B', 'Fixture C con un nombre bastante largo']);
   for (const row of await rows.all()) {
     await expect(row.locator('.pb-type')).not.toBeEmpty();
     await expect(row.locator('.pb-mdate')).not.toBeEmpty();

@@ -13,14 +13,14 @@ describe('upcomingRows', () => {
     ev('c', d('2026-12-20')), ev('b', d('2026-12-01')), ev('e', d('2027-02-01')), ev('d', d('2027-01-10')),
   ];
 
-  it('máximo 4, solo próximos, ordenados por fecha', () => {
-    expect(upcomingRows(six, now).map((r) => r.id)).toEqual(['a', 'b', 'c', 'd']);
+  it('máximo 3, solo próximos, ordenados por fecha', () => {
+    expect(upcomingRows(six, now).map((r) => r.id)).toEqual(['a', 'b', 'c']);
   });
 
   it('numera 01..N y marca solo el primero como "Próximo"', () => {
     const rows = upcomingRows(six, now);
-    expect(rows.map((r) => r.num)).toEqual(['01', '02', '03', '04']);
-    expect(rows.map((r) => r.isNext)).toEqual([true, false, false, false]);
+    expect(rows.map((r) => r.num)).toEqual(['01', '02', '03']);
+    expect(rows.map((r) => r.isNext)).toEqual([true, false, false]);
     expect(rows[0]!.status).toBe('upcoming');
   });
 
