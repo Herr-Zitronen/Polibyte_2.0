@@ -31,6 +31,15 @@ a {
   color: inherit;
 }
 
+/* WOR-200: lectura. El titular de Inicio queda fuera (sus letras se maquetan aparte). */
+:is(h1, h2, h3):not(.pb-h1) {
+  text-wrap: balance;
+}
+
+p:not(.pb-h1) {
+  text-wrap: pretty;
+}
+
 :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
