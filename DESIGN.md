@@ -40,7 +40,7 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 
 Líneas sobre oscuro: `rgba(242,244,250,.25)` (separadores), `.45` (marcos), `.6`–`.7` (líneas principales).
 
-**Reglas del acento verde:** solo en el punto que pulsa, la etiqueta "Próximo", la barra del evento seleccionado, el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
+**Reglas del acento verde:** solo en el indicador de píxel, la etiqueta "Próximo", la barra del evento seleccionado, el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
 
 ### 2.2 Tipografía
 
@@ -89,7 +89,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 - **Etiqueta** (`.pb-tag`): borde 1px, sin radio. Variante **píldora** (`.pill`) con radio 999px.
 - **Par conectado**: etiqueta + línea de 28px + píldora (p. ej. `Competencia —— Microsoft`). En ≤520 la línea desaparece.
-- **Estado** (`.pb-st`): píldora de ancho mínimo 136px, texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo verde, texto `#0E1A4A`, con punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
+- **Estado** (`.pb-st`): píldora de ancho mínimo 136px, texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo verde, texto `#0E1A4A`, sin punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
 
 ### 3.3 Tipos de evento
 
@@ -169,7 +169,7 @@ Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 | Vidrio acanalado y líneas siguen al cursor | Cursor | un solo listener + rAF, `transform` directo, solo en elementos visibles. Líneas del hero ±8/±6 px (`lineOffset`, transición 0.9 s); vidrio ±3.5 px en X (`reedOffset`, 1.1 s). Sin `will-change`: el `translate3d` en línea ya mantiene la capa |
 | Barra y menú móvil entran escalonados | Carga / abrir | `opacity` + `translateY`, `animation-fill-mode: backwards` (visibles por defecto) |
 | Cubo iso del calendario gira | Scroll | línea de tiempo `--pb-cal` de `.pb-calgrid` (`view-timeline-name`), rango `cover 0% → 100%`; `rotateY` de −62° a −12°, pose media (−37°) sin soporte o con movimiento reducido |
-| Celdas de progreso se llenan, la actual parpadea; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; parpadeo pausado fuera de pantalla |
+| Indicador de píxel se arma una vez (no late); celdas de progreso se llenan; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; sin parpadeos infinitos en el indicador |
 | "soft" + "ware" se unen | Scroll | `view()`, rango `cover 0% → 40%` |
 | Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 24%` |
 | Scroll con inercia | Rueda | **Lenis** en escritorio (no se carga en táctiles ni con movimiento reducido: ahí el scroll es nativo); se pausa al salir de la página. Su rAF solo corre mientras hay movimiento (`createOnDemandLoop`). Lenis también suaviza los saltos a anclas: `global.css` no pone `scroll-behavior: smooth` |

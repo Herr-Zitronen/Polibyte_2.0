@@ -8,7 +8,7 @@ interface Props {
   dot?: boolean;
 }
 
-const { status, dot = status === 'upcoming' } = Astro.props;
+const { status, dot = false } = Astro.props;
 ---
 
 <span class={`pb-st pb-st--${status}`}>{dot && <span class="pb-dot" aria-hidden="true"></span>}{STATUS_LABELS[status]}</span>

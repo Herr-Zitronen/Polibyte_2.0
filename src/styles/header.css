@@ -193,9 +193,8 @@
 }
 
 /* WOR-200: el verde claro no contrasta sobre papel. */
-.pb-hdr[data-theme='light'] .pb-chip .pb-dot,
-.pb-hdr[data-theme='light'] .pb-chip .pb-dot::after {
-  background: var(--pb-accent-strong);
+.pb-hdr[data-theme='light'] .pb-chip .pb-dot {
+  --pb-dot-color: var(--pb-accent-strong);
 }
 
 /* Logo */

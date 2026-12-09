@@ -129,9 +129,8 @@
   color: #f2f4fa;
 }
 
-.pb-calendar .pb-st--upcoming .pb-dot,
-.pb-calendar .pb-st--upcoming .pb-dot::after {
-  background: #f2f4fa;
+.pb-calendar .pb-st--upcoming .pb-dot {
+  --pb-dot-color: #f2f4fa;
 }
 
 /* Se apila solo en el punto de quiebre explícito (DESIGN §2.3). */

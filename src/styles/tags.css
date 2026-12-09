@@ -27,30 +27,46 @@
   background: currentColor;
 }
 
+/* WOR-200: dos filas de píxeles. Quieto por defecto; en un panel se arma una sola vez al entrar. */
 .pb-dot {
+  --pb-dot-color: var(--pb-accent);
   position: relative;
   display: inline-block;
   width: 8px;
   height: 8px;
-  background: var(--pb-accent);
 }
 
+.pb-dot::before,
 .pb-dot::after {
   content: '';
   position: absolute;
-  inset: 0;
-  background: var(--pb-accent);
-  animation: pb-pulse 1.8s ease-out infinite;
+  left: 0;
+  width: 100%;
+  height: 50%;
+  background: var(--pb-dot-color);
 }
 
-@keyframes pb-pulse {
+.pb-dot::before {
+  top: 0;
+}
+
+.pb-dot::after {
+  bottom: 0;
+}
+
+.pb-fx.is-in .pb-dot::before,
+.pb-fx.is-in .pb-dot::after {
+  animation: pb-pix 0.45s steps(3) both;
+}
+
+.pb-fx.is-in .pb-dot::before {
+  animation-delay: 0.25s;
+}
+
+@keyframes pb-pix {
   from {
-    transform: scale(1);
-    opacity: 0.8;
-  }
-  to {
-    transform: scale(3);
     opacity: 0;
+    transform: translateY(-10px);
   }
 }
 
@@ -85,9 +101,8 @@
   color: #0e1a4a;
 }
 
-.pb-st--upcoming .pb-dot,
-.pb-st--upcoming .pb-dot::after {
-  background: #0e1a4a;
+.pb-st--upcoming .pb-dot {
+  --pb-dot-color: #0e1a4a;
 }
 
 .pb-st--past {
@@ -109,8 +124,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pb-dot::after {
+  .pb-fx.is-in .pb-dot::before,
+  .pb-fx.is-in .pb-dot::after {
     animation: none;
-    opacity: 0;
   }
 }

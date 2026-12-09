@@ -46,13 +46,13 @@ test('menú móvil: los enlaces entran escalonados al abrir', async ({ page }) =
 });
 
 test.describe('panel del próximo evento', () => {
-  test('al entrar en pantalla las celdas se llenan y la actual parpadea; los 8 bits se teclean', async ({ page }) => {
+  test('al entrar en pantalla las celdas se llenan también la actual, que no parpadea; los 8 bits se teclean', async ({ page }) => {
     await page.goto('/');
     const panel = page.locator('#proximo');
     await panel.scrollIntoViewIfNeeded();
     await expect(panel).toHaveClass(/is-in/);
     expect(await animationNames(panel.locator('.pb-cell.on').first())).toContain('pb-fill');
-    expect(await animationNames(panel.locator('.pb-cell.now'))).toEqual(expect.arrayContaining(['pb-fill', 'pb-blink']));
+    expect(await animationNames(panel.locator('.pb-cell.now'))).toEqual(['pb-fill']);
     await expect(panel.locator('.pb-bit')).toHaveCount(8);
     expect(await animationNames(panel.locator('.pb-bit').first())).toContain('pb-bit');
   });
