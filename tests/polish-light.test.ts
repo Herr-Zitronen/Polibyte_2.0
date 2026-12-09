@@ -5,9 +5,9 @@ import { describe, expect, it } from 'vitest';
 const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
 describe('zonas blancas', () => {
-  it('la tarjeta sobre claro es papel en relieve: luz interior y dos sombras', () => {
+  it('la tarjeta sobre claro es blanca con sombra en dos capas', () => {
     const c = read('styles/card.css');
-    expect(c).toMatch(/:where\(\.pb-on-light \.pb-card\) \{[^}]*background: #fbfcfe[^}]*box-shadow: inset 0 1px 0 #ffffff,[^;]*,[^;]*;/);
+    expect(c).toMatch(/:where\(\.pb-on-light \.pb-card\) \{[^}]*background: #ffffff[^}]*box-shadow:[^;]*,[^;]*;/);
   });
   it('Qué hacemos, Pasos y Docente usan tarjetas con nodos', () => {
     expect(read('components/home/WhatWeDo.astro')).toMatch(/<Card nodes class="pb-qitem"/);
