@@ -85,11 +85,11 @@
   align-items: center;
   justify-content: center;
   min-width: 136px;
-  padding: 9px 26px;
+  padding: 18px 26px; /* misma medida que el botón secundario (.pb-b2) */
   border: 1px solid currentColor;
   border-radius: var(--pb-r-control);
-  font-size: 13px;
-  line-height: 1;
+  font-size: 15px;
+  line-height: 1.25;
   text-align: center;
   white-space: nowrap;
 }

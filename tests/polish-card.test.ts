@@ -8,7 +8,7 @@ describe('WOR-200 · tarjeta', () => {
   it('borde tenue (≤ 12 % de opacidad) y radio interior concéntrico', () => {
     expect(read('styles/tokens.css')).toMatch(/--pb-card-line: rgba\(242, 244, 250, 0\.2\)/);
     const css = read('styles/card.css');
-    expect(css).toMatch(/\.pb-card \{[^}]*border: 1px solid var\(--pb-card-line\)[^}]*padding: var\(--pb-card-pad-m\)/);
+    expect(css).toMatch(/\.pb-card \{[^}]*border: 1px solid transparent[^}]*padding: var\(--pb-card-pad-m\)/);
   });
 
   it('radio 12 px sin esquina continua que lo agrande', () => {
@@ -35,8 +35,8 @@ describe('WOR-200 · nodos de la tarjeta', () => {
 });
 
 describe('WOR-200 · hijos a sangre dentro de la tarjeta', () => {
-  it('la foto de la directiva usa el radio de hijos a sangre', () => {
-    expect(read('styles/team.css')).toMatch(/\.pb-photo \{[^}]*border-radius: var\(--pb-r-flush\)/);
+  it('la foto de la directiva va inset con el radio de control', () => {
+    expect(read('styles/team.css')).toMatch(/\.pb-photo \{[^}]*margin: 10px 10px 0;[^}]*border-radius: var\(--pb-r-control\)/);
   });
 });
 

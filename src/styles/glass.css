@@ -130,6 +130,17 @@
   view-transition-name: pb-grain;
 }
 
+/* Secciones de vidrio con tarjetas: el contexto de apilamiento de la sección (isolation) y el de .pb-content (z 2) dejaban
+   la tarjeta bajo el grano fijo (z 10) y el ruido se deslizaba sobre ella. Sin ellos, .pb-card (z 11) participa en el contexto de la
+   página; el fondo sigue detrás porque va antes en el DOM y .pb-content queda posicionado sin z-index. */
+.pb-glass:has(.pb-card) {
+  isolation: auto;
+}
+
+.pb-glass:has(.pb-card) .pb-content {
+  z-index: auto;
+}
+
 /* Fotos y capturas nítidas: la capa de grano (z 10) no debe cubrirlas. Se suben a z 11, bajo la barra (z 20).
    La tarjeta de miembro entera (.pb-mem) sube porque .pb-card aísla su contexto de apilamiento: la foto sola no podría.
    Cualquier miembro, tutor o captura nuevo usa estos mismos componentes y hereda la regla. */

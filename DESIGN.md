@@ -91,7 +91,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 - **Etiqueta** (`.pb-tag`): borde 1px, sin radio. Variante **píldora** (`.pill`) con radio 999px.
 - **Par conectado**: etiqueta + línea de 28px + píldora (p. ej. `Competencia —— Microsoft`). En ≤520 la línea desaparece.
-- **Estado** (`.pb-st`): píldora de ancho mínimo 136px, texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo oro, texto `#0E1A4A`, sin punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
+- **Estado** (`.pb-st`): píldora con la medida del botón secundario (15px, relleno 18×26, ancho mínimo 136px), texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo oro, texto `#0E1A4A`, sin punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
 
 ### 3.3 Tipos de evento
 
@@ -107,10 +107,10 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 ### 3.5 Tarjetas con nodos (`Card`)
 
 Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
-- Un solo borde de 1px visible (20 % sobre oscuro, 18 % sobre claro) y radio 12px. Sin marco interior: nada de caja dentro de caja.
-- Padding propio con `size`: `l` 28px (Qué hacemos), `m` 24px (por defecto), `s` 20px, `flush` 0 (el contenido trae el suyo: filas, equipo, Únete, columnas, formularios). Tokens `--pb-card-pad-l/m/s`.
-- Dos superficies: oscura (degradado azul) y clara (blanco con sombra suave), la sombra solo vive en `card.css`. La activa (`is-active`) se aclara.
-- Cuatro **nodos cuadrados** de 7px, a ras de cada esquina (−1px, sobre el arco, nunca sueltos), simétricos y fuera del contenido. Fijos; también visibles con movimiento reducido.
+- Hoja **opaca y nítida**: superficie lisa (oscura degradada o blanca) con borde de 1px con luz (degradado 135°: destello arriba-izquierda, tenue abajo-derecha). Es contenido, no vidrio: la guía de Apple reserva Liquid Glass para controles flotantes. Sin `backdrop-filter`, sin grano propio.
+- Va **sobre** el grano de página (`z-index: 11`, bajo la barra z 20) para que el ruido fijo no se deslice sobre ella al hacer scroll. Las secciones `.pb-glass` con tarjetas no crean contexto de apilamiento (`:has(.pb-card)`).
+- Padding propio con `size`: `l` 28px (Qué hacemos), `m` 24px (por defecto), `s` 20px, `flush` 0 (el contenido trae el suyo). Tokens `--pb-card-pad-l/m/s`. Las imágenes dentro de una tarjeta van con inset (foto de la directiva 10px) y radio 8px (`--pb-r-control`).
+- Cuatro **nodos cuadrados** de 7px, uno por lado, centrados en el borde (−4px) y a 24px o más de cualquier esquina. Su posición varía por tarjeta (tres juegos por `:nth-child(3n+…)`). Fijos; también visibles con movimiento reducido.
 - Sin dibujo del borde, sin pulso, sin luz que siga al cursor. Los marcos de lista y vitrina usan **cruces** en las esquinas; las tarjetas usan **cuadrados**.
 
 ### 3.6 Filas de eventos

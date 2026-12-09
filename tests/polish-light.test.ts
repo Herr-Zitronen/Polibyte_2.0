@@ -7,7 +7,7 @@ const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url)
 describe('zonas blancas', () => {
   it('la tarjeta sobre claro es blanca con sombra en dos capas', () => {
     const c = read('styles/card.css');
-    expect(c).toMatch(/:where\(\.pb-on-light \.pb-card\) \{[^}]*background: #ffffff[^}]*box-shadow:[^;]*,[^;]*;/);
+    expect(c).toMatch(/\.pb-on-light \.pb-card \{[^}]*--pb-card-fill: #ffffff[^}]*box-shadow:[^;]*,[^;]*;/);
   });
   it('Qué hacemos, Pasos y Docente usan tarjetas con nodos', () => {
     expect(read('components/home/WhatWeDo.astro')).toMatch(/<Card nodes size="l" class="pb-qitem"/);
@@ -22,7 +22,7 @@ describe('zonas blancas', () => {
 
 describe('regresiones en claro', () => {
   it('la tarjeta activa sobre claro sigue siendo blanca (texto oscuro legible)', () => {
-    expect(read('styles/card.css')).toMatch(/\.pb-on-light \.pb-card\.is-active \{[^}]*background: #ffffff/);
+    expect(read('styles/card.css')).not.toMatch(/\.pb-on-light \.pb-card\.is-active \{[^}]*--pb-card-fill/);
   });
   it('los nodos no heredan el padding de los hijos del paso', () => {
     expect(read('styles/join.css')).toMatch(/\.pb-step > :not\(\.pb-card__n\) \{/);

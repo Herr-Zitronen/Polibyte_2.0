@@ -76,7 +76,8 @@
   position: relative;
   z-index: 1;
   aspect-ratio: 1 / 1;
-  border-radius: var(--pb-r-flush) var(--pb-r-flush) 0 0;
+  margin: 10px 10px 0;
+  border-radius: var(--pb-r-control);
   overflow: clip;
   display: flex;
   align-items: center;
@@ -138,7 +139,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: var(--pb-card-pad-m);
+  padding: 18px var(--pb-card-pad-s) var(--pb-card-pad-m);
 }
 
 .pb-role {

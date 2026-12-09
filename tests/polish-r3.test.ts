@@ -7,7 +7,7 @@ const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url)
 
 describe('fondo de tarjetas', () => {
   it('la tarjeta base es un sólido con degradado y luz superior (no transparente)', () => {
-    expect(read('styles/card.css')).toMatch(/:where\(\.pb-card\) \{[^}]*linear-gradient\(160deg, #16257a, #0f1a4d\)[^}]*inset 0 1px 0/);
+    expect(read('styles/card.css')).toMatch(/\.pb-card \{[^}]*linear-gradient\(160deg, #16257a, #0f1a4d\)[^}]*inset 0 1px 0/);
   });
   it('ninguna tarjeta se pinta con su propio fondo translúcido', () => {
     for (const f of ['styles/join.css', 'styles/join-cta.css', 'styles/event-detail.css', 'styles/team.css', 'styles/next-event.css'])

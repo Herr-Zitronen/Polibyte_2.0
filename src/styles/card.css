@@ -1,9 +1,22 @@
-/* Tarjeta única: un borde, radio 12 y padding propio. Los nodos marcan las 4 esquinas. */
+/* Tarjeta única: hoja opaca con borde con luz, radio 12 y padding propio. Es contenido, no vidrio (Apple HIG:
+   nada de Liquid Glass en la capa de contenido). Va sobre el grano de página (z 11, bajo la barra z 20) para que el
+   ruido fijo no se deslice sobre ella al hacer scroll. Los nodos marcan un punto por lado. */
 .pb-card {
+  --pb-card-fill: linear-gradient(160deg, #16257a, #0f1a4d);
+  --pb-card-rim: linear-gradient(135deg, rgba(242, 244, 250, 0.55), rgba(242, 244, 250, 0.12) 40%, rgba(242, 244, 250, 0.18));
+  /* Posición de cada nodo a lo largo de su lado; cambia por tarjeta (ver abajo). */
+  --na: 18%;
+  --nb: 34%;
+  --nc: 22%;
+  --nd: 30%;
   position: relative;
-  border: 1px solid var(--pb-card-line);
+  z-index: 11;
+  border: 1px solid transparent;
   border-radius: var(--pb-r-card);
   padding: var(--pb-card-pad-m);
+  background: var(--pb-card-fill) padding-box, var(--pb-card-rim) border-box;
+  background-origin: border-box;
+  box-shadow: inset 0 1px 0 rgba(242, 244, 250, 0.1);
 }
 
 .pb-card--l {
@@ -14,37 +27,43 @@
   padding: var(--pb-card-pad-s);
 }
 
-/* A sangre: el contenido (foto, fila, columnas) trae su propio padding y usa --pb-r-flush. */
+/* A sangre: el contenido (filas, columnas) trae su propio padding y usa --pb-r-flush. */
 .pb-card--flush {
   padding: 0;
 }
 
-/* Fondo con :where para que el fondo propio de cada tarjeta (.pb-panel, .pb-mem…) gane sin importar el orden. */
-:where(.pb-card) {
-  background: linear-gradient(160deg, #16257a, #0f1a4d);
-  box-shadow: inset 0 1px 0 rgba(242, 244, 250, 0.1);
-}
-
 .pb-card.is-active {
-  background: linear-gradient(160deg, #1d2f92, #142063);
+  --pb-card-fill: linear-gradient(160deg, #1d2f92, #142063);
 }
 
+/* Zona clara: hoja blanca; el borde pasa de luz (arriba-izquierda) a tinta (abajo-derecha). */
 .pb-on-light .pb-card {
-  --pb-card-line: rgba(19, 32, 90, 0.18);
-}
-
-:where(.pb-on-light .pb-card) {
-  background: #ffffff;
+  --pb-card-fill: #ffffff;
+  --pb-card-rim: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(19, 32, 90, 0.16) 55%, rgba(19, 32, 90, 0.24));
   box-shadow: 0 1px 2px rgba(19, 32, 90, 0.08), 0 18px 36px -22px rgba(19, 32, 90, 0.35);
 }
 
 .pb-on-light .pb-card.is-active {
-  background: #ffffff;
   box-shadow: 0 1px 2px rgba(19, 32, 90, 0.1), 0 24px 44px -22px rgba(19, 32, 90, 0.45);
 }
 
-/* Nodos: cuadrados de 7 px a ras de las 4 esquinas (−1 px: el cuadrado ocupa exactamente la esquina de la tarjeta, sobre el arco del radio 12, nunca suelto).
-   Simétricos en toda tarjeta y fuera del contenido (padding mínimo 20 px). Fijos y visibles con movimiento reducido. */
+/* Tres juegos de posiciones: en listas y rejillas cada tarjeta cae distinta; la suelta usa el primero. */
+.pb-card:nth-child(3n + 2) {
+  --na: 62%;
+  --nb: 58%;
+  --nc: 70%;
+  --nd: 44%;
+}
+
+.pb-card:nth-child(3n + 3) {
+  --na: 38%;
+  --nb: 24%;
+  --nc: 52%;
+  --nd: 66%;
+}
+
+/* Nodos: cuadrados de 7 px, uno por lado, centrados en el borde de 1 px (−4 px). Siempre a 24 px o más de
+   cualquier esquina (el radio es 12) y fuera del contenido (padding mínimo 20 px). Fijos; visibles con movimiento reducido. */
 .pb-card__n {
   position: absolute;
   z-index: 2;
@@ -59,21 +78,21 @@
 }
 
 .pb-card__n.n1 {
-  top: -1px;
-  left: -1px;
+  top: -4px;
+  left: clamp(24px, var(--na), calc(100% - 31px));
 }
 
 .pb-card__n.n2 {
-  top: -1px;
-  right: -1px;
+  right: -4px;
+  top: clamp(24px, var(--nb), calc(100% - 31px));
 }
 
 .pb-card__n.n3 {
-  bottom: -1px;
-  right: -1px;
+  bottom: -4px;
+  right: clamp(24px, var(--nc), calc(100% - 31px));
 }
 
 .pb-card__n.n4 {
-  bottom: -1px;
-  left: -1px;
+  left: -4px;
+  bottom: clamp(24px, var(--nd), calc(100% - 31px));
 }

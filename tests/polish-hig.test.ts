@@ -15,16 +15,16 @@ describe('WOR-200 · HIG', () => {
     expect(read('tokens.css')).toMatch(/@media \(prefers-contrast: more\)[\s\S]*--pb-line-sep[\s\S]*--pb-muted-dark/);
   });
 
-  it('la pastilla de estado usa 13 px', () => {
-    expect(read('tags.css')).toMatch(/\.pb-st \{[^}]*font-size:\s*13px/);
+  it('la pastilla de estado tiene la medida del botón (15 px, 18/26)', () => {
+    expect(read('tags.css')).toMatch(/\.pb-st \{[^}]*padding: 18px 26px[^}]*font-size:\s*15px/);
   });
 });
 
-// "Por confirmar" a 13 px mide ~156 px: una columna de 136 px la cortaba (.pb-row usa overflow: clip).
+// "Por confirmar" a 15 px con 26 px de relleno mide ~175 px: una columna de 160 px la cortaba (.pb-row usa overflow: clip).
 it('la columna de estado de las filas de Inicio admite "Por confirmar"', () => {
   const css = read('upcoming.css');
   expect(css).not.toMatch(/grid-template-columns:[^;]*136px/);
-  expect(css).toMatch(/grid-template-columns: 44px minmax\(0, 1fr\) 128px 160px;/);
+  expect(css).toMatch(/grid-template-columns: 44px minmax\(0, 1fr\) 128px 188px;/);
 });
 
 it('solo el primer evento lleva la pastilla rellena', () => {

@@ -230,7 +230,7 @@
 }
 
 .pb-rowcard:has(.pb-row.sel) {
-  background: linear-gradient(160deg, #1d2f92, #142063);
+  --pb-card-fill: linear-gradient(160deg, #1d2f92, #142063);
 }
 
 /* Fila: botón nativo (teclado gratis). */
@@ -242,7 +242,7 @@
   width: 100%;
   display: grid;
   /* Anchos fijos a la derecha: fecha y estado forman columna entre filas. */
-  grid-template-columns: 44px minmax(0, 1fr) 128px 160px;
+  grid-template-columns: 44px minmax(0, 1fr) 128px 188px;
   gap: 20px;
   align-items: center;
   padding: var(--pb-card-pad-s);
@@ -356,7 +356,7 @@
 /* 961–1200: la fecha baja bajo el nombre; las columnas no se enciman. */
 @media (max-width: 1200px) {
   .pb-row {
-    grid-template-columns: 32px minmax(0, 1fr) 160px;
+    grid-template-columns: 32px minmax(0, 1fr) 188px;
     gap: 16px;
   }
 
