@@ -44,3 +44,14 @@ describe('WOR-200 · concentricidad dentro de la tarjeta', () => {
     expect(read('styles/team.css')).toMatch(/\.pb-photo \{[^}]*border-radius: var\(--pb-r-inner\)/);
   });
 });
+
+describe('WOR-200 · sin aislamiento de apilamiento en la tarjeta', () => {
+  it('la tarjeta no aísla: las capturas (z 11) siguen sobre el grano de página', () => {
+    expect(read('styles/card.css')).not.toMatch(/isolation:/);
+  });
+  it('la vitrina usa la misma separación de 6 px que el padding de la tarjeta', () => {
+    const css = read('styles/showcase.css');
+    expect(css).not.toMatch(/gap: 7px/);
+    expect(read('styles/tabs.css')).toMatch(/\.pb-featL > \.pb-tabs \{\s*padding: 6px 0 0 6px/);
+  });
+});

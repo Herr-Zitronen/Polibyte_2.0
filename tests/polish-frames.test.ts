@@ -27,3 +27,9 @@ describe('WOR-200 · marcos', () => {
     expect(read('styles/showcase.css')).toMatch(/\.pb-vframe \{[^}]*border-block: 1px/);
   });
 });
+
+describe('WOR-200 · cruces a ras de la línea', () => {
+  it('las cruces de la derecha caen dentro del marco (la raya mide 1 px)', () => {
+    expect(read('components/FrameCrosses.astro').match(/x="calc\(100% - 1px\)"/g)).toHaveLength(2);
+  });
+});

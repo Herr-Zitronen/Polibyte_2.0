@@ -2,7 +2,6 @@
 .pb-card {
   --pb-r-inner: calc(var(--pb-r-card) - 7px);
   position: relative;
-  isolation: isolate;
   border: 1px solid var(--pb-card-line);
   border-radius: var(--pb-r-card);
   padding: 6px;

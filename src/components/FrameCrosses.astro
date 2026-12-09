@@ -1,10 +1,11 @@
 ---
 // WOR-200 · Cruces en las cuatro esquinas de un marco de líneas (listas y vitrina). Estáticas.
+// A la derecha la raya mide 1 px: x = 100% − 1 px la deja dentro del marco.
 // El borde superior ocupa [−1, 0] del contenedor: la cruz de arriba va a −1 px para quedar sobre la línea.
 import Cross from './Cross.astro';
 ---
 
 <Cross x="0" y="-1px" />
-<Cross x="100%" y="-1px" />
+<Cross x="calc(100% - 1px)" y="-1px" />
 <Cross x="0" y="100%" />
-<Cross x="100%" y="100%" />
+<Cross x="calc(100% - 1px)" y="100%" />

@@ -54,7 +54,7 @@
 .pb-pgrid2.is-one .pb-pcard {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 7px;
+  gap: 6px;
 }
 
 .pb-featL {
@@ -220,7 +220,7 @@
 .pb-pcard {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 6px;
 }
 
 .pb-pcard .pb-browser {
