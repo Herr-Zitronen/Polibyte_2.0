@@ -29,7 +29,7 @@
 .pb-stepn { font-family: var(--pb-font-pixel); font-weight: 700; font-size: 56px; line-height: 0.85; }
 .pb-step h3 { margin: 0; line-height: 1.15; font-size: 24px; font-weight: 700; letter-spacing: -0.04em; }
 .pb-step p { margin: 0; font-size: 15px; line-height: 1.6; color: var(--pb-muted-light); }
-.pb-join-steps__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 72px; }
+.pb-join-steps__actions { display: flex; justify-content: center; margin-top: 72px; }
 
 /* Dos columnas: se apilan en un punto de quiebre explícito. */
 @media (max-width: 960px) {

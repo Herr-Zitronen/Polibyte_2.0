@@ -16,7 +16,8 @@ test("el botón del formulario abre site.joinFormUrl en otra pestaña segura", a
     route.fulfill({ status: 200, contentType: "text/html", body: "<title>form</title>" }),
   );
   await page.goto("/unirme/");
-  const cta = page.getByRole("link", { name: /Llenar formulario de ingreso/ }).first();
+  const cta = page.getByRole("link", { name: /Llenar formulario de ingreso/ });
+  await expect(cta).toHaveCount(1);
   await expect(cta).toHaveAttribute("href", site.joinFormUrl);
   await expect(cta).toHaveAttribute("target", "_blank");
   await expect(cta).toHaveAttribute("rel", "noopener noreferrer");

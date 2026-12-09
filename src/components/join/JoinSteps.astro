@@ -4,10 +4,6 @@ import Button from '../Button.astro';
 import '../../styles/glass.css';
 import '../../styles/join.css';
 
-interface Props {
-  formUrl: string;
-}
-const { formUrl } = Astro.props;
 const steps = [
   { n: '01', title: 'Llenas el formulario', text: 'Con tus datos y lo que te interesa construir.' },
   { n: '02', title: 'Te sumamos al grupo', text: 'Te escribimos y te agregamos al grupo del club.' },
@@ -31,7 +27,6 @@ const steps = [
       }
     </ol>
     <div class="pb-join-steps__actions">
-      <Button variant="primary" href={formUrl} external>Llenar formulario de ingreso</Button>
       <Button variant="secondary" href="/">Volver al inicio</Button>
     </div>
   </div>
