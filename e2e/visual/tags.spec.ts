@@ -42,7 +42,7 @@ test('la línea del par conectado se oculta en ≤520 y mide 28px en ancho mayor
 
 test('colores y bordes de cada estado', async ({ page }) => {
   const upcoming = page.locator('.pb-st--upcoming').first();
-  await expect(upcoming).toHaveCSS('background-color', 'rgb(242, 224, 160)');
+  await expect(upcoming).toHaveCSS('background-color', 'rgb(123, 227, 164)');
   await expect(upcoming).toHaveCSS('color', 'rgb(14, 26, 74)');
   await expect(upcoming).toContainText('Próximo');
   await expect(page.locator('.pb-st--tbd').first()).toHaveCSS('border-top-style', 'dashed');

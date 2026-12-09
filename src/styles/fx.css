@@ -359,7 +359,7 @@
   height: 560px;
   margin: -280px 0 0 -280px;
   border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(242, 224, 160, 0.16), rgba(214, 224, 248, 0.08) 50%, rgba(214, 224, 248, 0));
+  background: radial-gradient(closest-side, rgba(123, 227, 164, 0.16), rgba(214, 224, 248, 0.08) 50%, rgba(214, 224, 248, 0));
   opacity: 0;
   transform: translate3d(var(--gx, -999px), var(--gy, -999px), 0);
   transition: opacity 0.7s;
@@ -369,7 +369,7 @@
   position: absolute;
   z-index: 2;
   inset: 0;
-  border: 1px solid rgba(242, 224, 160, 0.9);
+  border: 1px solid rgba(123, 227, 164, 0.9);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.7s;

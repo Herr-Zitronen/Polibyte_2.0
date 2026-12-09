@@ -192,6 +192,12 @@
   color: var(--pb-white);
 }
 
+/* WOR-200: el verde claro no contrasta sobre papel. */
+.pb-hdr[data-theme='light'] .pb-chip .pb-dot,
+.pb-hdr[data-theme='light'] .pb-chip .pb-dot::after {
+  background: var(--pb-accent-strong);
+}
+
 /* Logo */
 /* F17: [escudo ESPOCH] │ [isotipo + nombre]. Huecos iguales a ambos lados de la línea. */
 .pb-brand {
