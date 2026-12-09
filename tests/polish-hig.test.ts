@@ -19,3 +19,10 @@ describe('WOR-200 · HIG', () => {
     expect(read('tags.css')).toMatch(/\.pb-st \{[^}]*font-size:\s*13px/);
   });
 });
+
+// "Por confirmar" a 13 px mide ~156 px: una columna de 136 px la cortaba (.pb-row usa overflow: clip).
+it('la columna de estado de las filas de Inicio admite "Por confirmar"', () => {
+  const css = read('upcoming.css');
+  expect(css).not.toMatch(/grid-template-columns:[^;]*136px/);
+  expect(css).toMatch(/grid-template-columns: 44px minmax\(0, 1fr\) 128px 160px;/);
+});

@@ -240,7 +240,7 @@
   width: 100%;
   display: grid;
   /* Anchos fijos a la derecha: fecha y estado forman columna entre filas. */
-  grid-template-columns: 44px minmax(0, 1fr) 128px 136px;
+  grid-template-columns: 44px minmax(0, 1fr) 128px 160px;
   gap: 20px;
   align-items: center;
   padding: 24px 12px;
@@ -396,7 +396,7 @@
 /* 961–1200: la fecha baja bajo el nombre; las columnas no se enciman. */
 @media (max-width: 1200px) {
   .pb-row {
-    grid-template-columns: 32px minmax(0, 1fr) 136px;
+    grid-template-columns: 32px minmax(0, 1fr) 160px;
     gap: 16px;
   }
 
@@ -442,12 +442,14 @@
   }
 
   .pb-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
     gap: 14px;
     padding: 20px 8px;
   }
 
   .pb-row .pb-st {
     min-width: 0;
+    padding-inline: 14px;
   }
 }
 
