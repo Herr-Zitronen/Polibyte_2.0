@@ -30,8 +30,8 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 | `--pb-blue-500` | `#2D4FC4` | Cobalto |
 | `--pb-paper` | `#ECEFF6` | Secciones claras |
 | `--pb-white` | `#F2F4FA` | Texto sobre azul |
-| `--pb-accent` | `#8FD3FF` | Acento celeste, único color de acento (escaso; ver reglas) |
-| `--pb-accent-strong` | `#0B6BA8` | El acento sobre fondos claros (el celeste claro no contrasta sobre papel) |
+| `--pb-accent` | `#F2D27A` | Acento oro suave, único color de acento (escaso; ver reglas). Complementario del azul |
+| `--pb-accent-strong` | `#7A5600` | El acento sobre fondos claros (el oro claro no contrasta sobre papel: 5.8:1 con el ocre) |
 | `--pb-muted-light` | `#3A4677` | Texto secundario sobre claro |
 | `--pb-muted-dark` | `#AEB6D3` | Texto secundario sobre oscuro |
 | `--pb-code` | `#CFE3FF` | Binario y detalles de código |
@@ -40,7 +40,7 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 
 Líneas sobre oscuro: `rgba(242,244,250,.25)` (separadores), `.45` (marcos), `.6`–`.7` (líneas principales).
 
-**Reglas del acento celeste:** solo en el indicador de píxel, la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
+**Reglas del acento oro:** solo en el indicador de píxel, la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
 
 ### 2.2 Tipografía
 
@@ -91,7 +91,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 - **Etiqueta** (`.pb-tag`): borde 1px, sin radio. Variante **píldora** (`.pill`) con radio 999px.
 - **Par conectado**: etiqueta + línea de 28px + píldora (p. ej. `Competencia —— Microsoft`). En ≤520 la línea desaparece.
-- **Estado** (`.pb-st`): píldora de ancho mínimo 136px, texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo celeste, texto `#0E1A4A`, sin punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
+- **Estado** (`.pb-st`): píldora de ancho mínimo 136px, texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo oro, texto `#0E1A4A`, sin punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
 
 ### 3.3 Tipos de evento
 
@@ -145,7 +145,7 @@ La fila seleccionada es un poco más clara, con brillo superior de 1px y sin bar
 
 - Fondo `#0D1438`. Línea `© {periodo} PoliByte · Club de la Carrera de Software`, ESPOCH debajo y, debajo de ESPOCH, el crédito de la foto en 12 px (`Foto del Chimborazo: Go593 · CC BY-SA 4.0`, ver `CREDITS.md`); enlaces a la derecha (Correo · Instagram · GitHub).
 - Periodo y enlaces salen de `src/content/site.json` (`period`, `links`): un enlace vacío no se muestra y, sin ninguno, no se pinta el bloque. Las redes abren en otra pestaña; el correo es `mailto:`.
-- Wordmark grande en tono sólido `#252D4F` (no transparente: la "y" y la "t" se solapan en el logo y la transparencia marcaría el cruce). Al pasar el mouse, una "linterna" ilumina las letras con un degradado celeste claro → celeste oscuro, en una capa sólida cuya opacidad (0.75) se aplica al grupo.
+- Wordmark grande en tono sólido `#252D4F` (no transparente: la "y" y la "t" se solapan en el logo y la transparencia marcaría el cruce). Al pasar el mouse, una "linterna" ilumina las letras con un degradado crema `#FFF1C9` → oro `#F2D27A`, en una capa sólida cuya opacidad (0.75) se aplica al grupo.
 
 ### 3.11 Isotipo
 
@@ -153,7 +153,7 @@ En la barra y en la hoja del menú móvil va precedido del escudo de la ESPOCH (
 
 Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 - **Carga:** los bits caen, las llaves entran desde los lados y el núcleo parpadea.
-- **Hover:** las llaves se abren, los bits saltan y el núcleo se pone celeste.
+- **Hover:** las llaves se abren, los bits saltan y el núcleo se pone oro.
 - Sin rotar el logo completo.
 
 ---
@@ -191,7 +191,7 @@ Curvas: `cubic-bezier(.16,1,.3,1)` (entrada suave), `cubic-bezier(.7,0,.2,1)` (t
 
 Tapa el primer segundo, cuando el navegador decodifica el nevado, carga las fuentes y crea las capas de la portada (quien hacía scroll en ese momento notaba el peor tirón). No arregla el scroll: solo cubre el calentamiento.
 
-- **Dibujo**: fondo `#0F1A4D`; el isotipo se ensambla en una rejilla de 9 × 12 píxeles (los bits caen, las llaves entran por los lados, el núcleo parpadea en celeste) y debajo se teclean los 8 bits `01010000` (la «P» en ASCII). Sale hacia arriba con el borde de la franja de píxeles (§3.7). Todo con `steps()`, solo `transform` y `opacity`.
+- **Dibujo**: fondo `#0F1A4D`; el isotipo se ensambla en una rejilla de 9 × 12 píxeles (los bits caen, las llaves entran por los lados, el núcleo parpadea en oro) y debajo se teclean los 8 bits `01010000` (la «P» en ASCII). Sale hacia arriba con el borde de la franja de píxeles (§3.7). Todo con `steps()`, solo `transform` y `opacity`.
 - **Duración**: 1.2–1.8 s en total. Espera a fuentes y carga con un mínimo de 0.8 s y un tope de 1.4 s, más 0.4 s de salida (`src/lib/intro.ts`).
 - **Una vez por visita** (`sessionStorage`; cualquier página la da por vista). No aparece con movimiento reducido, en páginas pre-renderizadas ni en navegadores automatizados (salvo `?intro`, para su prueba). Se salta con un clic o una tecla.
 - **Sin red**: CSS y script en línea, sin imágenes. Queda bajo el grano fijo de la página (no pinta el suyo); la barra espera oculta y entra al terminar.
@@ -224,7 +224,7 @@ View Transitions API nativa (`@view-transition { navigation: auto; }`), sin JS:
 
 ### 5.1 Panel del próximo evento (Inicio)
 
-Dos columnas: izquierda (etiqueta, nombre, par de etiquetas, fecha/lugar/modalidad, texto de inscripciones, botones lado a lado); derecha centrada (días : horas en Silkscreen grande, binario de 8 bits de los días, "Days in code: N"). Debajo, barra de 40 celdas que se llena en una ventana de 60 días antes del evento (celda actual en celeste).
+Dos columnas: izquierda (etiqueta, nombre, par de etiquetas, fecha/lugar/modalidad, texto de inscripciones, botones lado a lado); derecha centrada (días : horas en Silkscreen grande, binario de 8 bits de los días, "Days in code: N"). Debajo, barra de 40 celdas que se llena en una ventana de 60 días antes del evento (celda actual en oro).
 
 ### 5.2 Vitrina de proyectos
 
@@ -258,7 +258,7 @@ Dos columnas: izquierda (etiqueta, nombre, par de etiquetas, fecha/lugar/modalid
 
 ## 6. Accesibilidad
 
-- Contraste AA en todo el texto (el celeste claro nunca como texto sobre papel).
+- Contraste AA en todo el texto (el oro claro nunca como texto sobre papel).
 - Foco visible: `outline: 2px solid currentColor; outline-offset: 4px`.
 - Titulares animados por letra: el `h1` lleva `aria-label` con el texto completo y las letras `aria-hidden`.
 - Cuenta regresiva: `role="timer"` con `aria-label` legible ("Faltan 27 días y 20 horas").
