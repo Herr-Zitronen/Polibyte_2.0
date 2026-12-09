@@ -61,6 +61,16 @@ p:not(.pb-h1) {
   color: var(--pb-ink);
 }
 
+/* WOR-200: matriz de puntos estática, arriba a la derecha y desvanecida. Decorativa. */
+.pb-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(242, 244, 250, 0.28) 1px, transparent 1.6px) 0 0 / 14px 14px;
+  -webkit-mask-image: radial-gradient(640px 460px at 100% 0, #000, transparent 72%);
+  mask-image: radial-gradient(640px 460px at 100% 0, #000, transparent 72%);
+}
+
 .pb-sr-only {
   position: absolute;
   width: 1px;
