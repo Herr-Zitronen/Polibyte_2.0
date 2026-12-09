@@ -35,12 +35,12 @@ describe('tarjeta · escala única', () => {
 });
 
 describe('tarjeta · nodos en las 4 esquinas', () => {
-  it('cuatro esquinas a −4px, sin porcentajes ni max()', () => {
+  it('cuatro esquinas a ras (−1px), sin porcentajes ni max()', () => {
     for (const rule of [
-      /\.n1 \{[^}]*top: -4px;[^}]*left: -4px/,
-      /\.n2 \{[^}]*top: -4px;[^}]*right: -4px/,
-      /\.n3 \{[^}]*bottom: -4px;[^}]*right: -4px/,
-      /\.n4 \{[^}]*bottom: -4px;[^}]*left: -4px/,
+      /\.n1 \{[^}]*top: -1px;[^}]*left: -1px/,
+      /\.n2 \{[^}]*top: -1px;[^}]*right: -1px/,
+      /\.n3 \{[^}]*bottom: -1px;[^}]*right: -1px/,
+      /\.n4 \{[^}]*bottom: -1px;[^}]*left: -1px/,
     ])
       expect(card).toMatch(rule);
     expect(card).not.toMatch(/max\(|--pb-n-gap|\d%/);

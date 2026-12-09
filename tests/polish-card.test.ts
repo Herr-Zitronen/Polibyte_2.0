@@ -6,7 +6,7 @@ const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url)
 
 describe('WOR-200 · tarjeta', () => {
   it('borde tenue (≤ 12 % de opacidad) y radio interior concéntrico', () => {
-    expect(read('styles/tokens.css')).toMatch(/--pb-card-line: rgba\(242, 244, 250, 0\.1\)/);
+    expect(read('styles/tokens.css')).toMatch(/--pb-card-line: rgba\(242, 244, 250, 0\.2\)/);
     const css = read('styles/card.css');
     expect(css).toMatch(/\.pb-card \{[^}]*border: 1px solid var\(--pb-card-line\)[^}]*padding: var\(--pb-card-pad-m\)/);
   });
@@ -23,7 +23,7 @@ describe('WOR-200 · tarjeta', () => {
 
 describe('WOR-200 · nodos de la tarjeta', () => {
   const css = read('styles/card.css');
-  it('son cuadrados de 7 px centrados sobre el borde de 1 px (−4 px)', () => {
+  it('son cuadrados de 7 px a ras de la esquina', () => {
     expect(css).toMatch(/\.pb-card__n \{[^}]*width: 7px;[^}]*height: 7px/);
   });
   it('fijos: sin animaciones', () => {

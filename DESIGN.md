@@ -107,10 +107,10 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 ### 3.5 Tarjetas con nodos (`Card`)
 
 Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
-- Un solo borde de 1px al 10 % (`--pb-card-line`) y radio 12px. Sin marco interior: nada de caja dentro de caja.
+- Un solo borde de 1px visible (20 % sobre oscuro, 18 % sobre claro) y radio 12px. Sin marco interior: nada de caja dentro de caja.
 - Padding propio con `size`: `l` 28px (Qué hacemos), `m` 24px (por defecto), `s` 20px, `flush` 0 (el contenido trae el suyo: filas, equipo, Únete, columnas, formularios). Tokens `--pb-card-pad-l/m/s`.
 - Dos superficies: oscura (degradado azul) y clara (blanco con sombra suave), la sombra solo vive en `card.css`. La activa (`is-active`) se aclara.
-- Cuatro **nodos cuadrados** de 7px, uno en cada esquina del borde (−4px), simétricos y fuera del contenido. Fijos; también visibles con movimiento reducido.
+- Cuatro **nodos cuadrados** de 7px, a ras de cada esquina (−1px, sobre el arco, nunca sueltos), simétricos y fuera del contenido. Fijos; también visibles con movimiento reducido.
 - Sin dibujo del borde, sin pulso, sin luz que siga al cursor. Los marcos de lista y vitrina usan **cruces** en las esquinas; las tarjetas usan **cuadrados**.
 
 ### 3.6 Filas de eventos

@@ -47,7 +47,7 @@
   --pb-card-pad-l: 28px;
   --pb-card-pad-m: 24px;
   --pb-card-pad-s: 20px;
-  --pb-card-line: rgba(242, 244, 250, 0.1);
+  --pb-card-line: rgba(242, 244, 250, 0.2);
 
   /* §4 Curvas */
   --pb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
