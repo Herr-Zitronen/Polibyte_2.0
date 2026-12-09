@@ -69,7 +69,7 @@
 }
 
 .pb-featL > .pb-tabs {
-  padding: 6px 0 0 6px;
+  padding: var(--pb-card-pad-s) 0 0 var(--pb-card-pad-s);
 }
 
 @media (prefers-reduced-motion: reduce) {

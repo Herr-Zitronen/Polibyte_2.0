@@ -245,9 +245,9 @@
   grid-template-columns: 44px minmax(0, 1fr) 128px 160px;
   gap: 20px;
   align-items: center;
-  padding: 18px 14px;
+  padding: var(--pb-card-pad-s);
   border: 0;
-  border-radius: var(--pb-r-inner);
+  border-radius: var(--pb-r-flush);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -404,7 +404,7 @@
   .pb-row {
     grid-template-columns: 32px minmax(0, 1fr) auto;
     gap: 14px;
-    padding: 20px 8px;
+    padding: var(--pb-card-pad-s) 16px;
   }
 
   .pb-row .pb-st {

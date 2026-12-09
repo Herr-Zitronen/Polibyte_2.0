@@ -77,8 +77,8 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 ### 3.1 Botones (solo dos)
 
-- **Radios (WOR-200, HIG):** concéntricos — radio interior = exterior − (borde + padding). Controles: `--pb-r-control` (8px). Líneas, cruces, paneles y etiquetas siguen rectos.
-- **Tarjeta** (`Card.astro`): borde tenue `--pb-card-line` (10 %), radio 20px, 7px de padding, interior 12px (concéntrico). La activa se aclara. Esquina continua (`corner-shape`) donde hay soporte. Usos: pasos de Unirme y vitrina.
+- **Radios:** tarjeta `--pb-r-card` (12px), controles `--pb-r-control` (8px). Un hijo a sangre dentro de una tarjeta usa `--pb-r-flush` (12 − 1px de borde). Líneas, cruces y etiquetas siguen rectas.
+- **Tarjeta** (`Card.astro`): ver §3.5. Es el único contenedor de tarjeta del sitio.
 - **Primario** (`.pb-b1`): marco de 1px `rgba(242,244,250,.7)`, radio 8px (`--pb-r-control`), padding 4px; dentro, caja blanca `#FFFFFF` con texto `#1A2C78`, radio 3px (concéntrico: 8 − 1 − 4), padding 14px 22px, 15px/500. Hover: la caja sube 2px.
 - **Secundario** (`.pb-b2`): contorno de 1px, radio 8px, padding 18px 26px (misma altura total que el primario). Hover: fondo blanco, texto azul.
 - Tamaño pequeño `.sm` para barra y listas.
@@ -107,8 +107,10 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 ### 3.5 Tarjetas con nodos (`Card`)
 
 Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
-- Borde de 1px al 10 % de opacidad, radio exterior 12px, padding 6px y radio interior 5px (concéntrico: interior = exterior − borde − padding).
-- Cuatro **nodos cuadrados** de 7px sobre el borde, uno por lado, repartidos. Centrados en la línea (−4px) y siempre en un tramo recto: a más de radio + 8px de cualquier esquina. Fijos; también visibles con movimiento reducido.
+- Un solo borde de 1px al 10 % (`--pb-card-line`) y radio 12px. Sin marco interior: nada de caja dentro de caja.
+- Padding propio con `size`: `l` 28px (Qué hacemos), `m` 24px (por defecto), `s` 20px, `flush` 0 (el contenido trae el suyo: filas, equipo, Únete, columnas, formularios). Tokens `--pb-card-pad-l/m/s`.
+- Dos superficies: oscura (degradado azul) y clara (blanco con sombra suave), la sombra solo vive en `card.css`. La activa (`is-active`) se aclara.
+- Cuatro **nodos cuadrados** de 7px, uno en cada esquina del borde (−4px), simétricos y fuera del contenido. Fijos; también visibles con movimiento reducido.
 - Sin dibujo del borde, sin pulso, sin luz que siga al cursor. Los marcos de lista y vitrina usan **cruces** en las esquinas; las tarjetas usan **cuadrados**.
 
 ### 3.6 Filas de eventos

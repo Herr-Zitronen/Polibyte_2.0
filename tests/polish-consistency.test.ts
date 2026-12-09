@@ -20,6 +20,6 @@ describe('ronda 3 · iconos de sección', () => {
 describe('ronda 3 · docente', () => {
   it('el docente va en una tarjeta con nodos y la foto con radio interior', () => {
     expect(read('components/team/Tutor.astro')).toMatch(/<Card[^>]*\bnodes\b[^>]*class="pb-tutor"/);
-    expect(read('styles/tutor.css')).toMatch(/\.pb-tutor-photo \{[^}]*border-radius: var\(--pb-r-inner\)/);
+    expect(read('styles/tutor.css')).toMatch(/\.pb-tutor-photo \{[^}]*border-radius: var\(--pb-r-control\)/);
   });
 });

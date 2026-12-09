@@ -29,7 +29,7 @@
 .pb-tutor-photo {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: var(--pb-r-inner);
+  border-radius: var(--pb-r-control);
   overflow: clip;
   display: flex;
   align-items: center;

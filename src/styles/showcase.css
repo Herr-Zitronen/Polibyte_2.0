@@ -124,7 +124,7 @@
   flex-direction: column;
   overflow: clip;
   border: 1px solid var(--pb-card-line);
-  border-radius: var(--pb-r-inner, 12px);
+  border-radius: var(--pb-r-control);
   background: #0b1440;
   box-sizing: border-box;
 }
