@@ -2,7 +2,7 @@
 // Portada de /unirme/ (design/Unirme.dc.html): titular + panel del formulario de ingreso.
 import Button from '../Button.astro';
 import GlassBackground from '../GlassBackground.astro';
-import Panel from '../Panel.astro';
+import Card from '../Card.astro';
 import '../../styles/tags.css';
 import '../../styles/join.css';
 
@@ -21,7 +21,7 @@ const { formUrl } = Astro.props;
       <h1 class="pb-join-h1">Únete al club.</h1>
       <p class="pb-join-lead">Abierto a toda la carrera y a todo público. Solo necesitas ganas de construir con otros.</p>
     </div>
-    <Panel id="formulario" class="pb-join-form" draw pulse>
+    <Card nodes id="formulario" class="pb-join-form">
       <div class="pb-join-form__grid">
         <div class="pb-join-form__copy">
           <span class="pb-join-open"><span class="pb-dot" aria-hidden="true"></span>inscripciones abiertas</span>
@@ -35,6 +35,6 @@ const { formUrl } = Astro.props;
           <span class="pb-join-note">Se abre en Microsoft Forms, en otra pestaña.</span>
         </div>
       </div>
-    </Panel>
+    </Card>
   </div>
 </section>

@@ -1,35 +1,58 @@
-// H1.6 · Cruces, líneas vivas y paneles (DESIGN §3.4–3.5).
+// WOR-200 · Tarjetas con nodos (reemplazan al Panel con efectos) y líneas vivas (DESIGN §3.4).
 import { expect, test } from '@playwright/test';
 
-test('el panel bajo el pliegue dibuja su borde desde las esquinas al entrar', async ({ page }) => {
+for (const id of ['above', 'below', 'short']) {
+  test(`#${id}: cada nodo es un cuadrado de 7 px con su centro sobre la línea del borde`, async ({ page }) => {
+    await page.goto('/lab/panels/');
+    const card = page.locator(`#${id}`);
+    await card.scrollIntoViewIfNeeded();
+    const m = await card.evaluate((el) => {
+      const r = el.getBoundingClientRect();
+      const radius = parseFloat(getComputedStyle(el).borderTopLeftRadius);
+      return {
+        r: { l: r.left, t: r.top, w: r.width, h: r.height },
+        radius,
+        nodes: [...el.querySelectorAll('.pb-card__n')].map((n) => {
+          const b = n.getBoundingClientRect();
+          return { cls: n.className, w: b.width, h: b.height, cx: b.left + b.width / 2, cy: b.top + b.height / 2 };
+        }),
+      };
+    });
+    expect(m.nodes).toHaveLength(4);
+    const side: Record<string, (n: { cx: number; cy: number }) => { onLine: number; along: number; len: number }> = {
+      n1: (n) => ({ onLine: n.cy - m.r.t, along: n.cx - m.r.l, len: m.r.w }),
+      n2: (n) => ({ onLine: n.cx - (m.r.l + m.r.w), along: n.cy - m.r.t, len: m.r.h }),
+      n3: (n) => ({ onLine: n.cy - (m.r.t + m.r.h), along: n.cx - m.r.l, len: m.r.w }),
+      n4: (n) => ({ onLine: n.cx - m.r.l, along: n.cy - m.r.t, len: m.r.h }),
+    };
+    for (const n of m.nodes) {
+      const key = n.cls.match(/n[1-4]/)![0];
+      expect(n.w).toBe(7);
+      expect(n.h).toBe(7);
+      const s = side[key]!(n);
+      // El borde ocupa 1 px hacia dentro del rectángulo: su línea media está a 0.5 px del extremo.
+      const target = key === 'n1' || key === 'n4' ? 0.5 : -0.5;
+      expect(Math.abs(s.onLine - target), `${key} sobre la línea`).toBeLessThanOrEqual(0.25);
+      // Tramo recto: a más de radio + 3.5 px (medio nodo) de cualquier esquina.
+      expect(s.along, `${key} lejos de la esquina`).toBeGreaterThanOrEqual(m.radius + 3.5);
+      expect(s.len - s.along, `${key} lejos de la otra esquina`).toBeGreaterThanOrEqual(m.radius + 3.5);
+    }
+  });
+}
+
+test('la tarjeta marca cuándo entra y sale de pantalla', async ({ page }) => {
   await page.goto('/lab/panels/');
-  const panel = page.locator('#below');
-  await expect(panel).not.toHaveAttribute('data-drawn', /.*/);
-  await panel.scrollIntoViewIfNeeded();
-  await expect(panel).toHaveAttribute('data-drawn', '');
-  const sides = await panel.locator('.pb-e').evaluateAll((els) =>
-    els.map((el) => {
-      const cs = getComputedStyle(el);
-      return { cls: el.className, prop: cs.transitionProperty, origin: cs.transformOrigin, w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height };
-    }),
-  );
-  expect(sides).toHaveLength(4);
-  for (const s of sides) {
-    expect(s.prop).toContain('transform');
-    // El origen de cada lado está en uno de sus extremos (una esquina del panel).
-    const [ox, oy] = s.origin.split(' ').map(parseFloat) as [number, number];
-    const atEnd = s.w > s.h ? ox === 0 || Math.abs(ox - s.w) < 1 : oy === 0 || Math.abs(oy - s.h) < 1;
-    expect(atEnd, s.cls).toBe(true);
-  }
+  const below = page.locator('#below');
+  await expect(below).toHaveClass(/is-off/);
+  await below.scrollIntoViewIfNeeded();
+  await expect(below).toHaveClass(/is-in/);
+  await expect(below).not.toHaveClass(/is-off/);
 });
 
-test('el pulso se pausa fuera de pantalla y corre dentro', async ({ page }) => {
+test('los nodos siguen visibles con movimiento reducido', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/lab/panels/');
-  const states = () =>
-    page.locator('#below .pb-e.t').evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState));
-  await expect.poll(states).toContain('paused');
-  await page.locator('#below').scrollIntoViewIfNeeded();
-  await expect.poll(states).toContain('running');
+  await expect(page.locator('#above .pb-card__n').first()).toBeVisible();
 });
 
 test.describe('táctil', () => {
@@ -53,22 +76,5 @@ test.describe('táctil', () => {
     await page.waitForLoadState('load');
     const ev = await page.evaluate(() => (window as unknown as { __ev: string[] }).__ev);
     expect(ev).not.toContain('pointermove');
-  });
-
-  test('con hover sí se registra (control)', async ({ page }) => {
-    await page.addInitScript(() => {
-      const seen: string[] = [];
-      (window as unknown as { __ev: string[] }).__ev = seen;
-      const add = document.addEventListener.bind(document);
-      document.addEventListener = (type: string, ...rest: [EventListenerOrEventListenerObject, AddEventListenerOptions?]) => {
-        seen.push(type);
-        add(type, ...rest);
-      };
-    });
-    await page.goto('/lab/panels/');
-    await page.waitForLoadState('load');
-    const ev = await page.evaluate(() => (window as unknown as { __ev: string[] }).__ev);
-    const fine = await page.evaluate(() => matchMedia('(hover: hover)').matches);
-    if (fine) expect(ev).toContain('pointermove');
   });
 });

@@ -1,12 +1,12 @@
 ---
-// Panel del próximo evento (DESIGN §5.1). Los números se calculan en el build (sin JS ya se ven);
+// Tarjeta del próximo evento (DESIGN §5.1). Los números se calculan en el build (sin JS ya se ven);
 // la isla countdown.ts los refresca con la hora real cada minuto.
 import { modeLabel } from '../../lib/mode-label';
 import { eventStart, longDate, nextEventView } from '../../lib/next-event-view';
 import { typeLine } from '../../lib/events';
 import type { EventData } from '../../content/schemas';
 import Button from '../Button.astro';
-import Panel from '../Panel.astro';
+import Card from '../Card.astro';
 import TagPair from '../TagPair.astro';
 import Tag from '../Tag.astro';
 import '../../styles/next-event.css';
@@ -24,7 +24,7 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
 {
   event && view && (
     <div class="pb-container pb-next-wrap">
-      <Panel id="proximo" class="pb-panel" draw pulse>
+      <Card nodes id="proximo" class="pb-panel">
         <div class="pb-pgrid" data-countdown={eventStart(event).toISOString()}>
           <div class="pb-pc pb-pc-info">
             <div class="pb-pc-stack">
@@ -104,7 +104,7 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
             <span data-cd="percent">{view.percent}</span>% del camino
           </span>
         </div>
-      </Panel>
+      </Card>
     </div>
   )
 }

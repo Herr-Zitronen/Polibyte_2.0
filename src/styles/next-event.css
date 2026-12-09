@@ -214,8 +214,8 @@
   animation-delay: calc(0.3s + var(--i, 0) * 0.08s);
 }
 
-.pb-fx.is-off .pb-sep,
-.pb-fx.is-off .pb-cursor {
+[data-fx].is-off .pb-sep,
+[data-fx].is-off .pb-cursor {
   animation-play-state: paused;
 }
 

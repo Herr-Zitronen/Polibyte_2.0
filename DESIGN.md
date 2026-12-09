@@ -104,17 +104,16 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 - Cruz: 25×25px, trazos de 1px, centrada en la intersección. Solo donde hay una intersección real.
 - Línea viva: un destello blanco (18% del largo) recorre la línea cada 9s. Se usa en líneas importantes: bajo el título de "Próximos eventos", borde superior de listas, línea vertical del calendario, años del archivo.
 
-### 3.5 Paneles (`.pb-fx`)
+### 3.5 Tarjetas con nodos (`Card`)
 
-Próximo evento, proyecto destacado, datos clave, formulario de ingreso, cuadro "Únete".
-- **A. Borde que se dibuja** al entrar en pantalla, lado por lado desde las cruces.
-- **B. Pulso por el perímetro** cada 10s; cada cruz se ilumina en verde al pasar.
-- **C. Luz que sigue al cursor** (solo dispositivos con hover) y el tramo de borde más cercano se enciende.
-- Tarjetas secundarias: solo C. Tarjetas de directiva: B solo mientras hay hover.
+Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
+- Borde de 1px al 10 % de opacidad, radio exterior 12px, padding 6px y radio interior 5px (concéntrico: interior = exterior − borde − padding).
+- Cuatro **nodos cuadrados** de 7px sobre el borde, uno por lado, repartidos. Centrados en la línea (−4px) y siempre en un tramo recto: a más de radio + 8px de cualquier esquina. Fijos; también visibles con movimiento reducido.
+- Sin dibujo del borde, sin pulso, sin luz que siga al cursor. Los marcos de lista y vitrina usan **cruces** en las esquinas; las tarjetas usan **cuadrados**.
 
 ### 3.6 Filas de eventos
 
-Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con barra izquierda verde de 3px y brillo superior de 1px.
+La fila seleccionada es un poco más clara, con barra izquierda verde de 3px y brillo superior de 1px. Sin luz que siga al cursor.
 
 ### 3.7 Franja de píxeles (divisor de secciones)
 

@@ -78,9 +78,6 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
               <span class="pb-hl top" aria-hidden="true" />
               {rows.map((r, i) => (
                 <button type="button" class:list={['pb-row', { sel: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-pick={r.id}>
-                  <span class="pb-glow" aria-hidden="true">
-                    <span />
-                  </span>
                   <span class="pb-num">{r.num}</span>
                   <span class="pb-name">
                     <span class="pb-rname">{r.title}</span>

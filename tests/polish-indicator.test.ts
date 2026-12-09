@@ -11,7 +11,7 @@ describe('WOR-200 · indicador', () => {
   });
 
   it('se arma al entrar y la pastilla de estado va sin punto por defecto', () => {
-    expect(read('styles/tags.css')).toMatch(/\.pb-fx\.is-in \.pb-dot::before[^{]*\{[^}]*animation:\s*pb-pix/);
+    expect(read('styles/tags.css')).toMatch(/\[data-fx\]\.is-in \.pb-dot::before[^{]*\{[^}]*animation:\s*pb-pix/);
     expect(read('components/Status.astro')).toMatch(/dot = false/);
     expect(read('components/home/UpcomingEvents.astro')).not.toMatch(/dot=/);
   });

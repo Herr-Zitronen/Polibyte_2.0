@@ -54,12 +54,12 @@
   bottom: 0;
 }
 
-.pb-fx.is-in .pb-dot::before,
-.pb-fx.is-in .pb-dot::after {
+[data-fx].is-in .pb-dot::before,
+[data-fx].is-in .pb-dot::after {
   animation: pb-pix 0.45s steps(3) both;
 }
 
-.pb-fx.is-in .pb-dot::before {
+[data-fx].is-in .pb-dot::before {
   animation-delay: 0.25s;
 }
 
@@ -124,8 +124,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pb-fx.is-in .pb-dot::before,
-  .pb-fx.is-in .pb-dot::after {
+  [data-fx].is-in .pb-dot::before,
+  [data-fx].is-in .pb-dot::after {
     animation: none;
   }
 }

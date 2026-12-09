@@ -58,14 +58,14 @@ describe('A2 · una sola capa de grano por página, fija', () => {
 });
 
 describe('A3 · efectos y pausa fuera de pantalla', () => {
-  it('initFx se arranca una vez desde Base.astro, no desde cada Panel', () => {
+  it('initFx se arranca una vez desde Base.astro, no desde cada tarjeta', () => {
     expect(read('src/layouts/Base.astro')).toMatch(/initFx\(\)/);
-    expect(read('src/components/Panel.astro')).not.toMatch(/initFx/);
+    expect(read('src/components/Card.astro')).not.toMatch(/initFx/);
   });
 
   it('fx.ts no sale antes de observar el hero cuando la página no tiene paneles', () => {
     const fx = read('src/scripts/fx.ts');
-    const early = fx.indexOf('if (!panels.length) return');
+    const early = fx.indexOf('if (!cards.length) return');
     const hero = fx.indexOf('.pb-hero');
     expect(hero).toBeGreaterThan(-1);
     if (early > -1) expect(early).toBeGreaterThan(hero);

@@ -131,7 +131,7 @@
 }
 
 /* Fotos y capturas nítidas: la capa de grano (z 10) no debe cubrirlas. Se suben a z 11, bajo la barra (z 20).
-   La tarjeta de miembro entera (.pb-mem) sube porque .pb-fx aísla su contexto de apilamiento: la foto sola no podría.
+   La tarjeta de miembro entera (.pb-mem) sube porque .pb-card aísla su contexto de apilamiento: la foto sola no podría.
    Cualquier miembro, tutor o captura nuevo usa estos mismos componentes y hereda la regla. */
 .pb-mem,
 .pb-tutor-photo,

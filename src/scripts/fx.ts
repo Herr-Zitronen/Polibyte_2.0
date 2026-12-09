@@ -1,6 +1,5 @@
-// Paneles y efectos: UN IntersectionObserver y UN listener de cursor para todos (DESIGN §3.5).
+// Efectos de página: UN IntersectionObserver y UN listener de cursor para todos (DESIGN §3.5).
 import { lineOffset, reedOffset, type Pointer } from '../lib/line-parallax';
-import { nearestEdge } from '../lib/nearest-edge';
 
 let started = false;
 
@@ -84,22 +83,17 @@ function initFollow(): void {
   });
 }
 
-/** Arranca una sola vez por página (Base.astro). */
+/** Arranca una sola vez por página (Base.astro). Las tarjetas con nodos ([data-fx]) solo avisan cuándo
+ *  están en pantalla: `is-off` fuera (pausa la cuenta regresiva) e `is-in` la primera vez que entran
+ *  (arma el indicador de estado una vez). Sin cursor ni dibujo del borde. */
 export function initFx(): void {
   if (started) return;
   started = true;
   initOffscreen();
   initFollow();
-  const panels = [...document.querySelectorAll<HTMLElement>('[data-fx]')];
-  if (!panels.length) return;
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  // A: se arma (borde a escala 0) solo si el panel empieza fuera de pantalla.
-  const vh = window.innerHeight;
-  for (const el of panels) {
-    el.classList.add('is-off');
-    if (!reduce && el.classList.contains('pb-draw') && el.getBoundingClientRect().top > vh * 0.9) el.classList.add('pb-arm');
-  }
+  const cards = [...document.querySelectorAll<HTMLElement>('[data-fx]')];
+  if (!cards.length) return;
+  for (const el of cards) el.classList.add('is-off');
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -113,28 +107,5 @@ export function initFx(): void {
     },
     { threshold: [0, 0.15] },
   );
-  for (const el of panels) io.observe(el);
-
-  // C: sin cursor (táctil) no se registra nada.
-  if (reduce || !matchMedia('(hover: hover)').matches) return;
-  let px = 0;
-  let py = 0;
-  let target: HTMLElement | null = null;
-  let raf = 0;
-  const apply = () => {
-    raf = 0;
-    if (!target) return;
-    const r = target.getBoundingClientRect();
-    target.style.setProperty('--gx', `${Math.round(px - r.left)}px`);
-    target.style.setProperty('--gy', `${Math.round(py - r.top)}px`);
-    target.dataset['edge'] = nearestEdge({ x: px, y: py }, r);
-  };
-  onPointer((x, y, evTarget) => {
-    px = x;
-    py = y;
-    const t = evTarget instanceof Element ? evTarget.closest<HTMLElement>('[data-fx]') : null;
-    if (target && target !== t) delete target.dataset['edge'];
-    target = t;
-    if (!raf) raf = requestAnimationFrame(apply);
-  });
+  for (const el of cards) io.observe(el);
 }
