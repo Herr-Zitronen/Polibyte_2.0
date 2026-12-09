@@ -1,9 +1,15 @@
 /* WOR-200 · Tarjeta. Concéntrica: radio interior = exterior − (borde 1 + padding 6). */
 .pb-card {
   --pb-r-inner: calc(var(--pb-r-card) - 7px);
+  position: relative;
+  isolation: isolate;
   border: 1px solid var(--pb-card-line);
   border-radius: var(--pb-r-card);
   padding: 6px;
+}
+
+/* Fondo con :where para que el fondo propio de cada tarjeta (.pb-panel, .pb-mem…) gane sin importar el orden. */
+:where(.pb-card) {
   background: rgba(242, 244, 250, 0.04);
 }
 
@@ -13,6 +19,9 @@
 
 .pb-on-light .pb-card {
   --pb-card-line: rgba(19, 32, 90, 0.1);
+}
+
+:where(.pb-on-light .pb-card) {
   background: rgba(255, 255, 255, 0.5);
 }
 
@@ -21,3 +30,39 @@
   box-shadow: 0 16px 40px -24px rgba(19, 32, 90, 0.35);
 }
 
+/* Nodos: cuadrados de 7 px. Con left/top de −4 px su centro cae en −0.5 px, la mitad del borde de 1 px.
+   Uno por lado y siempre sobre un tramo recto: a más de radio + 8 px de cualquier esquina (el % solo
+   no basta en tarjetas bajas). Fijos y visibles también con movimiento reducido. */
+.pb-card__n {
+  --pb-n-gap: calc(var(--pb-r-card) + 8px);
+  position: absolute;
+  z-index: 2;
+  width: 7px;
+  height: 7px;
+  background: var(--pb-white);
+  pointer-events: none;
+}
+
+.pb-on-light .pb-card__n {
+  background: var(--pb-ink);
+}
+
+.pb-card__n.n1 {
+  top: -4px;
+  left: max(var(--pb-n-gap), 18%);
+}
+
+.pb-card__n.n2 {
+  right: -4px;
+  top: max(var(--pb-n-gap), 34%);
+}
+
+.pb-card__n.n3 {
+  bottom: -4px;
+  right: max(var(--pb-n-gap), 22%);
+}
+
+.pb-card__n.n4 {
+  left: -4px;
+  bottom: max(var(--pb-n-gap), 30%);
+}

@@ -20,3 +20,21 @@ describe('WOR-200 · tarjeta', () => {
     expect(read('components/join/JoinSteps.astro')).toMatch(/<Card[\s\S]*as="li"/);
   });
 });
+
+describe('WOR-200 · nodos de la tarjeta', () => {
+  const css = read('styles/card.css');
+  it('son cuadrados de 7 px centrados sobre el borde de 1 px (−4 px)', () => {
+    expect(css).toMatch(/\.pb-card__n \{[^}]*width: 7px;[^}]*height: 7px/);
+    for (const rule of [/\.n1 \{[^}]*top: -4px/, /\.n2 \{[^}]*right: -4px/, /\.n3 \{[^}]*bottom: -4px/, /\.n4 \{[^}]*left: -4px/]) expect(css).toMatch(rule);
+  });
+  it('uno por lado y lejos de las esquinas (radio + 8 px)', () => {
+    expect(css).toMatch(/--pb-n-gap: calc\(var\(--pb-r-card\) \+ 8px\)/);
+    expect(css.match(/max\(var\(--pb-n-gap\)/g)).toHaveLength(4);
+  });
+  it('fijos: sin animaciones', () => {
+    expect(css).not.toMatch(/animation|transition|@keyframes/);
+  });
+  it('Card.astro los dibuja ocultos al lector de pantalla', () => {
+    expect(read('components/Card.astro')).toMatch(/<i class="pb-card__n n1" aria-hidden="true"/);
+  });
+});
