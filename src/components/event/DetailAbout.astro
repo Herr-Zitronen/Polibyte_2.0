@@ -23,7 +23,7 @@ const body = Astro.slots.has('default') ? (await Astro.slots.render('default')).
         <h2 class="pb-dabout__lead">{pitch ?? summary}</h2>
         {body && <div class="pb-dbody" set:html={body} />}
       </div>
-      <Card nodes class="pb-dfacts">
+      <Card dots class="pb-dfacts">
         <dl>
           {
             facts.map((f) => (

@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
 describe('fondo de tarjetas', () => {
-  it('la tarjeta base es un sólido en relieve con luz superior (sin vidrio ni blur)', () => {
-    expect(read('styles/card.css')).toMatch(/:where\(\.pb-card\) \{[^}]*background: #16257a[^}]*inset 0 1px 0/);
+  it('la tarjeta base es un sólido plano (sin vidrio ni blur)', () => {
+    expect(read('styles/card.css')).toMatch(/:where\(\.pb-card\) \{[^}]*background: #16257a/);
     expect(read('styles/card.css')).not.toMatch(/backdrop-filter/);
   });
   it('ninguna tarjeta se pinta con su propio fondo translúcido', () => {

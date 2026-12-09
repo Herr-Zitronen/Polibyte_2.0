@@ -1,5 +1,5 @@
 ---
-// Laboratorio de tarjetas con nodos y líneas vivas (no enlazado, noindex).
+// Laboratorio de tarjetas planas con contorno punteado y líneas vivas (no enlazado, noindex).
 import LiveLine from '../../components/LiveLine.astro';
 import Card from '../../components/Card.astro';
 import Base from '../../layouts/Base.astro';
@@ -10,15 +10,15 @@ import Base from '../../layouts/Base.astro';
     <section class="pb-section">
       <div class="pb-container">
         <h1 style="position: relative; padding-bottom: 16px">Tarjetas <LiveLine style="left: 0; right: 0; bottom: 0" /></h1>
-        <Card nodes id="above">
+        <Card dots id="above">
           <div style="padding: 48px">Alta · visible al cargar</div>
         </Card>
         <div style="height: 150vh"></div>
-        <Card nodes id="below">
+        <Card dots id="below">
           <div style="padding: 48px">Alta · bajo el pliegue</div>
         </Card>
         <div style="height: 40vh"></div>
-        <Card nodes id="short" style="max-width: 360px">
+        <Card dots id="short" style="max-width: 360px">
           <div style="padding: 12px">Baja y estrecha</div>
         </Card>
       </div>

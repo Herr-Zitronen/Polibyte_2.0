@@ -78,7 +78,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 ### 3.1 Botones (solo dos)
 
 - **Radios (WOR-200, HIG):** concéntricos — radio interior = exterior − (borde + padding). Controles: `--pb-r-control` (8px). Líneas, cruces, paneles y etiquetas siguen rectos.
-- **Tarjeta** (`Card.astro`): borde tenue `--pb-card-line` (10 %), radio 20px, 7px de padding, interior 12px (concéntrico). La activa se aclara. Esquina continua (`corner-shape`) donde hay soporte. Usos: pasos de Unirme y vitrina.
+- **Tarjeta** (`Card.astro`): hoja plana, radio 28px (`--pb-r-card`), 6px de padding y borde de 1px transparente, interior 21px (concéntrico). Ver §3.5.
 - **Primario** (`.pb-b1`): marco de 1px `rgba(242,244,250,.7)`, radio 8px (`--pb-r-control`), padding 4px; dentro, caja blanca `#FFFFFF` con texto `#1A2C78`, radio 3px (concéntrico: 8 − 1 − 4), padding 14px 22px, 15px/500. Hover: la caja sube 2px.
 - **Secundario** (`.pb-b2`): contorno de 1px, radio 8px, padding 18px 26px (misma altura total que el primario). Hover: fondo blanco, texto azul.
 - Tamaño pequeño `.sm` para barra y listas.
@@ -104,12 +104,15 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 - Cruz: 25×25px, trazos de 1px, centrada en la intersección. Solo donde hay una intersección real.
 - Línea viva: un destello blanco (18% del largo) recorre la línea cada 9s. Se usa en líneas importantes: bajo el título de "Próximos eventos", borde superior de listas, línea vertical del calendario, años del archivo.
 
-### 3.5 Tarjetas con nodos (`Card`)
+### 3.5 Tarjetas planas (`Card`)
 
-Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
-- Borde de 1px al 10 % de opacidad, radio exterior 12px, padding 6px y radio interior 5px (concéntrico: interior = exterior − borde − padding).
-- Cuatro **nodos cuadrados** de 7px sobre el borde, uno por lado, repartidos. Centrados en la línea (−4px) y siempre en un tramo recto: a más de radio + 8px de cualquier esquina. Fijos; también visibles con movimiento reducido.
-- Sin dibujo del borde, sin pulso, sin luz que siga al cursor. Los marcos de lista y vitrina usan **cruces** en las esquinas; las tarjetas usan **cuadrados**.
+Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete", pasos, vitrina, Qué hacemos y tarjetas de la directiva.
+- **Hoja mate**: fondo plano (`#16257A` sobre oscuro, `#FBFCFE` sobre papel; la activa, un tono más clara). Sin sombra, degradado, vidrio, grano propio ni nodos.
+- **Radio** exterior 28px (40px en el cuadro "Únete"), padding 6px y borde de 1px transparente; radio interior = exterior − borde − padding (21px). Todo el espaciado en múltiplos de 4: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96. Relleno de contenido 40px; separación entre tarjetas y filas 24px.
+- **Sube sobre el grano de página** (`z-index: 11`), como las fotos: se ve limpia y no "nada" al desplazarse.
+- **Contorno punteado** (`dots`): un `border: 2px dotted` a 8px dentro del borde (14px en "Únete"), concéntrico, que nace en la esquina superior derecha y se desvanece (`mask-image` lineal), igual que los arcos de puntos de las secciones. Estático y decorativo.
+- **Texto**: 17px / 1.65, tracking 0 y medida de 34ch (40ch en "Únete"). Etiqueta Silkscreen de 12px en `--pb-accent-strong` sobre claro.
+- Sin dibujo del borde, sin pulso, sin luz que siga al cursor.
 
 ### 3.6 Filas de eventos
 

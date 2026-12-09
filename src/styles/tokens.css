@@ -42,7 +42,7 @@
 
   /* §3 Radios (WOR-200). Concéntricos: interior = exterior − (borde + padding). */
   --pb-r-control: 8px;
-  --pb-r-card: 12px;
+  --pb-r-card: 28px;
   --pb-card-line: rgba(242, 244, 250, 0.1);
 
   /* §4 Curvas */

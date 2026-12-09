@@ -1,5 +1,5 @@
 ---
-// Cierre de Inicio antes del pie (design/Main.dc.html #unirme): panel con vidrio y llamada a unirse.
+// Cierre de Inicio antes del pie (design/Main.dc.html #unirme): hoja plana con titular a la izquierda y llamada a unirse a la derecha.
 import Button from '../Button.astro';
 import GlassBackground from '../GlassBackground.astro';
 import Card from '../Card.astro';
@@ -10,11 +10,13 @@ import '../../styles/join-cta.css';
 <section id="unirme" class="pb-glass pb-joincta" data-bg>
   <GlassBackground image="join" parallax="view" fadeTo="var(--pb-blue-750)" fadeFrom="var(--pb-blue-700)" />
   <div class="pb-content pb-container pb-joincta__in">
-    <Card nodes class="pb-joincta__panel">
+    <Card dots class="pb-joincta__panel">
       <div class="pb-joincta__body">
         <h2>Abierto a todos. Sin requisitos.</h2>
-        <p>Si quieres construir, competir o aprender con otros, ya eres parte. Llena el formulario y te sumamos al grupo.</p>
-        <Button variant="primary" href="/unirme/">Quiero unirme</Button>
+        <div class="pb-joincta__side">
+          <p>Si quieres construir, competir o aprender con otros, ya eres parte. Llena el formulario y te sumamos al grupo.</p>
+          <Button variant="primary" href="/unirme/">Quiero unirme</Button>
+        </div>
       </div>
     </Card>
   </div>

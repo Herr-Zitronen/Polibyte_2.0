@@ -77,7 +77,7 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
             <p class="pb-cal-quote">Un ciclo para construir en serio: competimos fuera, enseñamos dentro y nos juntamos siempre.</p>
             <ul class="pb-rows">
               {rows.map((r, i) => (
-                <Card as="li" nodes class="pb-rowcard">
+                <Card as="li" dots class="pb-rowcard">
                 <button type="button" class:list={['pb-row', { sel: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-pick={r.id}>
                   <span class="pb-num">{r.num}</span>
                   <span class="pb-name">

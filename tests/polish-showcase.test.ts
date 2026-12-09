@@ -13,8 +13,8 @@ describe('WOR-200 · vitrina', () => {
 
   it('ambos son Card y el marco usa el radio interior', () => {
     const astro = read('components/events/Showcase.astro');
-    expect(astro).toMatch(/<Card as="article" nodes class="pb-feat"/);
-    expect(astro).toMatch(/<Card as="article" nodes class="pb-pcard"/);
+    expect(astro).toMatch(/<Card as="article" dots class="pb-feat"/);
+    expect(astro).toMatch(/<Card as="article" dots class="pb-pcard"/);
     expect(css).toMatch(/\.pb-browser \{[^}]*border-radius: var\(--pb-r-inner/);
   });
 });
