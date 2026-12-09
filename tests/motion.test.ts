@@ -180,7 +180,7 @@ describe('F10 · hover por letra del titular', () => {
 
 describe('F9 · iconos', () => {
   it('Directiva y Proyectos destacados llevan el chip de 34×34', () => {
-    expect(read('src/components/team/Board.astro')).toMatch(/<SectionChip \/>/);
+    expect(read('src/components/team/Board.astro')).toMatch(/<SectionChip icon="cpu" \/>/);
     expect(read('src/components/events/Showcase.astro')).toMatch(/<SectionChip \/>/);
     expect(read('src/components/home/UpcomingEvents.astro')).toMatch(/<SectionChip \/>/);
     const chip = read('src/components/SectionChip.astro');
