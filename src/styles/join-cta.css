@@ -16,8 +16,8 @@
   padding: 80px 72px;
 }
 .pb-joincta__body h2 {
-  margin: 0; text-align: left; font-weight: 800;
-  font-size: clamp(36px, 4.6vw, 64px); letter-spacing: -0.065em; line-height: 0.98;
+  margin: 0; max-width: 14ch; text-align: left; font-weight: 800;
+  font-size: clamp(36px, 5.2vw, 76px); letter-spacing: -0.065em; line-height: 0.98;
 }
 .pb-joincta__side { display: flex; flex-direction: column; align-items: flex-start; gap: 32px; }
 .pb-joincta__side p { margin: 0; max-width: 40ch; font-size: 17px; line-height: 1.65; }

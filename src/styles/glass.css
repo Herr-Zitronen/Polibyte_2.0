@@ -130,16 +130,6 @@
   view-transition-name: pb-grain;
 }
 
-/* Las hojas (.pb-card, z 11) deben escapar del contexto de la sección para quedar sobre el grano de página:
-   en las secciones con vidrio que contienen una, ni la sección aísla ni su contenido abre contexto. */
-.pb-glass:has(.pb-card) {
-  isolation: auto;
-}
-
-.pb-content:has(.pb-card) {
-  z-index: auto;
-}
-
 /* Fotos y capturas nítidas: la capa de grano (z 10) no debe cubrirlas. Se suben a z 11, bajo la barra (z 20).
    La tarjeta de miembro entera (.pb-mem) sube porque .pb-card aísla su contexto de apilamiento: la foto sola no podría.
    Cualquier miembro, tutor o captura nuevo usa estos mismos componentes y hereda la regla. */
