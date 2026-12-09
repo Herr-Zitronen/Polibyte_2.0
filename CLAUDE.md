@@ -35,7 +35,7 @@ Nunca marques una historia como terminada sin pruebas en verde.
 - Solo se animan `transform` y `opacity`. Nunca `filter`/`backdrop-filter`.
 - `prefers-reduced-motion` va al final del CSS y deja todo visible y quieto.
 - Layouts de dos columnas nunca se parten por falta de espacio: se apilan en un punto de quiebre explícito.
-- Acento verde `#7BE3A4` solo en acentos listados en `DESIGN.md §2.1`.
+- Acento celeste `#8FD3FF` (único color de acento) solo en acentos listados en `DESIGN.md §2.1`.
 - Tipos de evento: solo "Del club" y "Competencia"; el aliado es un dato.
 - La vitrina de proyectos de un evento solo aparece con `showcase: "published"`.
 

@@ -57,7 +57,7 @@ const card = (page: OgPage): Node =>
         { position: 'absolute', left: 72, right: 72, bottom: 50, display: 'flex', justifyContent: 'space-between', fontSize: 18 },
         [
           h('span', {}, 'Escuela Superior Politécnica de Chimborazo'),
-          h('span', { fontFamily: 'Silkscreen', fontSize: 16, color: '#7BE3A4' }, 'PoliByte · ESPOCH'),
+          h('span', { fontFamily: 'Silkscreen', fontSize: 16, color: '#8FD3FF' }, 'PoliByte · ESPOCH'),
         ],
       ),
     ],

@@ -1,4 +1,4 @@
-// WOR-200 · El verde reemplaza al amarillo; en fondos claros, un verde oscuro.
+// WOR-200 · Acento único celeste (reemplaza al amarillo y luego al verde); en fondos claros, un celeste oscuro.
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -12,7 +12,12 @@ describe('WOR-200 · acento', () => {
     expect(left).toEqual([]);
   });
 
-  it('la barra clara usa el verde oscuro', () => {
+  it('no queda verde en el código', () => {
+    const left = files.filter((f) => /#7be3a4|123,\s*227,\s*164/i.test(readFileSync(join(SRC, f), 'utf8')));
+    expect(left).toEqual([]);
+  });
+
+  it('la barra clara usa el celeste oscuro', () => {
     expect(readFileSync(join(SRC, 'styles/header.css'), 'utf8')).toMatch(/data-theme='light'\] \.pb-chip \.pb-dot[^{]*\{[^}]*var\(--pb-accent-strong\)/);
   });
 });
