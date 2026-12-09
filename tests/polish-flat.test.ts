@@ -35,6 +35,14 @@ describe('tarjeta plana', () => {
   });
 });
 
+describe('tarjetas dentro de secciones con vidrio', () => {
+  const g = read('styles/glass.css');
+  it('la sección no aísla y su contenido no abre contexto, para que la hoja (z 11) quede sobre el grano', () => {
+    expect(g).toMatch(/\.pb-glass:has\(\.pb-card\) \{[^}]*isolation: auto/);
+    expect(g).toMatch(/\.pb-content:has\(\.pb-card\) \{[^}]*z-index: auto/);
+  });
+});
+
 describe('Qué hacemos con la tarjeta plana', () => {
   const css = read('styles/what-we-do.css');
   it('relleno 40, texto 17/1.65 sin tracking y medida de 34ch', () => {
