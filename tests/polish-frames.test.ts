@@ -13,7 +13,6 @@ describe('WOR-200 · marcos', () => {
   });
 
   it('lo usan la lista de Inicio, el calendario, la vitrina y sus filas', () => {
-    expect(read('components/home/UpcomingEvents.astro')).toMatch(/<FrameCrosses/);
     expect(read('components/events/Calendar.astro')).toMatch(/<FrameCrosses/);
     const s = read('components/events/Showcase.astro');
     expect(s.match(/<FrameCrosses/g)).toHaveLength(2);
@@ -21,7 +20,6 @@ describe('WOR-200 · marcos', () => {
   });
 
   it('cada marco tiene borde superior e inferior de 1 px', () => {
-    expect(read('styles/upcoming.css')).toMatch(/\.pb-rows \{[^}]*border-bottom: 1px/);
     expect(read('styles/calendar.css')).toMatch(/\.pb-calendar__list \{[^}]*border-bottom: 1px/);
     expect(read('styles/showcase.css')).toMatch(/\.pb-plist \{[^}]*border-bottom: 1px/);
     expect(read('styles/showcase.css')).toMatch(/\.pb-vframe \{[^}]*border-block: 1px/);

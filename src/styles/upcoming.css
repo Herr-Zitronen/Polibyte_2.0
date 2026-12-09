@@ -218,17 +218,19 @@
   line-height: 1.08;
 }
 
+/* WOR-200: cada evento es una tarjeta (Card con nodos); el botón de la fila va dentro. */
 .pb-rows {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--pb-line-main);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.pb-rows > .pb-hl {
-  left: 0;
-  right: 0;
-  top: -1px;
+.pb-rowcard:has(.pb-row.sel) {
+  background: rgba(242, 244, 250, 0.1);
 }
 
 /* Fila: botón nativo (teclado gratis). */
@@ -243,9 +245,9 @@
   grid-template-columns: 44px minmax(0, 1fr) 128px 160px;
   gap: 20px;
   align-items: center;
-  padding: 24px 12px;
+  padding: 18px 14px;
   border: 0;
-  border-bottom: 1px solid rgba(242, 244, 250, 0.22);
+  border-radius: var(--pb-r-inner);
   background: transparent;
   color: inherit;
   font: inherit;
@@ -430,15 +432,10 @@
 }
 
 /* WOR-200: un solo punto de atención; los siguientes eventos van en contorno. */
-.pb-row ~ .pb-row .pb-st--upcoming {
+.pb-rowcard ~ .pb-rowcard .pb-st--upcoming {
   border-color: var(--pb-line-frame);
   background: transparent;
   color: var(--pb-white);
-}
-
-/* WOR-200: marco de líneas con cruces en las cuatro esquinas. */
-.pb-rows {
-  border-bottom: 1px solid var(--pb-line-main);
 }
 
 @media (prefers-reduced-motion: reduce) {

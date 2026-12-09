@@ -28,5 +28,5 @@ it('la columna de estado de las filas de Inicio admite "Por confirmar"', () => {
 });
 
 it('solo el primer evento lleva la pastilla rellena', () => {
-  expect(read('upcoming.css')).toMatch(/\.pb-row ~ \.pb-row \.pb-st--upcoming \{[^}]*background: transparent/);
+  expect(read('upcoming.css')).toMatch(/.pb-rowcard ~ .pb-rowcard .pb-st--upcoming \{[^}]*background: transparent/);
 });
