@@ -19,3 +19,12 @@ describe('zonas blancas', () => {
     expect(read('components/events/Calendar.astro')).toMatch(/<Card /);
   });
 });
+
+describe('regresiones en claro', () => {
+  it('la tarjeta activa sobre claro sigue siendo blanca (texto oscuro legible)', () => {
+    expect(read('styles/card.css')).toMatch(/\.pb-on-light \.pb-card\.is-active \{[^}]*background: #ffffff/);
+  });
+  it('los nodos no heredan el padding de los hijos del paso', () => {
+    expect(read('styles/join.css')).toMatch(/\.pb-step > :not\(\.pb-card__n\) \{/);
+  });
+});
