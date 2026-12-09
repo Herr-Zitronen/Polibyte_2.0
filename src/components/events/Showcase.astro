@@ -54,7 +54,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
 
     <div class="pb-vframe">
     <FrameCrosses />
-    <Card as="article" dots class="pb-feat" data-shot-toggle>
+    <Card as="article" nodes class="pb-feat" data-shot-toggle>
       <div class="pb-featL">
         {
           hero.shotMobile && (
@@ -103,7 +103,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
       cards.length > 0 && (
         <div class:list={['pb-pgrid2', cards.length === 1 && 'is-one']}>
           {cards.map((p) => (
-            <Card as="article" dots class="pb-pcard">
+            <Card as="article" nodes class="pb-pcard">
               <div class="pb-browser">
                 <div class="pb-bbar" aria-hidden="true">
                   <span class="pb-sq" /><span class="pb-sq" /><span class="pb-sq" />

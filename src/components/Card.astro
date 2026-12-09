@@ -1,21 +1,31 @@
 ---
-// Tarjeta del sitio: hoja plana, radio exterior 28 px y 7 px hasta el contenido interior (21 px).
-// `dots`: contorno punteado interior que se desvanece (la tarjeta además avisa al script de pantalla con data-fx).
+// WOR-200 · Tarjeta del sitio: borde suave, radio exterior 12 px y 7 px hasta el contenido interior (5 px).
+// `nodes`: cuatro cuadrados sobre el borde, uno por lado, fijos (reemplaza al antiguo Panel con efectos).
 import type { HTMLAttributes } from 'astro/types';
 import '../styles/card.css';
 
 interface Props extends HTMLAttributes<'div'> {
   as?: 'div' | 'article' | 'li' | 'section';
-  /** La destacada es un tono más clara. */
+  /** La destacada se eleva un poco sobre las demás. */
   active?: boolean;
-  /** Contorno punteado interior. */
-  dots?: boolean;
+  /** Cuadrados sobre el borde, uno por lado. */
+  nodes?: boolean;
   [key: `data-${string}`]: unknown;
 }
 
-const { as: Tag = 'div', active = false, dots = false, class: cls, ...rest } = Astro.props;
+const { as: Tag = 'div', active = false, nodes = false, class: cls, ...rest } = Astro.props;
 ---
 
-<Tag class:list={['pb-card', active && 'is-active', dots && 'has-dots', cls]} data-fx={dots ? '' : undefined} {...rest}>
+<Tag class:list={['pb-card', active && 'is-active', nodes && 'has-nodes', cls]} data-fx={nodes ? '' : undefined} {...rest}>
+  {
+    nodes && (
+      <>
+        <i class="pb-card__n n1" aria-hidden="true" />
+        <i class="pb-card__n n2" aria-hidden="true" />
+        <i class="pb-card__n n3" aria-hidden="true" />
+        <i class="pb-card__n n4" aria-hidden="true" />
+      </>
+    )
+  }
   <slot />
 </Tag>

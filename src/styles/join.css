@@ -25,7 +25,7 @@
 .pb-join-steps__title { margin: 0; font-weight: 800; font-size: var(--pb-fs-section); letter-spacing: -0.075em; line-height: 0.95; }
 .pb-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
 .pb-step { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 16px; align-items: start; }
-.pb-step > * { padding-block: 21px; }
+.pb-step > :not(.pb-card__n) { padding-block: 21px; }
 .pb-step > .pb-stepn { padding-left: 21px; }
 .pb-step > div { display: flex; flex-direction: column; gap: 8px; padding-right: 21px; }
 .pb-stepn { font-family: var(--pb-font-pixel); font-weight: 700; font-size: 32px; line-height: 1; }

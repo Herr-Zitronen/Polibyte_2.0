@@ -24,7 +24,7 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
 {
   event && view && (
     <div class="pb-container pb-next-wrap">
-      <Card dots id="proximo" class="pb-panel">
+      <Card nodes id="proximo" class="pb-panel">
         <div class="pb-pgrid" data-countdown={eventStart(event).toISOString()}>
           <div class="pb-pc pb-pc-info">
             <div class="pb-pc-stack">
@@ -112,7 +112,7 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
 {
   !event && (
     <div class="pb-container pb-next-wrap">
-      <Card dots id="proximo" class="pb-panel pb-panel--tbd">
+      <Card nodes id="proximo" class="pb-panel pb-panel--tbd">
         <div class="pb-tbd">
           <span class="pb-plabel">
             <span class="pb-dot" aria-hidden="true" />

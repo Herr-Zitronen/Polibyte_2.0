@@ -1,4 +1,4 @@
-// WOR-200 · El Panel con efectos (dibujo, pulso, luz del cursor, cruces animadas) se reemplaza por Card con contorno punteado.
+// WOR-200 · El Panel con efectos (dibujo, pulso, luz del cursor, cruces animadas) se reemplaza por Card con nodos.
 import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -22,9 +22,9 @@ describe('WOR-200 · Panel reemplazado', () => {
     }
   });
 
-  it('los seis sitios usan Card con contorno punteado', () => {
+  it('los seis sitios usan Card con nodos', () => {
     for (const f of ['event/DetailAbout', 'event/DetailRegistration', 'home/JoinCta', 'home/NextEvent', 'join/JoinForm', 'team/MemberCard'])
-      expect(read(`components/${f}.astro`), f).toMatch(/<Card[^>]*\bdots\b/);
+      expect(read(`components/${f}.astro`), f).toMatch(/<Card[^>]*\bnodes\b/);
   });
 
   it('el observador de entrada se queda (indicador y cuenta regresiva) pero sin cursor ni dibujo', () => {

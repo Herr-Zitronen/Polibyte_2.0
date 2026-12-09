@@ -26,7 +26,7 @@ const t = findTutor(Astro.props.members);
     <section id="tutor" class="pb-tutor-s pb-on-light" aria-labelledby="tutor-h">
       <div class="pb-container pb-tutor-in">
         <div class="pb-tutor-rule">
-          <Card dots class="pb-tutor">
+          <Card nodes class="pb-tutor">
             <div class="pb-tutor-photo">
               {t.photo ? (
                 <Image src={t.photo} alt={t.name} widths={[300, 600]} sizes="300px" class="pb-pic" />
