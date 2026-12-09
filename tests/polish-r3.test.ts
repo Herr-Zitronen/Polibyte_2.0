@@ -44,6 +44,7 @@ describe('transición entre páginas', () => {
     expect(c).toMatch(/::view-transition-new\(root\) \{\s*animation: pb-vt-in 0\.2s/);
   });
   it('precarga al pasar el cursor con speculation rules, sin JavaScript', () => {
-    expect(read('layouts/Base.astro')).toMatch(/type="speculationrules"[\s\S]*"prefetch"[\s\S]*"eagerness":\s*"moderate"/);
+    expect(read('layouts/Base.astro')).toMatch(/type="speculationrules"/);
+    expect(read('layouts/Base.astro')).toMatch(/prefetch: \[\{ where: INTERNAL, eagerness: 'moderate' \}\]/);
   });
 });

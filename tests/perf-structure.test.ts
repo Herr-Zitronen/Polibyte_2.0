@@ -177,9 +177,9 @@ describe('A4 · Lenis', () => {
 
 describe('A6 · transiciones entre páginas', () => {
   const css = read('src/styles/transitions.css');
-  it('fundido raíz corto: salida 0.16 s, entrada 0.24 s', () => {
-    expect(css).toMatch(/::view-transition-old\(root\)\s*\{[^}]*0\.16s/);
-    expect(css).toMatch(/::view-transition-new\(root\)\s*\{[^}]*0\.24s/);
+  it('cruce directo: la vieja no se funde, la nueva entra en 0.2 s', () => {
+    expect(css).toMatch(/::view-transition-old\(root\)\s*\{[^}]*animation:\s*none/);
+    expect(css).toMatch(/::view-transition-new\(root\)\s*\{[^}]*0\.2s/);
   });
   it('el grano de página no se funde entre páginas', () => {
     expect(read('src/styles/glass.css')).toMatch(/\.pb-grain--page\s*\{[^}]*view-transition-name:\s*pb-grain/);
