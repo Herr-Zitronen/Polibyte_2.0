@@ -27,4 +27,9 @@
     --pb-r-card: 28px;
     corner-shape: squircle;
   }
+
+  /* El marco interior sigue la misma curva que la tarjeta. */
+  .pb-card .pb-browser {
+    corner-shape: squircle;
+  }
 }
