@@ -99,14 +99,6 @@
   animation-delay: 0.15s;
 }
 
-.pb-sheet-nav .pb-n {
-  font-family: var(--pb-font-pixel);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  opacity: 0.8;
-}
-
 .pb-sheet__cta {
   position: relative;
   margin-top: auto;

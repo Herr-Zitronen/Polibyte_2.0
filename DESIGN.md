@@ -132,7 +132,7 @@ Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con b
 ### 3.9 Barra superior
 
 - Fija arriba, de lado a lado, altura 0 en el flujo (no empuja la página).
-- Tres columnas: marca | 01 club · 02 eventos · 03 equipo (centrado siempre) | 04 unirme (botón primario pequeño).
+- Tres columnas: marca | club · eventos · equipo (centrado siempre) | unirme (botón primario pequeño). Sin numeración ni flechas; enlaces de 16 px / 600 (WOR-200).
 - **Marca** (F17): escudo de la ESPOCH │ isotipo de PoliByte + nombre. El escudo (`src/assets/brand/espoch-shield.svg`, solo escudo y libro, sin la palabra) mide lo mismo que el isotipo (33 px de alto), usa `currentColor` y es solo identidad: no es enlace (`role="img"`, `aria-label="ESPOCH"`). Los separa una línea de 1 px × 28 px en `currentColor` al 35 % (blanca sobre azul, tinta sobre papel) con 14 px a cada lado (10 px en ≤ 380). El enlace a Inicio sigue en el bloque de PoliByte.
 - Entrada: los tres enlaces y "unirme" bajan 8 px y aparecen escalonados (0.30 / 0.38 / 0.46 / 0.54 s), después de que arranque el titular. Al llegar por una transición de vista no se repite (la barra ya estaba en pantalla).
 - Solo en Inicio, al pasar el panel del próximo evento aparece un **chip** a la izquierda de "unirme" (barrido desde la derecha con `scaleX` + opacidad, y dígitos que suben por su ranura). El prototipo usaba una máscara animada (`clip-path`); se cambió porque no va al compositor. Oculto en ≤1180.

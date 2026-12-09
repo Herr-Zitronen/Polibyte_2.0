@@ -6,9 +6,9 @@ import '../styles/header.css';
 import '../styles/mobile-menu.css';
 
 const LINKS = [
-  { n: '01', label: 'club', href: '/' },
-  { n: '02', label: 'eventos', href: '/eventos/' },
-  { n: '03', label: 'equipo', href: '/equipo/' },
+  { label: 'club', href: '/' },
+  { label: 'eventos', href: '/eventos/' },
+  { label: 'equipo', href: '/equipo/' },
 ];
 
 const path = Astro.url.pathname.replace(/\/?$/, '/');
@@ -28,18 +28,14 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
         {
           LINKS.map((l) => (
             <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
-              <span class="pb-n">{l.n}</span>
               {l.label}
-              <span class="pb-arr" aria-hidden="true">
-                ↗
-              </span>
             </a>
           ))
         }
       </nav>
       <div class="pb-right">
         <slot name="chip" />
-        <Button variant="primary" size="sm" href="/unirme/" class="pb-join"><span class="pb-n">04</span> unirme</Button>
+        <Button variant="primary" size="sm" href="/unirme/" class="pb-join">unirme</Button>
         <button type="button" class="pb-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="pb-menu" data-menu-open>
           <span aria-hidden="true"></span>
         </button>

@@ -7,11 +7,11 @@ import Logo from './Logo.astro';
 import '../styles/glass.css';
 import '../styles/mobile-menu.css';
 
-// Sin "04 unirme": abajo ya está el botón "Quiero unirme" (decisión de Joel, PR B).
+// Sin "unirme" en la lista: abajo ya está el botón "Quiero unirme" (decisión de Joel, PR B).
 const LINKS = [
-  { n: '01', label: 'club', href: '/' },
-  { n: '02', label: 'eventos', href: '/eventos/' },
-  { n: '03', label: 'equipo', href: '/equipo/' },
+  { label: 'club', href: '/' },
+  { label: 'eventos', href: '/eventos/' },
+  { label: 'equipo', href: '/equipo/' },
 ];
 ---
 
@@ -25,7 +25,6 @@ const LINKS = [
     {
       LINKS.map((l) => (
         <a href={l.href}>
-          <span class="pb-n">{l.n}</span>
           {l.label}
         </a>
       ))
