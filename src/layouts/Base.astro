@@ -56,6 +56,8 @@ const speculation = JSON.stringify({
     {header && <script type="speculationrules" is:inline set:html={speculation} />}
     {/* F12: una página pre-renderizada no corre sus animaciones de entrada hasta que se muestra. */}
     <script is:inline>
+      // Con JS, las apariciones ([data-reveal]) esperan ocultas a entrar en pantalla (fx.ts). Sin JS, todo visible.
+      document.documentElement.classList.add('pb-js');
       if (document.prerendering) {
         document.documentElement.classList.add('pb-prerender');
         document.addEventListener('prerenderingchange', () => document.documentElement.classList.remove('pb-prerender'), { once: true });

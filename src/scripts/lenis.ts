@@ -32,7 +32,9 @@ async function start(): Promise<void> {
     if (host.lenis === lenis) loop.wake();
   };
   for (const ev of WAKE_EVENTS) addEventListener(ev, wake, { passive: true, capture: true });
+  // Al volver (bfcache o transición) la altura del documento pudo cambiar: Lenis la vuelve a medir.
   const resume = () => {
+    if (host.lenis === lenis) lenis.resize();
     loop.resume();
     wake();
   };

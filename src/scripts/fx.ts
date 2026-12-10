@@ -1,5 +1,6 @@
 // Efectos de página: UN IntersectionObserver y UN listener de cursor para todos (DESIGN §3.5).
 import { lineOffset, reedOffset, type Pointer } from '../lib/line-parallax';
+import { revealDelays } from '../lib/reveal';
 
 let started = false;
 
@@ -89,6 +90,40 @@ function initFollow(): void {
   });
 }
 
+/** Apariciones ([data-reveal]): un IntersectionObserver, una sola vez por elemento. Los que entran en el mismo
+ *  lote se escalonan en orden de documento (revealDelays). No hay listeners de scroll: con Lenis el scroll sigue
+ *  siendo el nativo de la ventana y el observador lo ve igual. Una página pre-renderizada espera a mostrarse. */
+function initReveal(): void {
+  const els = [...document.querySelectorAll<HTMLElement>('[data-reveal]')];
+  if (!els.length) return;
+  const show = (el: HTMLElement, delay: number) => {
+    if (delay) el.style.setProperty('--pb-d', `${delay}ms`);
+    el.classList.add('is-shown');
+  };
+  if (!('IntersectionObserver' in window)) {
+    for (const el of els) show(el, 0);
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      const entering = entries
+        .filter((e) => e.isIntersecting)
+        .map((e) => e.target as HTMLElement)
+        .sort((a, b) => (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1));
+      const delays = revealDelays(entering.length);
+      entering.forEach((el, i) => {
+        io.unobserve(el);
+        show(el, delays[i] ?? 0);
+      });
+    },
+    { rootMargin: '0px 0px -10% 0px' },
+  );
+  const observe = () => els.forEach((el) => io.observe(el));
+  // `prerendering` aún no está en los tipos del DOM de TypeScript.
+  if ((document as Document & { prerendering?: boolean }).prerendering) document.addEventListener('prerenderingchange', observe, { once: true });
+  else observe();
+}
+
 /** Arranca una sola vez por página (Base.astro). Las tarjetas con nodos ([data-fx]) solo avisan cuándo
  *  están en pantalla: `is-off` fuera (pausa la cuenta regresiva) e `is-in` la primera vez que entran
  *  (arma el indicador de estado una vez). Sin cursor ni dibujo del borde. */
@@ -97,6 +132,7 @@ export function initFx(): void {
   started = true;
   initOffscreen();
   initFollow();
+  initReveal();
   const cards = [...document.querySelectorAll<HTMLElement>('[data-fx]')];
   if (!cards.length) return;
   for (const el of cards) el.classList.add('is-off');
