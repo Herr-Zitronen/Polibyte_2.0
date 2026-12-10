@@ -35,17 +35,37 @@
   from { opacity: 0; }
 }
 
-/* Aparición al entrar en pantalla, ligada al scroll (sin JS). */
-@supports (animation-timeline: view()) {
-  [data-reveal] {
-    animation: pb-reveal linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 16%;
-  }
+/* Aparición al entrar en pantalla, una sola vez (fx.ts · initReveal pone .is-shown y el retraso del lote en --pb-d).
+   Solo se ocultan con JS (pb-js, en Base.astro): sin JS todo queda visible. Si fx.ts no llegara a correr,
+   pb-reveal-failsafe los muestra a los 4 s. data-reveal="fade" se funde sin subir. */
+.pb-js [data-reveal]:not(.is-shown) {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: pb-reveal-failsafe 0s 4s forwards;
+}
+
+.pb-js [data-reveal='fade']:not(.is-shown) {
+  transform: none;
+}
+
+[data-reveal].is-shown {
+  animation: pb-reveal 0.6s var(--pb-ease-out) backwards;
+  animation-delay: var(--pb-d, 0ms);
+}
+
+[data-reveal='fade'].is-shown {
+  animation-name: pb-reveal-fade;
 }
 
 @keyframes pb-reveal {
   from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes pb-reveal-fade {
+  from { opacity: 0; }
+}
+
+@keyframes pb-reveal-failsafe {
   to { opacity: 1; transform: none; }
 }
 
