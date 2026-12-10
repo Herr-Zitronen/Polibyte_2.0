@@ -6,8 +6,6 @@
 
 .pb-panel {
   color: var(--pb-white);
-  background: linear-gradient(135deg, rgba(12, 22, 80, 0.66), rgba(34, 56, 170, 0.34));
-  box-shadow: 0 30px 80px rgba(8, 14, 50, 0.35);
 }
 
 .pb-pgrid {
@@ -135,7 +133,7 @@
   align-items: center;
   padding: 16px 22px;
   border: 1px solid rgba(242, 244, 250, 0.25);
-  border-radius: 4px;
+  border-radius: var(--pb-r-control);
   background: rgba(15, 26, 77, 0.45);
   color: var(--pb-code);
   font-size: clamp(20px, 5cqi, 34px);
@@ -196,18 +194,12 @@
   background: var(--pb-accent);
 }
 
-/* PR C: al entrar el panel (.is-in, fx.ts) las celdas se llenan de izquierda a derecha con scaleY y la actual
-   parpadea. Por defecto (sin .is-in, sin animaciones) ya se ven llenas. */
+/* PR C: al entrar el panel (.is-in, fx.ts) las celdas se llenan de izquierda a derecha con scaleY (WOR-200: la
+   actual ya no parpadea). Por defecto (sin .is-in, sin animaciones) ya se ven llenas. */
+.pb-panel.is-in .pb-cell.now,
 .pb-panel.is-in .pb-cell.on {
   animation: pb-fill 0.2s steps(2) both;
   animation-delay: calc(var(--i, 0) * 15ms);
-}
-
-.pb-panel.is-in .pb-cell.now {
-  animation:
-    pb-fill 0.2s steps(2) both,
-    pb-blink 1.2s steps(1) infinite;
-  animation-delay: calc(var(--i, 0) * 15ms), 1.6s;
 }
 
 /* Los 8 bits del binario se "teclean" uno a uno. Visibles por defecto: `backwards` solo pinta el "desde". */
@@ -220,9 +212,8 @@
   animation-delay: calc(0.3s + var(--i, 0) * 0.08s);
 }
 
-.pb-fx.is-off .pb-sep,
-.pb-fx.is-off .pb-cursor,
-.pb-fx.is-off .pb-cell.now {
+[data-fx].is-off .pb-sep,
+[data-fx].is-off .pb-cursor {
   animation-play-state: paused;
 }
 
@@ -271,6 +262,23 @@
     flex-basis: 100%;
     order: 3;
   }
+}
+
+/* Sin fecha: la misma tarjeta, con la cuenta en guiones. */
+.pb-tbd {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 40px 44px;
+}
+
+.pb-tbd-count {
+  margin: 0;
+  font-family: var(--pb-font-pixel);
+  font-size: clamp(32px, 6vw, 56px);
+  letter-spacing: 0.1em;
+  color: var(--pb-muted-dark);
 }
 
 @media (prefers-reduced-motion: reduce) {

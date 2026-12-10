@@ -22,6 +22,8 @@ const line = 'position: absolute; left: 0; right: 0; height: 1.5px';
 
 <section id="top" class="pb-glass pb-hero-s" data-bg>
   <GlassBackground image="hero" parallax="root" />
+  {/* WOR-200: dos campos de puntos en esquinas opuestas; mismo movimiento que las líneas, a media profundidad. */}
+  <div class="pb-hero__dots" aria-hidden="true"></div>
   <div class="pb-hero pb-content">
     {/* F7: pb-mouse → el marco sigue al cursor (fx.ts, lineOffset). */}
     <div class="pb-hero__lines pb-mouse" aria-hidden="true">

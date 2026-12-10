@@ -7,7 +7,9 @@
 import type { ImageMetadata } from 'astro';
 import { Image } from 'astro:assets';
 import type { ShowcaseLayout } from '../../lib/showcase';
-import Cross from '../Cross.astro';
+import Card from '../Card.astro';
+import FrameCrosses from '../FrameCrosses.astro';
+import Pac from '../Pac.astro';
 import SectionChip from '../SectionChip.astro';
 import ProjectActions from './ProjectActions.astro';
 import '../../styles/showcase.css';
@@ -39,7 +41,8 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
 ---
 
 <section id={id} class="pb-showcase">
-  <div class="pb-showcase__bg" aria-hidden="true"></div>
+  <div class="pb-showcase__bg" aria-hidden="true"><span class="pb-dotfield pb-dotfield--right"></span></div>
+  <span class="pb-dots" aria-hidden="true"></span>
   <div class="pb-container pb-showcase__wrap">
     <div class="pb-showcase__bar">
       <div class="pb-stitle">
@@ -50,7 +53,9 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
     </div>
     <p class="pb-showcase__lead">Lo que construyeron nuestros equipos, publicado para que cualquiera lo pruebe.</p>
 
-    <article class="pb-feat" data-shot-toggle>
+    <div class="pb-vframe">
+    <FrameCrosses />
+    <Card as="article" size="l" class="pb-feat" data-shot-toggle>
       <div class="pb-featL">
         {
           hero.shotMobile && (
@@ -79,13 +84,14 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
         </div>
       </div>
       <div class="pb-featR">
-        <span class="pb-featR__eyebrow"><span class="pb-dot" aria-hidden="true"></span>destacado</span>
+        <span class="pb-featR__eyebrow"><Pac state="open" trail />destacado</span>
         <h3 class="pb-feat__title">{hero.title}</h3>
-        <div class="pb-pair">
-          <span class="pb-tag">{hero.team}</span>
-          {people(hero) && <span class="pb-pair__line" aria-hidden="true" />}
-          {people(hero) && <span class="pb-tag pill">{people(hero)}</span>}
-        </div>
+        <dl class="pb-feat__meta">
+          <dt>equipo</dt>
+          <dd>{hero.team}</dd>
+          {people(hero) && <dt>autoría</dt>}
+          {people(hero) && <dd>{people(hero)}</dd>}
+        </dl>
         <div class="pb-feat__problem">
           <span>qué resuelve</span>
           <p>{hero.problem}</p>
@@ -93,13 +99,13 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
         {hero.stack.length > 0 && <ul class="pb-stack">{hero.stack.map((t) => <li class="pb-tech">{t}</li>)}</ul>}
         <ProjectActions demoUrl={hero.demoUrl} repoUrl={hero.repoUrl} />
       </div>
-    </article>
+    </Card>
 
     {
       cards.length > 0 && (
         <div class:list={['pb-pgrid2', cards.length === 1 && 'is-one']}>
           {cards.map((p) => (
-            <article class="pb-pcard">
+            <Card as="article" size="m" class="pb-pcard">
               <div class="pb-browser">
                 <div class="pb-bbar" aria-hidden="true">
                   <span class="pb-sq" /><span class="pb-sq" /><span class="pb-sq" />
@@ -114,19 +120,19 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
                 {p.stack.length > 0 && <ul class="pb-stack">{p.stack.map((t) => <li class="pb-tech">{t}</li>)}</ul>}
                 <ProjectActions demoUrl={p.demoUrl} repoUrl={p.repoUrl} size="sm" />
               </div>
-            </article>
+            </Card>
           ))}
         </div>
       )
     }
+    </div>
 
     {
       rows.length > 0 && (
         <div class="pb-more">
           <h3>Más proyectos del evento</h3>
           <div class="pb-plist">
-            <Cross x="0" y="0" />
-            <Cross x="100%" y="0" />
+            <FrameCrosses />
             {rows.map((p) => (
               <div class="pb-prow">
                 <div class="pb-pn">

@@ -97,7 +97,7 @@
 
 @media (hover: hover) {
   .pb-lamp:hover .lit {
-    opacity: 0.75;
+    opacity: 0.42;
   }
 }
 

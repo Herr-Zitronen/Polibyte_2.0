@@ -30,8 +30,8 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 | `--pb-blue-500` | `#2D4FC4` | Cobalto |
 | `--pb-paper` | `#ECEFF6` | Secciones claras |
 | `--pb-white` | `#F2F4FA` | Texto sobre azul |
-| `--pb-accent` | `#F2E0A0` | Acento amarillo pastel (escaso; ver reglas) |
-| `--pb-accent-strong` | `#E8CF73` | Acento en estado activo |
+| `--pb-accent` | `#F2D27A` | Acento oro suave, único color de acento (escaso; ver reglas). Complementario del azul |
+| `--pb-accent-strong` | `#7A5600` | El acento sobre fondos claros (el oro claro no contrasta sobre papel: 5.8:1 con el ocre) |
 | `--pb-muted-light` | `#3A4677` | Texto secundario sobre claro |
 | `--pb-muted-dark` | `#AEB6D3` | Texto secundario sobre oscuro |
 | `--pb-code` | `#CFE3FF` | Binario y detalles de código |
@@ -40,7 +40,7 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 
 Líneas sobre oscuro: `rgba(242,244,250,.25)` (separadores), `.45` (marcos), `.6`–`.7` (líneas principales).
 
-**Reglas del amarillo:** solo en el punto que pulsa, la etiqueta "Próximo", la barra del evento seleccionado, el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
+**Reglas del acento oro:** solo en el indicador de píxel (un comecocos de 7×7 cuyo gesto cuenta el estado del evento: mastica = próximo, boca abierta = por confirmar, boca cerrada = realizado), la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
 
 ### 2.2 Tipografía
 
@@ -77,8 +77,10 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 ### 3.1 Botones (solo dos)
 
-- **Primario** (`.pb-b1`): marco de 1px `rgba(242,244,250,.7)`, radio 6px, padding 4px; dentro, caja blanca `#FFFFFF` con texto `#1A2C78`, radio 3px, padding 14px 22px, 15px/500. Hover: la caja sube 2px.
-- **Secundario** (`.pb-b2`): contorno de 1px, radio 6px, padding 18px 26px (misma altura total que el primario). Hover: fondo blanco, texto azul.
+- **Radios:** controles sueltos `--pb-r-control` (8px). La tarjeta no tiene radio: sus esquinas son escalonadas (§3.5). Dentro de una tarjeta, chips y botones son cuadrados. Líneas y cruces siguen rectas.
+- **Tarjeta** (`Card.astro`): ver §3.5. Es el único contenedor de tarjeta del sitio.
+- **Primario** (`.pb-b1`): marco de 1px `rgba(242,244,250,.7)`, radio 8px (`--pb-r-control`), padding 4px; dentro, caja blanca `#FFFFFF` con texto `#1A2C78`, radio 3px (concéntrico: 8 − 1 − 4), padding 14px 22px, 15px/500. Hover: la caja sube 2px.
+- **Secundario** (`.pb-b2`): contorno de 1px, radio 8px, padding 18px 26px (misma altura total que el primario). Hover: fondo blanco, texto azul.
 - Tamaño pequeño `.sm` para barra y listas.
 - Icono opcional antes del texto (`slot="icon"` de `Button.astro`, decorativo con `aria-hidden`): la terminal 18×18 de "Ver eventos" en la portada y la marca de GitHub de la vitrina (`GitHubIcon.astro`, 1.2em: 18 px en tamaño normal, 16,8 px en `.sm`; `currentColor`).
 - Títulos de sección pequeños (Próximos eventos, Directiva, Proyectos destacados) llevan delante el chip de 34×34 (`SectionChip.astro`, trazo 1.4 px del color del texto).
@@ -89,7 +91,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 - **Etiqueta** (`.pb-tag`): borde 1px, sin radio. Variante **píldora** (`.pill`) con radio 999px.
 - **Par conectado**: etiqueta + línea de 28px + píldora (p. ej. `Competencia —— Microsoft`). En ≤520 la línea desaparece.
-- **Estado** (`.pb-st`): píldora de ancho mínimo 136px, texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo amarillo, texto `#0E1A4A`, con punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
+- **Estado** (`.pb-st`): píldora con la medida del botón secundario (15px, relleno 18×26, ancho mínimo 136px), texto **siempre centrado**; el punto (si hay) va fijo a 14px del borde izquierdo y no empuja el texto. Estados: `Próximo` (fondo oro, texto `#0E1A4A`, sin punto), `Realizado` (contorno sólido), `Por confirmar` (contorno punteado).
 
 ### 3.3 Tipos de evento
 
@@ -102,17 +104,19 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 - Cruz: 25×25px, trazos de 1px, centrada en la intersección. Solo donde hay una intersección real.
 - Línea viva: un destello blanco (18% del largo) recorre la línea cada 9s. Se usa en líneas importantes: bajo el título de "Próximos eventos", borde superior de listas, línea vertical del calendario, años del archivo.
 
-### 3.5 Paneles (`.pb-fx`)
+### 3.5 Tarjeta E (`Card`)
 
-Próximo evento, proyecto destacado, datos clave, formulario de ingreso, cuadro "Únete".
-- **A. Borde que se dibuja** al entrar en pantalla, lado por lado desde las cruces.
-- **B. Pulso por el perímetro** cada 10s; cada cruz se ilumina en amarillo al pasar.
-- **C. Luz que sigue al cursor** (solo dispositivos con hover) y el tramo de borde más cercano se enciende.
-- Tarjetas secundarias: solo C. Tarjetas de directiva: B solo mientras hay hover.
+Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
+- Va **sobre** el grano de página (`z-index: 11`, bajo la barra z 20) para que el ruido fijo no se deslice sobre ella al hacer scroll. Las secciones `.pb-glass` con tarjetas no crean contexto de apilamiento (`:has(.pb-card)`).
+- Padding propio con `size`: `l` 28px (proyecto destacado, Qué hacemos), `m` 24px (por defecto: miembro, proyecto en tarjeta), `s` 20px, `flush` 0 (el contenido trae el suyo). Tokens `--pb-card-pad-l/m/s`. **Nada va pegado al borde**: la tarjeta pone el padding y la imagen o ventana de captura queda inset con su propio borde de 2px y recorte de 4px (concéntrico con los 8px de la tarjeta). Foto y texto de una tarjeta comparten el mismo inset.
+- **Forma:** borde de 2px (`--pb-card-edge`), hoja opaca (`--pb-card-fill`), esquinas escalonadas de 8px con `clip-path` y **sombra sólida** a un paso (`::after` en L, `--pb-card-cast`), todo dentro de una sola silueta. Sin radios ni filtros. En zona clara: hoja blanca, borde y sombra de tinta.
+- **Elevada o plana:** la tarjeta suelta se eleva (con sombra). En listas de tarjetas iguales (`flat`: Qué hacemos, filas de eventos, pasos, calendario) va a media escala (esquinas y sombra de 4px) y solo la activa o seleccionada se eleva (`:has(.sel)`, el último paso). La sombra necesita 8px libres (4px en lista) a la derecha y abajo.
+- **Botón que abre el formulario externo** (`.pb-b1.pix`): mismo sello, esquinas de 4px y sombra de 4px.
+- Sin dibujo del borde, sin pulso, sin luz que siga al cursor y sin nodos. Los marcos de lista y vitrina usan **cruces** en las esquinas; la tarjeta se reconoce por su sombra y sus esquinas escalonadas.
 
 ### 3.6 Filas de eventos
 
-Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con barra izquierda amarilla de 3px, brillo superior de 1px y un barrido de luz amarilla tenue cada 7s.
+La fila seleccionada es un poco más clara, con brillo superior de 1px y sin barra en el borde. Sin luz que siga al cursor.
 
 ### 3.7 Franja de píxeles (divisor de secciones)
 
@@ -129,10 +133,12 @@ Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con b
 - Paralaje: cada capa sobresale solo lo que exige su recorrido (portada: lejos 170 px arriba, cerca 110 px abajo; secciones: ±90/±70 px). En ≤820 px solo se mueve el paralaje de las portadas.
 - Imágenes en `assets/backgrounds/` (8–12 KB cada una; la niebla con transparencia: original de 36 KB en `assets/`, y en `src/assets/` a 640 px y 14 KB).
 
+- **Fondos de sección sin manchas de luz** (`global.css`): nunca un `radial-gradient` grande de fondo. Se usan dos piezas planas y estáticas dentro de un contenedor `overflow: clip`: `.pb-stair` (escalera de píxeles, ocho peldaños que suben al borde derecho; Próximos eventos, directiva, detalle del evento) y `.pb-dotfield` (puntos finos del titular; por defecto a los dos lados, `--right` y `--left` a un solo lado; en tinta sobre papel). Calendario (claro), vitrina, directiva y detalle lo llevan para dar profundidad. Hero y vidrio mantienen su bruma.
+
 ### 3.9 Barra superior
 
 - Fija arriba, de lado a lado, altura 0 en el flujo (no empuja la página).
-- Tres columnas: marca | 01 club · 02 eventos · 03 equipo (centrado siempre) | 04 unirme (botón primario pequeño).
+- Tres columnas: marca | club · eventos · equipo (centrado siempre) | unirme (botón primario pequeño). Sin numeración ni flechas; enlaces de 16 px / 600 (WOR-200).
 - **Marca** (F17): escudo de la ESPOCH │ isotipo de PoliByte + nombre. El escudo (`src/assets/brand/espoch-shield.svg`, solo escudo y libro, sin la palabra) mide lo mismo que el isotipo (33 px de alto), usa `currentColor` y es solo identidad: no es enlace (`role="img"`, `aria-label="ESPOCH"`). Los separa una línea de 1 px × 28 px en `currentColor` al 35 % (blanca sobre azul, tinta sobre papel) con 14 px a cada lado (10 px en ≤ 380). El enlace a Inicio sigue en el bloque de PoliByte.
 - Entrada: los tres enlaces y "unirme" bajan 8 px y aparecen escalonados (0.30 / 0.38 / 0.46 / 0.54 s), después de que arranque el titular. Al llegar por una transición de vista no se repite (la barra ya estaba en pantalla).
 - Solo en Inicio, al pasar el panel del próximo evento aparece un **chip** a la izquierda de "unirme" (barrido desde la derecha con `scaleX` + opacidad, y dígitos que suben por su ranura). El prototipo usaba una máscara animada (`clip-path`); se cambió porque no va al compositor. Oculto en ≤1180.
@@ -144,7 +150,7 @@ Cursor light (C) en cada fila. La fila seleccionada es un poco más clara, con b
 
 - Fondo `#0D1438`. Línea `© {periodo} PoliByte · Club de la Carrera de Software`, ESPOCH debajo y, debajo de ESPOCH, el crédito de la foto en 12 px (`Foto del Chimborazo: Go593 · CC BY-SA 4.0`, ver `CREDITS.md`); enlaces a la derecha (Correo · Instagram · GitHub).
 - Periodo y enlaces salen de `src/content/site.json` (`period`, `links`): un enlace vacío no se muestra y, sin ninguno, no se pinta el bloque. Las redes abren en otra pestaña; el correo es `mailto:`.
-- Wordmark grande en tono sólido `#252D4F` (no transparente: la "y" y la "t" se solapan en el logo y la transparencia marcaría el cruce). Al pasar el mouse, una "linterna" ilumina las letras con un degradado blanco azulado → amarillo, en una capa sólida cuya opacidad (0.75) se aplica al grupo.
+- Wordmark grande en tono sólido `#252D4F` (no transparente: la "y" y la "t" se solapan en el logo y la transparencia marcaría el cruce). Al pasar el mouse, una "linterna" ilumina las letras con un degradado crema `#FFF1C9` → oro `#F2D27A`, en una capa sólida cuya opacidad (0.75) se aplica al grupo.
 
 ### 3.11 Isotipo
 
@@ -152,7 +158,7 @@ En la barra y en la hoja del menú móvil va precedido del escudo de la ESPOCH (
 
 Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 - **Carga:** los bits caen, las llaves entran desde los lados y el núcleo parpadea.
-- **Hover:** las llaves se abren, los bits saltan y el núcleo se pone amarillo.
+- **Hover:** las llaves se abren, los bits saltan y el núcleo se pone oro.
 - Sin rotar el logo completo.
 
 ---
@@ -169,9 +175,9 @@ Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 | Vidrio acanalado y líneas siguen al cursor | Cursor | un solo listener + rAF, `transform` directo, solo en elementos visibles. Líneas del hero ±8/±6 px (`lineOffset`, transición 0.9 s); vidrio ±3.5 px en X (`reedOffset`, 1.1 s). Sin `will-change`: el `translate3d` en línea ya mantiene la capa |
 | Barra y menú móvil entran escalonados | Carga / abrir | `opacity` + `translateY`, `animation-fill-mode: backwards` (visibles por defecto) |
 | Cubo iso del calendario gira | Scroll | línea de tiempo `--pb-cal` de `.pb-calgrid` (`view-timeline-name`), rango `cover 0% → 100%`; `rotateY` de −62° a −12°, pose media (−37°) sin soporte o con movimiento reducido |
-| Celdas de progreso se llenan, la actual parpadea; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; parpadeo pausado fuera de pantalla |
+| Comecocos del indicador mastica solo si el evento es próximo (tres cuadros que alternan con `opacity` en `steps(1)`, se pausa fuera de pantalla y queda abierto y quieto con movimiento reducido); celdas de progreso se llenan; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; sin otro bucle infinito que el del comecocos |
 | "soft" + "ware" se unen | Scroll | `view()`, rango `cover 0% → 40%` |
-| Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 24%` |
+| Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 16%`, sube 24px (WOR-200) |
 | Scroll con inercia | Rueda | **Lenis** en escritorio (no se carga en táctiles ni con movimiento reducido: ahí el scroll es nativo); se pausa al salir de la página. Su rAF solo corre mientras hay movimiento (`createOnDemandLoop`). Lenis también suaviza los saltos a anclas: `global.css` no pone `scroll-behavior: smooth` |
 
 Curvas: `cubic-bezier(.16,1,.3,1)` (entrada suave), `cubic-bezier(.7,0,.2,1)` (trazos). Pixel art: `steps()`.
@@ -190,7 +196,7 @@ Curvas: `cubic-bezier(.16,1,.3,1)` (entrada suave), `cubic-bezier(.7,0,.2,1)` (t
 
 Tapa el primer segundo, cuando el navegador decodifica el nevado, carga las fuentes y crea las capas de la portada (quien hacía scroll en ese momento notaba el peor tirón). No arregla el scroll: solo cubre el calentamiento.
 
-- **Dibujo**: fondo `#0F1A4D`; el isotipo se ensambla en una rejilla de 9 × 12 píxeles (los bits caen, las llaves entran por los lados, el núcleo parpadea en amarillo) y debajo se teclean los 8 bits `01010000` (la «P» en ASCII). Sale hacia arriba con el borde de la franja de píxeles (§3.7). Todo con `steps()`, solo `transform` y `opacity`.
+- **Dibujo**: fondo `#0F1A4D`; el isotipo se ensambla en una rejilla de 9 × 12 píxeles (los bits caen, las llaves entran por los lados, el núcleo parpadea en oro) y debajo se teclean los 8 bits `01010000` (la «P» en ASCII). Sale hacia arriba con el borde de la franja de píxeles (§3.7). Todo con `steps()`, solo `transform` y `opacity`.
 - **Duración**: 1.2–1.8 s en total. Espera a fuentes y carga con un mínimo de 0.8 s y un tope de 1.4 s, más 0.4 s de salida (`src/lib/intro.ts`).
 - **Una vez por visita** (`sessionStorage`; cualquier página la da por vista). No aparece con movimiento reducido, en páginas pre-renderizadas ni en navegadores automatizados (salvo `?intro`, para su prueba). Se salta con un clic o una tecla.
 - **Sin red**: CSS y script en línea, sin imágenes. Queda bajo el grano fijo de la página (no pinta el suyo); la barra espera oculta y entra al terminar.
@@ -223,7 +229,7 @@ View Transitions API nativa (`@view-transition { navigation: auto; }`), sin JS:
 
 ### 5.1 Panel del próximo evento (Inicio)
 
-Dos columnas: izquierda (etiqueta, nombre, par de etiquetas, fecha/lugar/modalidad, texto de inscripciones, botones lado a lado); derecha centrada (días : horas en Silkscreen grande, binario de 8 bits de los días, "Days in code: N"). Debajo, barra de 40 celdas que se llena en una ventana de 60 días antes del evento (celda actual en amarillo).
+Dos columnas: izquierda (etiqueta, nombre, par de etiquetas, fecha/lugar/modalidad, texto de inscripciones, botones lado a lado); derecha centrada (días : horas en Silkscreen grande, binario de 8 bits de los días, "Days in code: N"). Debajo, barra de 40 celdas que se llena en una ventana de 60 días antes del evento (celda actual en oro).
 
 ### 5.2 Vitrina de proyectos
 
@@ -257,7 +263,7 @@ Dos columnas: izquierda (etiqueta, nombre, par de etiquetas, fecha/lugar/modalid
 
 ## 6. Accesibilidad
 
-- Contraste AA en todo el texto (el amarillo nunca como texto sobre papel).
+- Contraste AA en todo el texto (el oro claro nunca como texto sobre papel).
 - Foco visible: `outline: 2px solid currentColor; outline-offset: 4px`.
 - Titulares animados por letra: el `h1` lleva `aria-label` con el texto completo y las letras `aria-hidden`.
 - Cuenta regresiva: `role="timer"` con `aria-label` legible ("Faltan 27 días y 20 horas").

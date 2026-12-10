@@ -11,10 +11,9 @@
 .pb-cal-bg {
   position: absolute;
   inset: 0;
+  overflow: clip;
   pointer-events: none;
-  background:
-    radial-gradient(38% 30% at 88% 34%, rgba(45, 79, 196, 0.42), rgba(45, 79, 196, 0) 100%),
-    radial-gradient(30% 24% at 10% 66%, rgba(53, 124, 140, 0.28), rgba(53, 124, 140, 0) 100%);
+  /* P4: escalera de píxeles (.pb-stair, global.css) en lugar de las manchas de luz. */
 }
 
 .pb-cal-in {
@@ -206,7 +205,7 @@
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
-  padding: 48px 0 120px 40px;
+  padding: 48px 0 96px 40px;
 }
 
 .pb-cal-quote {
@@ -218,17 +217,22 @@
   line-height: 1.08;
 }
 
+/* WOR-200: cada evento es una tarjeta (Card con nodos); el botón de la fila va dentro. */
 .pb-rows {
   position: relative;
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--pb-line-main);
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
 
-.pb-rows > .pb-hl {
-  left: 0;
-  right: 0;
-  top: -1px;
+.pb-rowcard:has(.pb-row.sel) {
+  /* La fila seleccionada es la única elevada: paso de 8 px y sombra sólida. */
+  --s: 8px;
+  --sh: 8px;
+  --pb-shape: var(--pb-shape-up);
 }
 
 /* Fila: botón nativo (teclado gratis). */
@@ -239,12 +243,13 @@
   box-sizing: border-box;
   width: 100%;
   display: grid;
-  grid-template-columns: 44px minmax(0, 1fr) minmax(100px, auto) auto;
+  /* Anchos fijos a la derecha: fecha y estado forman columna entre filas. */
+  grid-template-columns: 44px minmax(0, 1fr) 128px 188px;
   gap: 20px;
   align-items: center;
-  padding: 24px 12px;
+  padding: var(--pb-card-pad-s);
   border: 0;
-  border-bottom: 1px solid rgba(242, 244, 250, 0.22);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;
@@ -252,7 +257,7 @@
   cursor: pointer;
 }
 
-.pb-row > *:not(.pb-glow) {
+.pb-row > * {
   position: relative;
   z-index: 1;
   min-width: 0;
@@ -280,46 +285,9 @@
   }
 }
 
-/* Seleccionada: barra amarilla de 3px, brillo superior de 1px y barrido tenue cada 7s. */
-.pb-row::after {
-  content: '';
-  position: absolute;
-  z-index: 2;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 3px;
-  background: var(--pb-accent);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5);
-  opacity: 0;
-  transition: opacity 0.4s;
-}
-
-.pb-row.sel::after {
-  opacity: 1;
-}
-
+/* Seleccionada: un poco más clara y con brillo superior de 1px; sin barra en el borde. */
 .pb-row.sel {
   box-shadow: inset 0 1px 0 rgba(242, 244, 250, 0.35);
-}
-
-.pb-row.sel .pb-glow::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(242, 224, 160, 0), rgba(242, 224, 160, 0.1), rgba(242, 224, 160, 0));
-  transform: translateX(-100%);
-  animation: pb-row-sweep 7s cubic-bezier(0.45, 0, 0.2, 1) 1s infinite;
-}
-
-@keyframes pb-row-sweep {
-  0% {
-    transform: translateX(-100%);
-  }
-  30%,
-  100% {
-    transform: translateX(100%);
-  }
 }
 
 .pb-row:focus-visible {
@@ -357,23 +325,22 @@
   font-size: 12px;
 }
 
-@media (hover: hover) {
-  .pb-row:hover .pb-glow > span {
-    opacity: 1;
-  }
+
+/* WOR-200: alineado con las filas, texto a la izquierda y una sola acción a la derecha. */
+.pb-cal-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 48px;
 }
 
-.pb-cal-cta {
-  align-self: flex-end;
-  box-sizing: border-box;
-  width: min(480px, 100%);
+.pb-cta-txt {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: 16px;
-  margin-top: 96px;
-  padding-top: 24px;
-  border-top: 1px solid var(--pb-line-main);
+  gap: 8px;
+  max-width: 440px;
 }
 
 .pb-cta-t {
@@ -388,16 +355,10 @@
   opacity: 0.92;
 }
 
-.pb-cta-b {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
 /* 961–1200: la fecha baja bajo el nombre; las columnas no se enciman. */
 @media (max-width: 1200px) {
   .pb-row {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
+    grid-template-columns: 32px minmax(0, 1fr) 188px;
     gap: 16px;
   }
 
@@ -443,20 +404,27 @@
   }
 
   .pb-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto;
     gap: 14px;
-    padding: 20px 8px;
+    padding: var(--pb-card-pad-s) 16px;
   }
 
   .pb-row .pb-st {
     min-width: 0;
+    padding-inline: 14px;
   }
+}
+
+/* WOR-200: un solo punto de atención; los siguientes eventos van en contorno. */
+.pb-rowcard ~ .pb-rowcard .pb-st--upcoming {
+  border-color: var(--pb-line-frame);
+  background: transparent;
+  color: var(--pb-white);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .pb-row::before,
-  .pb-row::after,
-  .pb-row .pb-name,
-  .pb-row.sel .pb-glow::before {
+  .pb-row .pb-name {
     animation: none !important;
     transition: none !important;
   }

@@ -1,0 +1,16 @@
+---
+// Indicador de píxel: un comecocos de 7×7 (14 px). Tres cuadros apilados; el CSS decide cuál se ve (tags.css).
+// state: chomp mastica · open boca abierta, quieto (por defecto) · closed boca cerrada, quieto.
+// trail: tres puntos de estela hacia el texto (rótulos fijos como "destacado").
+import type { PacState } from '../lib/pac-state';
+import '../styles/tags.css';
+
+interface Props {
+  state?: PacState;
+  trail?: boolean;
+}
+
+const { state = 'open', trail = false } = Astro.props;
+---
+
+<span class:list={['pb-dot', trail && 'pb-dot--trail']} data-pac={state} aria-hidden="true"><i class="o"></i><i class="m"></i><i class="c"></i></span>

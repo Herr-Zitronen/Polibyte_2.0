@@ -5,13 +5,14 @@
   navigation: auto;
 }
 
-/* F12: fundido más corto (antes 0.22 s / 0.32 s): la página nueva ya viene pre-renderizada. */
+/* WOR-200: cruce directo. La página vieja se queda opaca debajo y la nueva se funde encima en 0.2 s:
+   nunca hay un cuadro vacío entre las dos (era el parpadeo al cambiar de página). */
 ::view-transition-old(root) {
-  animation: pb-vt-out 0.16s cubic-bezier(0.4, 0, 1, 1) both;
+  animation: none;
 }
 
 ::view-transition-new(root) {
-  animation: pb-vt-in 0.24s cubic-bezier(0, 0, 0.2, 1) 0.04s both;
+  animation: pb-vt-in 0.2s cubic-bezier(0, 0, 0.2, 1) both;
 }
 
 /* El grano fijo es igual en las dos páginas: ni se funde ni se mueve. */
@@ -30,10 +31,6 @@
   animation-timing-function: var(--pb-ease-out);
 }
 
-@keyframes pb-vt-out {
-  to { opacity: 0; }
-}
-
 @keyframes pb-vt-in {
   from { opacity: 0; }
 }
@@ -43,12 +40,12 @@
   [data-reveal] {
     animation: pb-reveal linear both;
     animation-timeline: view();
-    animation-range: entry 0% cover 24%;
+    animation-range: entry 0% cover 16%;
   }
 }
 
 @keyframes pb-reveal {
-  from { opacity: 0; transform: translateY(70px); }
+  from { opacity: 0; transform: translateY(24px); }
   to { opacity: 1; transform: none; }
 }
 

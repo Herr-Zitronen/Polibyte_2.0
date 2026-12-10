@@ -1,7 +1,7 @@
 ---
 // Tarjeta de la directiva (H7.1). Foto o iniciales en pixel art; redes como enlaces simples iguales.
 import { Image } from 'astro:assets';
-import Panel from '../Panel.astro';
+import Card from '../Card.astro';
 import PixelInitials from './PixelInitials.astro';
 import { socialLinks, type BoardMember } from '../../lib/board';
 
@@ -12,7 +12,7 @@ const { member: m } = Astro.props;
 const links = socialLinks(m);
 ---
 
-<Panel as="article" hoverPulse class="pb-mem">
+<Card as="article" size="m" class="pb-mem">
   <div class="pb-photo">
     <span class="pb-shade" aria-hidden="true"></span>
     {
@@ -36,4 +36,4 @@ const links = socialLinks(m);
       )
     }
   </div>
-</Panel>
+</Card>

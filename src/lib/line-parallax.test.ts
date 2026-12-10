@@ -39,3 +39,15 @@ describe('reedOffset', () => {
     expect(reedOffset(null, VIEW)).toBe(0);
   });
 });
+
+describe('lineOffset con profundidad', () => {
+  it('a media profundidad recorre la mitad (los puntos del hero)', () => {
+    expect(lineOffset({ x: 0, y: 0 }, VIEW, 0.5)).toEqual({ x: 4, y: 3 });
+    expect(lineOffset({ x: 1440, y: 900 }, VIEW, 0.5)).toEqual({ x: -4, y: -3 });
+  });
+
+  it('por defecto la profundidad es 1 y sin cursor sigue en reposo', () => {
+    expect(lineOffset({ x: 0, y: 0 }, VIEW)).toEqual(lineOffset({ x: 0, y: 0 }, VIEW, 1));
+    expect(lineOffset(null, VIEW, 0.5)).toEqual({ x: 0, y: 0 });
+  });
+});

@@ -11,9 +11,6 @@
   inset: 0;
   overflow: clip;
   pointer-events: none;
-  background:
-    radial-gradient(36% 24% at 85% 30%, rgba(45, 79, 196, 0.4), rgba(45, 79, 196, 0) 100%),
-    radial-gradient(30% 20% at 10% 70%, rgba(53, 124, 140, 0.26), rgba(53, 124, 140, 0) 100%);
 }
 
 .pb-showcase__wrap {
@@ -52,26 +49,29 @@
   line-height: 1.08;
 }
 
-/* Panel grande */
-.pb-feat {
-  position: relative;
+/* Panel y tarjeta horizontal: misma retícula, mismo margen y mismo marco (WOR-200). */
+.pb-feat,
+.pb-pgrid2.is-one .pb-pcard {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  border: 1px solid var(--pb-line-frame);
-  background: rgba(12, 22, 80, 0.35);
+  gap: 44px;
 }
 
 .pb-featL {
-  padding: 32px;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  border-right: 1px solid rgba(242, 244, 250, 0.3);
+  justify-content: center;
+  gap: 8px;
   min-width: 0;
 }
 
+.pb-featR,
+.pb-pgrid2.is-one .pb-pcardb {
+  justify-content: center;
+  padding: 4px 0;
+}
+
 .pb-featR {
-  padding: 40px;
   display: flex;
   flex-direction: column;
   gap: 22px;
@@ -122,7 +122,11 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  border: 1px solid rgba(242, 244, 250, 0.5);
+  overflow: clip;
+  /* Ventana inset dentro de la tarjeta: su propio borde y el recorte a la mitad del paso (4 px). */
+  --s: 4px;
+  border: 2px solid var(--pb-white);
+  clip-path: var(--pb-shape-flat);
   background: #0b1440;
   box-sizing: border-box;
 }
@@ -189,7 +193,7 @@
 }
 
 .pb-phone .pb-shot {
-  border-radius: 18px;
+  border-radius: 17px; /* 26 − (1.5 + 8) */
 }
 
 .pb-swap {
@@ -209,28 +213,25 @@
 
 /* Tarjetas */
 .pb-pgrid2 {
-  margin-top: 32px;
+  margin-top: 24px;
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px;
+  gap: 24px;
 }
 
 .pb-pcard {
   display: flex;
   flex-direction: column;
-  border: 1px solid var(--pb-line-frame);
-  background: rgba(12, 22, 80, 0.3);
+  gap: var(--pb-card-pad-m);
 }
 
 .pb-pcard .pb-browser {
-  border: 0;
-  border-bottom: 1px solid rgba(242, 244, 250, 0.35);
   aspect-ratio: 16 / 10;
   height: auto;
 }
 
 .pb-pcardb {
-  padding: 28px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -266,8 +267,32 @@
 
 .pb-tech {
   padding: 7px 12px;
-  border: 1px solid rgba(242, 244, 250, 0.4);
-  font-size: 12px;
+  background: rgba(242, 244, 250, 0.08);
+  border-radius: var(--pb-r-control);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Equipo y autoría: datos, no botones (sin contorno). */
+.pb-feat__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pb-feat__meta dt {
+  padding-top: 2px;
+  font-family: var(--pb-font-pixel);
+  font-size: var(--pb-fs-label);
+  letter-spacing: 0.04em;
+  color: var(--pb-muted-dark);
+}
+
+.pb-feat__meta dd {
+  margin: 0;
 }
 
 .pb-actions {
@@ -282,18 +307,8 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
-.pb-pgrid2.is-one .pb-pcard {
-  display: grid;
-  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-}
-
 .pb-pgrid2.is-one .pb-pcard .pb-browser {
-  border-bottom: 0;
-  border-right: 1px solid rgba(242, 244, 250, 0.35);
-}
-
-.pb-pgrid2.is-one .pb-pcardb {
-  justify-content: center;
+  align-self: center;
 }
 
 /* Filas */
@@ -347,34 +362,32 @@
 
 /* Dos columnas: se apilan en un punto de quiebre explícito. */
 @media (max-width: 960px) {
-  .pb-feat {
-    grid-template-columns: 1fr;
-  }
-
-  .pb-featL {
-    border-right: 0;
-    border-bottom: 1px solid rgba(242, 244, 250, 0.3);
-    padding: 20px;
-  }
-
-  .pb-featR {
-    padding: 28px 20px;
+  .pb-feat,
+  .pb-pgrid2.is-one .pb-pcard {
+    gap: var(--pb-card-pad-m);
   }
 
   .pb-pgrid2,
   .pb-prow,
+  .pb-feat,
   .pb-pgrid2.is-one .pb-pcard {
     grid-template-columns: minmax(0, 1fr);
-  }
-
-  .pb-pgrid2.is-one .pb-pcard .pb-browser {
-    border-right: 0;
-    border-bottom: 1px solid rgba(242, 244, 250, 0.35);
   }
 
   .pb-prow {
     gap: 12px;
   }
+}
+
+/* WOR-200: la vitrina va dentro de un marco de líneas con cruces; las tarjetas llevan cuadrados. */
+.pb-vframe {
+  position: relative;
+  border-block: 1px solid var(--pb-line-main);
+  padding-block: 32px;
+}
+
+.pb-plist {
+  border-bottom: 1px solid rgba(242, 244, 250, 0.6);
 }
 
 @media (prefers-reduced-motion: reduce) {

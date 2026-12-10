@@ -24,7 +24,7 @@ test.describe('barra', () => {
 
   test('el chip del próximo evento aparece con scaleX + opacity, sin clip-path', async ({ page }) => {
     test.skip(page.viewportSize()!.width < 1180, 'el chip solo existe desde 1180 px');
-    await page.goto('/');
+    await page.goto('/lab/next-event/');
     const chip = page.locator('.pb-chip');
     await expect(chip).toHaveCSS('clip-path', 'none');
     expect(await chip.evaluate((el) => getComputedStyle(el).transitionProperty)).not.toMatch(/clip-path/);
@@ -46,20 +46,20 @@ test('menú móvil: los enlaces entran escalonados al abrir', async ({ page }) =
 });
 
 test.describe('panel del próximo evento', () => {
-  test('al entrar en pantalla las celdas se llenan y la actual parpadea; los 8 bits se teclean', async ({ page }) => {
-    await page.goto('/');
+  test('al entrar en pantalla las celdas se llenan también la actual, que no parpadea; los 8 bits se teclean', async ({ page }) => {
+    await page.goto('/lab/next-event/');
     const panel = page.locator('#proximo');
     await panel.scrollIntoViewIfNeeded();
     await expect(panel).toHaveClass(/is-in/);
     expect(await animationNames(panel.locator('.pb-cell.on').first())).toContain('pb-fill');
-    expect(await animationNames(panel.locator('.pb-cell.now'))).toEqual(expect.arrayContaining(['pb-fill', 'pb-blink']));
+    expect(await animationNames(panel.locator('.pb-cell.now'))).toEqual(['pb-fill']);
     await expect(panel.locator('.pb-bit')).toHaveCount(8);
     expect(await animationNames(panel.locator('.pb-bit').first())).toContain('pb-bit');
   });
 
   test('el binario sigue con 8 bits tras refrescar la cuenta (no se borran los spans)', async ({ page }) => {
     await page.clock.install();
-    await page.goto('/');
+    await page.goto('/lab/next-event/');
     await page.clock.runFor(61_000);
     await expect(page.locator('#proximo [data-cd="binary"] .pb-bit')).toHaveCount(8);
   });
@@ -100,13 +100,14 @@ test.describe('con movimiento reducido', () => {
   test.use({ reducedMotion: 'reduce' });
 
   test('nada entra ni gira: barra, celdas, bits y cubo quietos y visibles', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/lab/next-event/');
     if (page.viewportSize()!.width > 820) await expect(page.locator('.pb-nav a').first()).toHaveCSS('animation-name', 'none');
     const panel = page.locator('#proximo');
     await panel.scrollIntoViewIfNeeded();
     await expect(panel.locator('.pb-cell.now')).toHaveCSS('animation-name', 'none');
     await expect(panel.locator('.pb-bit').first()).toHaveCSS('animation-name', 'none');
     await expect(panel.locator('.pb-bit').first()).toHaveCSS('opacity', '1');
+    await page.goto('/'); // el cubo vive en el calendario de Inicio
     const iso = page.locator('.pb-iso');
     if (await iso.count()) {
       await expect(iso).toHaveCSS('animation-name', 'none');

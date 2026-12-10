@@ -1,0 +1,21 @@
+---
+// Laboratorio: panel del próximo evento y chip de la barra con un evento siempre futuro, para que las
+// E2E no caduquen cuando pasan las fechas del contenido real (WOR-200).
+import HeaderChip from '../../components/HeaderChip.astro';
+import NextEvent from '../../components/home/NextEvent.astro';
+import Base from '../../layouts/Base.astro';
+import { detailEvents } from '../../lib/event-detail-fixtures';
+
+const date = new Date(Date.now() + 28 * 86_400_000);
+const event = { ...detailEvents.upcoming, id: 'imagine-cup', date };
+---
+
+<Base title="Laboratorio · Próximo evento" noindex>
+  <HeaderChip slot="chip" title={event.title} date={date} time={event.time} />
+  <main>
+    <section class="pb-section">
+      <NextEvent event={event} />
+    </section>
+    <section class="pb-section" style="min-height: 150vh"></section>
+  </main>
+</Base>

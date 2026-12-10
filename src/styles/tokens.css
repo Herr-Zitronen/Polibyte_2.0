@@ -10,8 +10,8 @@
   --pb-blue-500: #2D4FC4;
   --pb-paper: #ECEFF6;
   --pb-white: #F2F4FA;
-  --pb-accent: #F2E0A0;
-  --pb-accent-strong: #E8CF73;
+  --pb-accent: #F2D27A;
+  --pb-accent-strong: #7A5600; /* sobre fondos claros: 5:1 */
   --pb-muted-light: #3A4677;
   --pb-muted-dark: #AEB6D3;
   --pb-code: #CFE3FF;
@@ -40,6 +40,14 @@
   --pb-gutter: 32px;
   --pb-section-y: 116px;
 
+  /* §3 Tarjeta E: borde de 2 px, esquinas escalonadas (8 px; 4 px las hijas y las planas) y padding propio
+     (28 grande · 24 estándar · 20 fila). Los controles sueltos siguen con radio 8. */
+  --pb-r-control: 8px;
+  --pb-card-pad-l: 28px;
+  --pb-card-pad-m: 24px;
+  --pb-card-pad-s: 20px;
+  --pb-card-line: rgba(242, 244, 250, 0.2);
+
   /* §4 Curvas */
   --pb-ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --pb-ease-stroke: cubic-bezier(0.7, 0, 0.2, 1);
@@ -50,5 +58,16 @@
     --pb-fs-hero: 34px;
     --pb-gutter: 16px;
     --pb-section-y: 96px;
+  }
+}
+
+/* WOR-200 · HIG: respuesta a "aumentar contraste" del sistema. */
+@media (prefers-contrast: more) {
+  :root {
+    --pb-line-sep: rgba(242, 244, 250, 0.55);
+    --pb-line-frame: rgba(242, 244, 250, 0.75);
+    --pb-line-main: #F2F4FA;
+    --pb-muted-dark: #D8DDF0;
+    --pb-muted-light: #13205A;
   }
 }

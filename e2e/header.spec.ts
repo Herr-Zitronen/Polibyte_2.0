@@ -2,7 +2,7 @@
 import { expect, test } from '@playwright/test';
 
 // Espera a que terminen las entradas de la barra (p. ej. «unirme» entra con pb-in: 0.54 s + 0.7 s). Medir antes
-// da posiciones desplazadas y colores a medio fundido (axe veía contraste 1.1:1 en «04 unirme»).
+// da posiciones desplazadas y colores a medio fundido (axe veía contraste 1.1:1 en «unirme»).
 const barSettled = (page: import('@playwright/test').Page) =>
   page.locator('.pb-hdr').evaluate((el) =>
     Promise.all(
@@ -18,7 +18,7 @@ const PAGES = ['/', '/eventos/', '/equipo/', '/unirme/'];
 test.describe('escritorio', () => {
   test.beforeEach(({ page }) => test.skip(page.viewportSize()!.width <= 820, 'solo escritorio'));
 
-  test('01–03 centrados, "unirme" a la derecha y en la misma posición en todas las páginas', async ({ page }) => {
+  test('enlaces centrados, "unirme" a la derecha y en la misma posición en todas las páginas', async ({ page }) => {
     const positions: string[] = [];
     for (const path of PAGES) {
       await page.goto(path);
@@ -26,7 +26,7 @@ test.describe('escritorio', () => {
       const nav = (await page.locator('.pb-hdr nav.pb-nav').boundingBox())!;
       const vw = page.viewportSize()!.width;
       expect(Math.abs(nav.x + nav.width / 2 - vw / 2), `${path} nav centrado`).toBeLessThanOrEqual(1);
-      await expect(page.locator('.pb-nav a')).toHaveText([/01\s*club/, /02\s*eventos/, /03\s*equipo/]);
+      await expect(page.locator('.pb-nav a')).toHaveText(['club', 'eventos', 'equipo']);
 
       const join = (await page.locator('.pb-hdr .pb-join').boundingBox())!;
       const inner = (await page.locator('.pb-bar-in').boundingBox())!;

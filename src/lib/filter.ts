@@ -45,8 +45,9 @@ export function calendarRows(events: readonly CalendarEvent[], now: Date): Calen
     type: e.type,
     typeLine: typeLine(e),
     day: e.date ? fmt(e.date, { day: '2-digit' }) : '--',
-    month: e.date ? `${fmt(e.date, { month: 'short' })} ${fmt(e.date, { year: 'numeric' })}` : 'Por confirmar',
-    place: e.place ?? 'Por confirmar',
+    // El estado "Por confirmar" se dice una sola vez, en la pastilla: sin fecha no hay mes y sin lugar no hay texto.
+    month: e.date ? `${fmt(e.date, { month: 'short' })} ${fmt(e.date, { year: 'numeric' })}` : '',
+    place: e.place ?? '',
     status: e.date ? 'upcoming' : 'tbd',
   }));
 }

@@ -121,10 +121,6 @@
   pointer-events: none;
 }
 
-.pb-dabout__bg {
-  background: radial-gradient(36% 30% at 86% 30%, rgba(45, 79, 196, 0.4), rgba(45, 79, 196, 0) 100%);
-}
-
 .pb-dabout__wrap {
   position: relative;
   padding-top: 112px;
@@ -166,10 +162,6 @@
 
 .pb-dbody > :first-child {
   margin-top: 0;
-}
-
-.pb-dfacts {
-  background: rgba(12, 22, 80, 0.35);
 }
 
 .pb-dfacts dl {
@@ -271,10 +263,6 @@
 .pb-dreg {
   padding-top: 120px;
   padding-bottom: 140px;
-}
-
-.pb-dreg__panel {
-  background: rgba(12, 22, 80, 0.28);
 }
 
 .pb-dreg__body {

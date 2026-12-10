@@ -59,6 +59,19 @@
   }
 }
 
+/* WOR-200: control segmentado, solo los extremos redondeados. */
+.pb-tab:first-child {
+  border-radius: var(--pb-r-control) 0 0 var(--pb-r-control);
+}
+
+.pb-tab:last-child {
+  border-radius: 0 var(--pb-r-control) var(--pb-r-control) 0;
+}
+
+.pb-featL > .pb-tabs {
+  padding: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .pb-tab {
     transition: none !important;

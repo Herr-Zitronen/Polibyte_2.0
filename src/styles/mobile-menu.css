@@ -9,7 +9,7 @@
   color: inherit;
   background: transparent;
   border: 1px solid currentColor;
-  border-radius: 6px;
+  border-radius: var(--pb-r-control);
   cursor: pointer;
 }
 
@@ -97,14 +97,6 @@
 
 .pb-sheet[open] .pb-sheet-nav a:nth-child(3) {
   animation-delay: 0.15s;
-}
-
-.pb-sheet-nav .pb-n {
-  font-family: var(--pb-font-pixel);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0;
-  opacity: 0.8;
 }
 
 .pb-sheet__cta {

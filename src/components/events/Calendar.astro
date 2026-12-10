@@ -3,8 +3,7 @@
 // la isla calendar-filter.ts solo oculta filas. Sin JS se ven todas.
 import type { CalendarRow } from '../../lib/filter';
 import Button from '../Button.astro';
-import Cross from '../Cross.astro';
-import LiveLine from '../LiveLine.astro';
+import Card from '../Card.astro';
 import Status from '../Status.astro';
 import '../../styles/fx.css';
 import '../../styles/tabs.css';
@@ -28,7 +27,7 @@ const filters = [
 ---
 
 <section id="calendario" class="pb-on-light pb-calendar" data-calendar>
-  <div class="pb-calendar__bg" aria-hidden="true"></div>
+  <div class="pb-calendar__bg" aria-hidden="true"><span class="pb-dotfield"></span></div>
   <div class="pb-container pb-calendar__wrap">
     <div class="pb-calendar__bar">
       <div class="pb-calendar__title">
@@ -46,9 +45,6 @@ const filters = [
       }
     </div>
     <div class="pb-calendar__list">
-      <LiveLine style="left: 0; right: 0; top: -1px" />
-      <Cross x="0" y="0" />
-      <Cross x="100%" y="0" />
       {
         empty && (
           <div class="pb-cal-none" data-none>
@@ -59,10 +55,10 @@ const filters = [
       }
       <ul hidden={empty}>
         {rows.map((r) => (
-          <li class="pb-urow" data-type={r.type}>
+          <Card as="li" flat size="flush" class="pb-urow" data-type={r.type}>
             <div class="pb-urow__date">
-              <span class="pb-uday">{r.day}</span>
-              <span class="pb-umonth">{r.month}</span>
+              <span class="pb-uday" aria-hidden={r.status === 'tbd' ? 'true' : undefined}>{r.day}</span>
+              {r.month && <span class="pb-umonth">{r.month}</span>}
             </div>
             <div class="pb-urow__name">
               <span class="pb-urow__title">{r.title}</span>
@@ -73,7 +69,7 @@ const filters = [
             <span class="pb-ulink">
               <Button variant="secondary" size="sm" href={`/eventos/${r.id}/`}>Ver detalles</Button>
             </span>
-          </li>
+          </Card>
         ))}
       </ul>
       <p class="pb-cal-empty" data-empty hidden>No hay eventos de este tipo por ahora.{hasArchive && ' Revisa el archivo más abajo.'}</p>

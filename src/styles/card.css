@@ -1,0 +1,119 @@
+/* Tarjeta E (diseño final): hoja opaca con borde de 2 px, esquinas escalonadas (paso de 8 px) y sombra sólida de un
+   paso. Es contenido, no vidrio (Apple HIG: nada de Liquid Glass en la capa de contenido). Va sobre el grano de página
+   (z 11, bajo la barra z 20) para que el ruido fijo no se deslice sobre ella.
+   Silueta: un solo clip-path que incluye la sombra (por eso la sombra puede sobresalir de la caja). La sombra es un
+   pseudoelemento en L que no tapa la hoja. Sin radios, sin filtros. */
+.pb-card,
+.pb-step4,
+.pb-b1.pix,
+.pb-browser,
+.pb-photo,
+.pb-tutor-photo {
+  /* Con sombra (elevada): esquinas escalonadas arriba-izquierda, arriba-derecha y abajo-izquierda; la sombra cierra
+     abajo-derecha. Exige --sh = --s. */
+  --pb-shape-up: polygon(
+    0 var(--s),
+    var(--s) var(--s),
+    var(--s) 0,
+    calc(100% - var(--s)) 0,
+    calc(100% - var(--s)) var(--s),
+    100% var(--s),
+    calc(100% + var(--sh)) var(--s),
+    calc(100% + var(--sh)) calc(100% + var(--sh)),
+    var(--s) calc(100% + var(--sh)),
+    var(--s) calc(100% - var(--s)),
+    0 calc(100% - var(--s))
+  );
+  /* Plana: las cuatro esquinas escalonadas. */
+  --pb-shape-flat: polygon(
+    0 var(--s),
+    var(--s) var(--s),
+    var(--s) 0,
+    calc(100% - var(--s)) 0,
+    calc(100% - var(--s)) var(--s),
+    100% var(--s),
+    100% calc(100% - var(--s)),
+    calc(100% - var(--s)) calc(100% - var(--s)),
+    calc(100% - var(--s)) 100%,
+    var(--s) 100%,
+    var(--s) calc(100% - var(--s)),
+    0 calc(100% - var(--s))
+  );
+}
+
+.pb-card {
+  --s: 8px;
+  --sh: 8px;
+  --pb-card-fill: var(--pb-navy-900);
+  --pb-card-edge: var(--pb-white);
+  --pb-card-cast: var(--pb-navy-950);
+  --pb-shape: var(--pb-shape-up);
+  position: relative;
+  z-index: 11;
+  isolation: isolate;
+  border: 2px solid var(--pb-card-edge);
+  padding: var(--pb-card-pad-m);
+  background: var(--pb-card-fill);
+  clip-path: var(--pb-shape);
+}
+
+.pb-card--l {
+  padding: var(--pb-card-pad-l);
+}
+
+.pb-card--s {
+  padding: var(--pb-card-pad-s);
+}
+
+/* A sangre: el contenido (filas, columnas) trae su propio padding. */
+.pb-card--flush {
+  padding: 0;
+}
+
+/* Sombra: franja en L a la derecha y abajo, a un paso. */
+.pb-card::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--sh) - 2px) calc(-1 * var(--sh) - 2px) calc(-1 * var(--sh) - 2px) calc(var(--sh) - 2px);
+  z-index: -1;
+  background: var(--pb-card-cast);
+  clip-path: polygon(
+    calc(100% - var(--sh)) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - var(--sh)),
+    calc(100% - var(--sh)) calc(100% - var(--sh))
+  );
+  pointer-events: none;
+}
+
+/* De lista (tarjetas iguales): la misma silueta a media escala, con sombra de 4 px; solo la activa o la seleccionada
+   sube a 8 px. Nunca queda sin profundidad. */
+.pb-card--flat {
+  --s: 4px;
+  --sh: 4px;
+}
+
+/* Zona clara: hoja blanca; borde y sombra de tinta. */
+.pb-on-light .pb-card {
+  --pb-card-fill: #ffffff;
+  --pb-card-edge: var(--pb-ink);
+  --pb-card-cast: var(--pb-ink);
+}
+
+/* Hijos (captura, foto): el mismo recorte, a la mitad del paso (concéntrico con los 8 px de la tarjeta). */
+.pb-step4 {
+  --s: 4px;
+  clip-path: var(--pb-shape-flat);
+}
+
+/* Dentro de la tarjeta los chips y los botones son cuadrados, como sus esquinas. */
+.pb-card :is(.pb-tag, .pb-tech, .pb-st, .pb-b1, .pb-b1__box, .pb-b2) {
+  border-radius: 0;
+}
+
+.pb-card .pb-tag.pill,
+.pb-card .pb-b1.sm .pb-b1__box {
+  border-radius: 0;
+}

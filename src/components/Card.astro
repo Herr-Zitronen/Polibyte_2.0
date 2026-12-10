@@ -1,0 +1,23 @@
+---
+// Tarjeta del sitio (diseño E): borde de 2 px, esquinas escalonadas y sombra sólida; `flat` la baja a media escala (listas).
+// Todas avisan su visibilidad ([data-fx], fx.ts) para pausar lo que se mueve dentro cuando no se ve.
+import type { HTMLAttributes } from 'astro/types';
+import '../styles/card.css';
+
+interface Props extends HTMLAttributes<'div'> {
+  as?: 'div' | 'article' | 'li' | 'section';
+  /** De lista: esquinas y sombra de 4 px. Para filas y listas de tarjetas iguales; la activa se eleva. */
+  flat?: boolean;
+  /** La destacada se eleva un poco sobre las demás. */
+  active?: boolean;
+  /** Padding: l 28 · m 24 (por defecto) · s 20 · flush 0 (el contenido trae el suyo). */
+  size?: 'l' | 'm' | 's' | 'flush';
+  [key: `data-${string}`]: unknown;
+}
+
+const { as: Tag = 'div', active = false, flat = false, size = 'm', class: cls, ...rest } = Astro.props;
+---
+
+<Tag class:list={['pb-card', size !== 'm' && `pb-card--${size}`, flat && 'pb-card--flat', active && 'is-active', cls]} data-fx {...rest}>
+  <slot />
+</Tag>

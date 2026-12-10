@@ -101,15 +101,16 @@
 .pb-nav {
   display: flex;
   justify-content: center;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: 600;
 }
 
 .pb-nav a {
   position: relative;
   display: inline-flex;
   align-items: baseline;
-  gap: 6px;
-  padding: 11px 13px;
+  line-height: 1.5;
+  padding: 10px 14px; /* 44 px de alto */
   text-decoration: none;
   /* Entrada escalonada (design/Main.dc.html). Visible por defecto: `backwards` solo pinta el "desde" durante
      el retraso. Empieza a los 0.3 s para no competir con la subida del titular. */
@@ -148,10 +149,10 @@
 .pb-nav a::after {
   content: '';
   position: absolute;
-  right: 13px;
+  right: 14px;
   bottom: 5px;
-  left: 13px;
-  height: 1.5px;
+  left: 14px;
+  height: 2px;
   background: currentColor;
   transform: scaleX(0);
   transform-origin: right;
@@ -175,22 +176,10 @@
   view-transition-name: pb-navcur;
 }
 
-.pb-nav .pb-n,
-.pb-join .pb-n {
-  font-size: 11px;
-  opacity: 0.75;
-}
-
-.pb-nav .pb-arr {
-  display: inline-block;
-  transition: transform 0.35s var(--pb-ease-stroke);
-}
-
-/* PR B: hover solo con cursor (en táctil se queda pegado tras tocar). */
-@media (hover: hover) {
-  .pb-nav a:hover .pb-arr {
-    transform: translate(3px, -3px);
-  }
+/* «unirme» al mismo tamaño que los enlaces; el padding mantiene el alto del botón. */
+.pb-bar .pb-join .pb-b1__box {
+  padding: 7px 18px;
+  font-size: 16px;
 }
 
 /* Sobre secciones claras el botón se invierte. */
@@ -201,6 +190,11 @@
 .pb-hdr[data-theme='light'] .pb-b1__box {
   background: var(--pb-ink);
   color: var(--pb-white);
+}
+
+/* WOR-200: el verde claro no contrasta sobre papel. */
+.pb-hdr[data-theme='light'] .pb-chip .pb-dot {
+  --pb-dot-color: var(--pb-accent-strong);
 }
 
 /* Logo */
@@ -366,7 +360,7 @@
   height: 40px;
   padding: 0 12px;
   border: 1px solid currentColor;
-  border-radius: 6px;
+  border-radius: var(--pb-r-control);
   font-size: 13px;
   text-decoration: none;
   white-space: nowrap;
@@ -418,8 +412,7 @@
     padding-block: 12px;
   }
 
-  .pb-nav,
-  .pb-join .pb-n {
+  .pb-nav {
     display: none;
   }
 }

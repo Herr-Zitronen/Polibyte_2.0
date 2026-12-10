@@ -42,7 +42,7 @@ function daysUntil(d: Date, now: Date): number {
 }
 
 /** Próximos con fecha (ascendente) y luego los "por confirmar"; máximo `max`. */
-export function upcomingRows<T extends Row>(events: readonly T[], now: Date, max = 4): UpcomingRow[] {
+export function upcomingRows<T extends Row>(events: readonly T[], now: Date, max = 3): UpcomingRow[] {
   const dated = events
     .filter((e) => eventStatus(e, now) === 'upcoming')
     .sort((a, b) => a.date!.getTime() - b.date!.getTime());

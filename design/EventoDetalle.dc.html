@@ -53,7 +53,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .pb-bar-in{max-width:1320px;margin:0 auto;padding:16px 32px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px;box-sizing:border-box}
 .pb-bar-in>.pb-logo{justify-self:start}
 .pb-right{justify-self:end;display:flex;align-items:center;gap:10px}
-.pb-nav{display:flex;justify-content:center;font-size:14px}
+.pb-nav{display:flex;justify-content:center;font-size:16px;font-weight:600}
 .pb-nav a{position:relative;display:inline-flex;align-items:baseline;gap:6px;padding:11px 13px;text-decoration:none;opacity:0;animation:pbIn .7s cubic-bezier(.2,.7,.2,1) forwards}
 .pb-nav a:nth-child(1){animation-delay:.10s}.pb-nav a:nth-child(2){animation-delay:.18s}.pb-nav a:nth-child(3){animation-delay:.26s}
 .pb-nav a::after{content:"";position:absolute;left:13px;right:13px;bottom:5px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .45s cubic-bezier(.7,0,.2,1)}
@@ -85,7 +85,7 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .pb-logo:hover .lg-bl{translate:-80px 0}
 .pb-logo:hover .lg-br{translate:80px 0}
 .pb-logo:hover .lg-d{translate:0 -120px}
-.pb-logo:hover .lg-c{color:#F2E0A0}
+.pb-logo:hover .lg-c{color:#7BE3A4}
 @keyframes pbDrop{from{transform:translateY(-520px);opacity:0}25%{opacity:1}to{transform:none;opacity:1}}
 @keyframes pbInL{from{transform:translateX(-320px);opacity:0}to{transform:none;opacity:1}}
 @keyframes pbInR{from{transform:translateX(320px);opacity:0}to{transform:none;opacity:1}}
@@ -127,8 +127,8 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 .pb-tag{display:inline-flex;align-items:center;padding:9px 14px;border:1px solid currentColor;font-size:13px}
 .pb-tag.pill{border-radius:999px;padding:9px 16px}
 .pb-link{display:inline-block;width:28px;height:1px;background:currentColor}
-.pb-dot{position:relative;display:inline-block;width:8px;height:8px;background:#F2E0A0}
-.pb-dot::after{content:"";position:absolute;inset:0;background:#F2E0A0;animation:pbPulse 1.8s ease-out infinite}
+.pb-dot{position:relative;display:inline-block;width:8px;height:8px;background:#7BE3A4}
+.pb-dot::after{content:"";position:absolute;inset:0;background:#7BE3A4;animation:pbPulse 1.8s ease-out infinite}
 @keyframes pbPulse{from{transform:scale(1);opacity:.7}to{transform:scale(3);opacity:0}}
 .pb-swapA{animation:pbSwapA .6s cubic-bezier(.16,1,.3,1)}
 .pb-swapB{animation:pbSwapB .6s cubic-bezier(.16,1,.3,1)}
@@ -164,8 +164,8 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 /* ---------- filas de eventos: luz que sigue al cursor + barrido en la fila seleccionada ---------- */
 .pb-lrow{position:relative;isolation:isolate;overflow:clip}
 .pb-lrow>*:not(.pb-glow){position:relative;z-index:1}
-.pb-lrow.sel{background:linear-gradient(180deg,rgba(242,244,250,.12),rgba(242,244,250,.06));box-shadow:inset 3px 0 0 #F2E0A0,inset 0 1px 0 rgba(255,255,255,.12)}
-.pb-lrow.sel::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(242,224,160,0),rgba(242,224,160,.10),rgba(242,224,160,0));transform:translateX(-100%);animation:pbRowSweep 7s cubic-bezier(.45,0,.2,1) 1.2s infinite;pointer-events:none}
+.pb-lrow.sel{background:linear-gradient(180deg,rgba(242,244,250,.12),rgba(242,244,250,.06));box-shadow:inset 3px 0 0 #7BE3A4,inset 0 1px 0 rgba(255,255,255,.12)}
+.pb-lrow.sel::after{content:"";position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(123,227,164,0),rgba(123,227,164,.10),rgba(123,227,164,0));transform:translateX(-100%);animation:pbRowSweep 7s cubic-bezier(.45,0,.2,1) 1.2s infinite;pointer-events:none}
 @keyframes pbRowSweep{0%{transform:translateX(-100%)}30%,100%{transform:translateX(100%)}}
 
 /* ---------- filtros sobre fondo claro ---------- */
@@ -215,10 +215,10 @@ a:focus-visible,button:focus-visible{outline:2px solid currentColor;outline-offs
 @keyframes pbER{0%,12%{transform:translateY(-100%)}20%,100%{transform:translateY(460%)}}
 @keyframes pbEB{0%,20%{transform:translateX(460%)}32%,100%{transform:translateX(-100%)}}
 @keyframes pbEL{0%,32%{transform:translateY(460%)}40%,100%{transform:translateY(-100%)}}
-@keyframes pbXG{0%{color:#F2E0A0;transform:scale(1.3)}5%,100%{color:#F2F4FA;transform:none}}
+@keyframes pbXG{0%{color:#7BE3A4;transform:scale(1.3)}5%,100%{color:#F2F4FA;transform:none}}
 .pb-glow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.pb-glow>span{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(242,224,160,.16),rgba(214,224,248,.08) 50%,rgba(214,224,248,0));transform:translate3d(var(--gx,-999px),var(--gy,-999px),0);opacity:0;transition:opacity .7s}
-.pb-edge{position:absolute;inset:0;border:1px solid rgba(242,224,160,.9);pointer-events:none;z-index:2;opacity:0;transition:opacity .7s;-webkit-mask-image:radial-gradient(240px circle at var(--gx,-999px) var(--gy,-999px),#000,transparent 75%);mask-image:radial-gradient(240px circle at var(--gx,-999px) var(--gy,-999px),#000,transparent 75%)}
+.pb-glow>span{position:absolute;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(123,227,164,.16),rgba(214,224,248,.08) 50%,rgba(214,224,248,0));transform:translate3d(var(--gx,-999px),var(--gy,-999px),0);opacity:0;transition:opacity .7s}
+.pb-edge{position:absolute;inset:0;border:1px solid rgba(123,227,164,.9);pointer-events:none;z-index:2;opacity:0;transition:opacity .7s;-webkit-mask-image:radial-gradient(240px circle at var(--gx,-999px) var(--gy,-999px),#000,transparent 75%);mask-image:radial-gradient(240px circle at var(--gx,-999px) var(--gy,-999px),#000,transparent 75%)}
 @media (hover: hover){.pb-fx:hover .pb-glow>span,.pb-fx:hover .pb-edge,.pb-lrow:hover .pb-glow>span{opacity:1}}
 .pb-fxc{position:relative;z-index:1}
 
@@ -281,7 +281,7 @@ html{scroll-behavior:auto}
 .pb-sched{position:relative;border-left:1px solid #13205A;margin-left:6px}
 .pb-srow{position:relative;display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:0 0 44px 32px}
 .pb-srow::before{content:"";position:absolute;left:-6px;top:4px;width:11px;height:11px;background:#13205A}
-.pb-srow.now::before{background:#F2E0A0;box-shadow:0 0 0 1px #13205A}
+.pb-srow.now::before{background:#7BE3A4;box-shadow:0 0 0 1px #13205A}
 @media (max-width: 960px){.pb-dgrid{grid-template-columns:1fr;gap:40px}.pb-srow{grid-template-columns:1fr;gap:6px}}
 
 @media (prefers-reduced-motion: reduce){
@@ -308,9 +308,9 @@ html{scroll-behavior:auto}
 </span>
 </a>
 <nav class="pb-nav" aria-label="Principal">
-<a href="Main.dc.html"><span class="pb-n">01</span>club<span class="pb-arr" aria-hidden="true">↗</span></a>
-<a href="Eventos.dc.html" aria-current="page"><span class="pb-n">02</span>eventos<span class="pb-arr" aria-hidden="true">↗</span></a>
-<a href="Equipo.dc.html"><span class="pb-n">03</span>equipo<span class="pb-arr" aria-hidden="true">↗</span></a>
+<a href="Main.dc.html">club</a>
+<a href="Eventos.dc.html" aria-current="page">eventos</a>
+<a href="Equipo.dc.html">equipo</a>
 </nav>
 <div class="pb-right">
 <a href="Unirme.dc.html" class="pb-b1 sm pb-join-btn"><span><span class="pb-hide-sm" style="font-size: 11px; opacity: 0.7">04</span>unirme</span></a>
@@ -327,10 +327,10 @@ html{scroll-behavior:auto}
 <button class="pb-b2 sm" onClick="{{closeMenu}}">cerrar</button>
 </div>
 <nav class="pb-sheet-nav" aria-label="Menú móvil" style="position: relative">
-<a href="Main.dc.html" onClick="{{closeMenu}}"><span class="pb-n">01</span>club</a>
-<a href="Eventos.dc.html" onClick="{{closeMenu}}"><span class="pb-n">02</span>eventos</a>
-<a href="Equipo.dc.html" onClick="{{closeMenu}}"><span class="pb-n">03</span>equipo</a>
-<a href="Unirme.dc.html" onClick="{{closeMenu}}"><span class="pb-n">04</span>unirme</a>
+<a href="Main.dc.html" onClick="{{closeMenu}}">club</a>
+<a href="Eventos.dc.html" onClick="{{closeMenu}}">eventos</a>
+<a href="Equipo.dc.html" onClick="{{closeMenu}}">equipo</a>
+<a href="Unirme.dc.html" onClick="{{closeMenu}}">unirme</a>
 </nav>
 <div style="position: relative; margin-top: auto; padding: 24px 16px 32px">
 <a href="Unirme.dc.html" class="pb-b1" onClick="{{closeMenu}}"><span>Quiero unirme</span></a>
@@ -465,7 +465,7 @@ html{scroll-behavior:auto}
 <div aria-hidden="true" style="position: relative; height: 1px; margin-bottom: -40px; background: rgba(242,244,250,0.28)"><span class="pb-x" style="left: 0; top: 0; color: #F2F4FA"></span><span class="pb-x" style="left: 100%; top: 0; color: #F2F4FA"></span></div>
 <div class="pb-lamp pb-rv" aria-label="PoliByte" role="img">
 <svg viewBox="0 0 1240 300" aria-hidden="true"><text x="0" y="235" font-family="'Instrument Sans','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="270" letter-spacing="-16" fill="#252D4F">PoliByte</text></svg>
-<div class="lit" aria-hidden="true"><svg viewBox="0 0 1240 300"><defs><linearGradient id="pbLit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCE3F5"></stop><stop offset="1" stop-color="#F2E0A0"></stop></linearGradient></defs><text x="0" y="235" font-family="'Instrument Sans','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="270" letter-spacing="-16" fill="url(#pbLit)">PoliByte</text></svg></div>
+<div class="lit" aria-hidden="true"><svg viewBox="0 0 1240 300"><defs><linearGradient id="pbLit" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#DCE3F5"></stop><stop offset="1" stop-color="#7BE3A4"></stop></linearGradient></defs><text x="0" y="235" font-family="'Instrument Sans','Helvetica Neue',Arial,sans-serif" font-weight="600" font-size="270" letter-spacing="-16" fill="url(#pbLit)">PoliByte</text></svg></div>
 </div>
 </div>
 </footer>

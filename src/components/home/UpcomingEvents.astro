@@ -3,6 +3,7 @@
 // funciona sin código extra. El detalle de la izquierda vive en un contenedor aria-live; sin JS
 // se ve el primero. La isla event-picker.ts solo cambia la selección y mueve la luz del cursor.
 import type { UpcomingRow } from '../../lib/upcoming';
+import Card from '../Card.astro';
 import Button from '../Button.astro';
 import SectionChip from '../SectionChip.astro';
 import Status from '../Status.astro';
@@ -29,7 +30,8 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
 {
   rows.length > 0 && (
     <section id="calendario" class="pb-cal" data-event-picker>
-      <div class="pb-cal-bg" aria-hidden="true" />
+      <div class="pb-cal-bg" aria-hidden="true"><span class="pb-stair"></span></div>
+      <span class="pb-dots" aria-hidden="true" />
       <div class="pb-container pb-cal-in">
         <div class="pb-cal-head">
           <span class="pb-hl" aria-hidden="true" />
@@ -73,33 +75,30 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
           </aside>
           <div class="pb-calR">
             <p class="pb-cal-quote">Un ciclo para construir en serio: competimos fuera, enseñamos dentro y nos juntamos siempre.</p>
-            <div class="pb-rows">
-              <span class="pb-hl top" aria-hidden="true" />
+            <ul class="pb-rows">
               {rows.map((r, i) => (
+                <Card as="li" flat size="flush" class="pb-rowcard">
                 <button type="button" class:list={['pb-row', { sel: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'} data-pick={r.id}>
-                  <span class="pb-glow" aria-hidden="true">
-                    <span />
-                  </span>
                   <span class="pb-num">{r.num}</span>
                   <span class="pb-name">
                     <span class="pb-rname">{r.title}</span>
                     <span class="pb-type">{r.typeLine}</span>
-                    <span class="pb-mdate">{r.date}</span>
+                    {r.status !== 'tbd' && <span class="pb-mdate">{r.date}</span>}
                   </span>
                   <span class="pb-ddate" aria-hidden="true">
-                    {r.date}
+                    {r.status !== 'tbd' && r.date}
                   </span>
-                  <Status status={r.status} dot={r.isNext} />
+                  <Status status={r.status} />
                 </button>
+                </Card>
               ))}
-            </div>
+            </ul>
             <div class="pb-cal-cta">
-              <span class="pb-cta-t">{cta.t}</span>
-              <span class="pb-cta-s">{cta.s}</span>
-              <div class="pb-cta-b">
-                <Button variant="primary" href="/unirme/">{cta.b}</Button>
-                <Button variant="secondary" href="/eventos/#calendario">Calendario completo</Button>
+              <div class="pb-cta-txt">
+                <span class="pb-cta-t">{cta.t}</span>
+                <span class="pb-cta-s">{cta.s}</span>
               </div>
+              <Button variant="primary" href="/unirme/">{cta.b}</Button>
             </div>
           </div>
         </div>

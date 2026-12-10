@@ -16,11 +16,11 @@ const list = boardMembers(members);
 
 {list.length > 0 && (
 <section id="directiva" class="pb-board" aria-labelledby="directiva-h">
-  <div class="pb-board-bg" aria-hidden="true"></div>
+  <div class="pb-board-bg" aria-hidden="true"><span class="pb-stair"></span><span class="pb-dotfield pb-dotfield--left"></span></div>
   <div class="pb-container pb-board-in">
     <header class="pb-board-head">
       <div class="pb-stitle">
-        <SectionChip />
+        <SectionChip icon="cpu" />
         <h2 id="directiva-h">Directiva</h2>
       </div>
       <span class="pb-board-period">periodo {period}</span>

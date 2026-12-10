@@ -1,12 +1,13 @@
 ---
-// Panel del próximo evento (DESIGN §5.1). Los números se calculan en el build (sin JS ya se ven);
+// Tarjeta del próximo evento (DESIGN §5.1). Los números se calculan en el build (sin JS ya se ven);
 // la isla countdown.ts los refresca con la hora real cada minuto.
 import { modeLabel } from '../../lib/mode-label';
 import { eventStart, longDate, nextEventView } from '../../lib/next-event-view';
 import { typeLine } from '../../lib/events';
 import type { EventData } from '../../content/schemas';
 import Button from '../Button.astro';
-import Panel from '../Panel.astro';
+import Card from '../Card.astro';
+import Pac from '../Pac.astro';
 import TagPair from '../TagPair.astro';
 import Tag from '../Tag.astro';
 import '../../styles/next-event.css';
@@ -24,12 +25,12 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
 {
   event && view && (
     <div class="pb-container pb-next-wrap">
-      <Panel id="proximo" class="pb-panel" draw pulse>
+      <Card size="flush" id="proximo" class="pb-panel">
         <div class="pb-pgrid" data-countdown={eventStart(event).toISOString()}>
           <div class="pb-pc pb-pc-info">
             <div class="pb-pc-stack">
               <span class="pb-plabel">
-                <span class="pb-dot" aria-hidden="true" />
+                <Pac state="chomp" />
                 Próximo evento
               </span>
               <h2 class="pb-pname">{event.title}</h2>
@@ -104,7 +105,30 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
             <span data-cd="percent">{view.percent}</span>% del camino
           </span>
         </div>
-      </Panel>
+      </Card>
+    </div>
+  )
+}
+
+{
+  !event && (
+    <div class="pb-container pb-next-wrap">
+      <Card size="flush" id="proximo" class="pb-panel pb-panel--tbd">
+        <div class="pb-tbd">
+          <span class="pb-plabel">
+            <Pac state="open" />
+            Próximo evento
+          </span>
+          <p class="pb-tbd-count" aria-hidden="true">-- : -- : --</p>
+          <h2 class="pb-pname">Fecha por confirmar</h2>
+          <p class="pb-reg">Aún no hay un evento con fecha. Únete al club y te avisamos cuando se abra la siguiente convocatoria.</p>
+          <div class="pb-actions">
+            <Button variant="primary" href="/unirme/">
+              Unirme al club
+            </Button>
+          </div>
+        </div>
+      </Card>
     </div>
   )
 }

@@ -18,6 +18,20 @@ test('vitrina publicada: 1 panel + 2 tarjetas + N filas', async ({ page }) => {
   await expect(page.locator('#recap').getByRole('link', { name: 'Ver proyectos destacados' })).toHaveAttribute('href', '#destacados');
 });
 
+test('la captura nunca toca el borde de la tarjeta: al menos el padding (28 px) por todos lados', async ({ page }) => {
+  await page.goto('/lab/showcase/');
+  const feat = page.locator('#destacados .pb-feat');
+  await feat.scrollIntoViewIfNeeded();
+  const m = await feat.evaluate((el) => {
+    const c = el.getBoundingClientRect();
+    const b = el.querySelector('.pb-browser')!.getBoundingClientRect();
+    return { left: b.left - c.left, top: b.top - c.top, bottom: c.bottom - b.bottom };
+  });
+  expect(m.left).toBeGreaterThanOrEqual(28);
+  expect(m.top).toBeGreaterThanOrEqual(28);
+  expect(m.bottom).toBeGreaterThanOrEqual(28);
+});
+
 test('clic en "Móvil" cambia la captura y marca aria-pressed', async ({ page }) => {
   await page.goto('/lab/showcase/');
   const feat = page.locator('#destacados .pb-feat');

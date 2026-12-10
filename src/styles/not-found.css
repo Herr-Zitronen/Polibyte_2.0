@@ -10,7 +10,7 @@
   font-size: clamp(120px, 26vw, 360px); line-height: 0.8; letter-spacing: -0.02em;
 }
 .pb-nf__bin {
-  display: inline-flex; align-self: flex-start; padding: 10px 14px; border-radius: 4px;
+  display: inline-flex; align-self: flex-start; padding: 10px 14px; border-radius: var(--pb-r-control);
   background: rgba(15, 26, 77, 0.45); border: 1px solid rgba(242, 244, 250, 0.25);
   font-size: 18px; letter-spacing: 0.08em; color: var(--pb-code);
 }

@@ -1,35 +1,46 @@
-// H1.6 · Cruces, líneas vivas y paneles (DESIGN §3.4–3.5).
+// Tarjeta E (borde de 2 px, esquinas escalonadas, sombra sólida) y líneas vivas (DESIGN §3.4).
 import { expect, test } from '@playwright/test';
 
-test('el panel bajo el pliegue dibuja su borde desde las esquinas al entrar', async ({ page }) => {
-  await page.goto('/lab/panels/');
-  const panel = page.locator('#below');
-  await expect(panel).not.toHaveAttribute('data-drawn', /.*/);
-  await panel.scrollIntoViewIfNeeded();
-  await expect(panel).toHaveAttribute('data-drawn', '');
-  const sides = await panel.locator('.pb-e').evaluateAll((els) =>
-    els.map((el) => {
+for (const id of ['above', 'below', 'short']) {
+  test(`#${id}: tarjeta E con borde de 2 px, esquinas escalonadas y sombra sólida detrás`, async ({ page }) => {
+    await page.goto('/lab/panels/');
+    const card = page.locator(`#${id}`);
+    await card.scrollIntoViewIfNeeded();
+    const m = await card.evaluate((el) => {
       const cs = getComputedStyle(el);
-      return { cls: el.className, prop: cs.transitionProperty, origin: cs.transformOrigin, w: el.getBoundingClientRect().width, h: el.getBoundingClientRect().height };
-    }),
-  );
-  expect(sides).toHaveLength(4);
-  for (const s of sides) {
-    expect(s.prop).toContain('transform');
-    // El origen de cada lado está en uno de sus extremos (una esquina del panel).
-    const [ox, oy] = s.origin.split(' ').map(parseFloat) as [number, number];
-    const atEnd = s.w > s.h ? ox === 0 || Math.abs(ox - s.w) < 1 : oy === 0 || Math.abs(oy - s.h) < 1;
-    expect(atEnd, s.cls).toBe(true);
-  }
+      const after = getComputedStyle(el, '::after');
+      return {
+        border: parseFloat(cs.borderTopWidth),
+        radius: parseFloat(cs.borderTopLeftRadius),
+        clip: cs.clipPath,
+        cast: after.backgroundColor,
+        castZ: after.zIndex,
+        nodes: el.querySelectorAll('.pb-card__n').length,
+      };
+    });
+    expect(m.border).toBe(2);
+    expect(m.radius).toBe(0);
+    expect(m.clip).toMatch(/^polygon\(/);
+    expect(m.cast).toBe('rgb(13, 20, 56)'); // --pb-navy-950
+    expect(m.castZ).toBe('-1');
+    expect(m.nodes).toBe(0);
+  });
+}
+
+test('la tarjeta marca cuándo entra y sale de pantalla', async ({ page }) => {
+  await page.goto('/lab/panels/');
+  const below = page.locator('#below');
+  await expect(below).toHaveClass(/is-off/);
+  await below.scrollIntoViewIfNeeded();
+  await expect(below).toHaveClass(/is-in/);
+  await expect(below).not.toHaveClass(/is-off/);
 });
 
-test('el pulso se pausa fuera de pantalla y corre dentro', async ({ page }) => {
+test('con movimiento reducido la tarjeta se ve igual: no depende de movimiento', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/lab/panels/');
-  const states = () =>
-    page.locator('#below .pb-e.t').evaluate((el) => el.getAnimations({ subtree: true }).map((a) => a.playState));
-  await expect.poll(states).toContain('paused');
-  await page.locator('#below').scrollIntoViewIfNeeded();
-  await expect.poll(states).toContain('running');
+  await expect(page.locator('#above')).toBeVisible();
+  expect(await page.locator('#above').evaluate((el) => getComputedStyle(el).clipPath)).toMatch(/^polygon\(/);
 });
 
 test.describe('táctil', () => {
@@ -53,22 +64,5 @@ test.describe('táctil', () => {
     await page.waitForLoadState('load');
     const ev = await page.evaluate(() => (window as unknown as { __ev: string[] }).__ev);
     expect(ev).not.toContain('pointermove');
-  });
-
-  test('con hover sí se registra (control)', async ({ page }) => {
-    await page.addInitScript(() => {
-      const seen: string[] = [];
-      (window as unknown as { __ev: string[] }).__ev = seen;
-      const add = document.addEventListener.bind(document);
-      document.addEventListener = (type: string, ...rest: [EventListenerOrEventListenerObject, AddEventListenerOptions?]) => {
-        seen.push(type);
-        add(type, ...rest);
-      };
-    });
-    await page.goto('/lab/panels/');
-    await page.waitForLoadState('load');
-    const ev = await page.evaluate(() => (window as unknown as { __ev: string[] }).__ev);
-    const fine = await page.evaluate(() => matchMedia('(hover: hover)').matches);
-    if (fine) expect(ev).toContain('pointermove');
   });
 });

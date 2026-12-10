@@ -3,7 +3,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 // Espera a que terminen las entradas de la barra (p. ej. «unirme» entra con pb-in: 0.54 s + 0.7 s). Medir antes
-// da posiciones desplazadas y colores a medio fundido (axe veía contraste 1.1:1 en «04 unirme»).
+// da posiciones desplazadas y colores a medio fundido (axe veía contraste 1.1:1 en «unirme»).
 const barSettled = (page: import('@playwright/test').Page) =>
   page.locator('.pb-hdr').evaluate((el) =>
     Promise.all(
@@ -60,7 +60,7 @@ test('Escape cierra y devuelve el foco; el foco queda atrapado mientras está ab
   await expect(btn).toHaveAttribute('aria-expanded', 'false');
 });
 
-test('elegir "02 eventos" navega y la hoja queda cerrada', async ({ page }) => {
+test('elegir "eventos" navega y la hoja queda cerrada', async ({ page }) => {
   await page.locator('.pb-menu-btn').click();
   await page.getByRole('dialog').getByRole('link', { name: /eventos/ }).click();
   await expect(page).toHaveURL(/\/eventos\/$/);

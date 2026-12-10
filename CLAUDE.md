@@ -35,7 +35,7 @@ Nunca marques una historia como terminada sin pruebas en verde.
 - Solo se animan `transform` y `opacity`. Nunca `filter`/`backdrop-filter`.
 - `prefers-reduced-motion` va al final del CSS y deja todo visible y quieto.
 - Layouts de dos columnas nunca se parten por falta de espacio: se apilan en un punto de quiebre explícito.
-- Amarillo `#F2E0A0` solo en acentos listados en `DESIGN.md §2.1`.
+- Acento oro `#F2D27A` (único color de acento) solo en acentos listados en `DESIGN.md §2.1`.
 - Tipos de evento: solo "Del club" y "Competencia"; el aliado es un dato.
 - La vitrina de proyectos de un evento solo aparece con `showcase: "published"`.
 

@@ -147,12 +147,10 @@ describe('Calendario y panel del próximo evento', () => {
     expect(reduced(css)).toMatch(/\.pb-iso\s*\{\s*animation:\s*none/);
   });
 
-  it('las celdas de progreso se llenan con scaleY al entrar y la actual parpadea (pausada fuera de pantalla)', () => {
+  it('las celdas de progreso se llenan con scaleY al entrar (la actual no parpadea)', () => {
     const css = read('src/styles/next-event.css');
     expect(css).toMatch(/\.pb-panel\.is-in \.pb-cell\.on\s*\{[^}]*animation:\s*pb-fill/);
-    expect(css).toMatch(/\.pb-panel\.is-in \.pb-cell\.now\s*\{[^}]*pb-blink/);
     expect(css).toMatch(/@keyframes pb-fill\s*\{\s*from\s*\{\s*transform:\s*scaleY\(0\)/);
-    expect(css).toMatch(/\.pb-fx\.is-off \.pb-cell\.now/);
     expect(reduced(css)).toMatch(/\.pb-cell/);
   });
 
@@ -182,7 +180,7 @@ describe('F10 · hover por letra del titular', () => {
 
 describe('F9 · iconos', () => {
   it('Directiva y Proyectos destacados llevan el chip de 34×34', () => {
-    expect(read('src/components/team/Board.astro')).toMatch(/<SectionChip \/>/);
+    expect(read('src/components/team/Board.astro')).toMatch(/<SectionChip icon="cpu" \/>/);
     expect(read('src/components/events/Showcase.astro')).toMatch(/<SectionChip \/>/);
     expect(read('src/components/home/UpcomingEvents.astro')).toMatch(/<SectionChip \/>/);
     const chip = read('src/components/SectionChip.astro');
