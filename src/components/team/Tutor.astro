@@ -1,6 +1,6 @@
 ---
 // Sección Tutor responsable (H7.2, design/Equipo.dc.html #tutor). Sin tutor no se renderiza.
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Card from '../Card.astro';
 import TagPair from '../TagPair.astro';
 import Tag from '../Tag.astro';
@@ -29,7 +29,7 @@ const t = findTutor(Astro.props.members);
           <Card class="pb-tutor">
             <div class="pb-tutor-photo">
               {t.photo ? (
-                <Image src={t.photo} alt={t.name} widths={[300, 600]} sizes="300px" class="pb-pic" />
+                <Picture formats={['avif', 'webp']} src={t.photo} alt={t.name} widths={[300, 600]} sizes="300px" class="pb-pic" />
               ) : (
                 <PixelInitials name={t.name} />
               )}
