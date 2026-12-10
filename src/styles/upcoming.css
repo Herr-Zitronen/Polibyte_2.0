@@ -11,10 +11,9 @@
 .pb-cal-bg {
   position: absolute;
   inset: 0;
+  overflow: clip;
   pointer-events: none;
-  background:
-    radial-gradient(38% 30% at 88% 34%, rgba(45, 79, 196, 0.42), rgba(45, 79, 196, 0) 100%),
-    radial-gradient(30% 24% at 10% 66%, rgba(53, 124, 140, 0.28), rgba(53, 124, 140, 0) 100%);
+  /* P4: escalera de píxeles (.pb-stair, global.css) en lugar de las manchas de luz. */
 }
 
 .pb-cal-in {
@@ -230,7 +229,10 @@
 }
 
 .pb-rowcard:has(.pb-row.sel) {
-  --pb-card-fill: linear-gradient(160deg, #1d2f92, #142063);
+  /* La fila seleccionada es la única elevada: paso de 8 px y sombra sólida. */
+  --s: 8px;
+  --sh: 8px;
+  --pb-shape: var(--pb-shape-up);
 }
 
 /* Fila: botón nativo (teclado gratis). */
@@ -247,7 +249,7 @@
   align-items: center;
   padding: var(--pb-card-pad-s);
   border: 0;
-  border-radius: var(--pb-r-flush);
+  border-radius: 0;
   background: transparent;
   color: inherit;
   font: inherit;

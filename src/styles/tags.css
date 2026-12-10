@@ -28,54 +28,105 @@
   background: currentColor;
 }
 
-/* WOR-200: dos filas de píxeles que se arman y se desarman en bucle, en su sitio (solo transform y opacity). */
+/* Indicador de píxel: un comecocos de 7×7 dibujado a 14 px (celda de 2 px, bordes duros). Tres cuadros apilados
+   (<i class="o|m|c">) enmascarados con el color del contexto (--pb-dot-color). El gesto cuenta el estado del evento
+   (data-pac): chomp mastica, open espera con la boca abierta, closed queda con la boca cerrada. Solo opacity. */
 .pb-dot {
   --pb-dot-color: var(--pb-accent);
+  --pb-pac-open: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h-3zM1 1h4v1h-4zM0 2h4v1h-4zM0 3h3v1h-3zM0 4h4v1h-4zM1 5h4v1h-4zM2 6h3v1h-3z'/%3E%3C/svg%3E");
+  --pb-pac-mid: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h-3zM1 1h5v1h-5zM0 2h5v1h-5zM0 3h4v1h-4zM0 4h5v1h-5zM1 5h5v1h-5zM2 6h3v1h-3z'/%3E%3C/svg%3E");
+  --pb-pac-closed: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 7 7' shape-rendering='crispEdges'%3E%3Cpath d='M2 0h3v1h-3zM1 1h5v1h-5zM0 2h7v1h-7zM0 3h7v1h-7zM0 4h7v1h-7zM1 5h5v1h-5zM2 6h3v1h-3z'/%3E%3C/svg%3E");
   position: relative;
   display: inline-block;
-  width: 8px;
-  height: 8px;
+  flex: none;
+  width: 14px;
+  height: 14px;
 }
 
-.pb-dot::before,
-.pb-dot::after {
+.pb-dot > i {
+  position: absolute;
+  inset: 0;
+  background: var(--pb-dot-color);
+  opacity: 0;
+  -webkit-mask: var(--pb-pac) center / 100% 100% no-repeat;
+  mask: var(--pb-pac) center / 100% 100% no-repeat;
+}
+
+.pb-dot > .o {
+  --pb-pac: var(--pb-pac-open);
+  opacity: 1;
+}
+
+.pb-dot > .m {
+  --pb-pac: var(--pb-pac-mid);
+}
+
+.pb-dot > .c {
+  --pb-pac: var(--pb-pac-closed);
+}
+
+/* Boca cerrada: ya comió, queda atenuado y quieto. */
+.pb-dot[data-pac='closed'] {
+  opacity: 0.55;
+}
+
+.pb-dot[data-pac='closed'] > .c {
+  opacity: 1;
+}
+
+.pb-dot[data-pac='closed'] > .o {
+  opacity: 0;
+}
+
+/* Mastica: cerrado → medio → abierto → medio, en pasos (0.72 s). */
+.pb-dot[data-pac='chomp'] > .o {
+  animation: pb-chomp-o 0.72s steps(1, end) infinite;
+}
+
+.pb-dot[data-pac='chomp'] > .m {
+  animation: pb-chomp-m 0.72s steps(1, end) infinite;
+}
+
+.pb-dot[data-pac='chomp'] > .c {
+  animation: pb-chomp-c 0.72s steps(1, end) infinite;
+}
+
+/* Estela de tres puntos hacia el texto (rótulos fijos como «destacado»). */
+.pb-dot--trail {
+  margin-right: 28px;
+}
+
+.pb-dot--trail::after {
   content: '';
   position: absolute;
-  left: 0;
-  width: 100%;
-  height: 50%;
-  background: var(--pb-dot-color);
-  animation: pb-armA 3.2s steps(4) infinite;
-}
-
-.pb-dot::before {
-  top: 0;
-}
-
-.pb-dot::after {
-  bottom: 0;
-}
-
-.pb-dot::after {
-  animation-name: pb-armB;
+  top: 5px;
+  left: 20px;
+  width: 22px;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--pb-muted-dark) 0 4px, transparent 4px 9px);
 }
 
 /* Fuera de pantalla no gasta cuadros. */
-[data-fx].is-off .pb-dot::before,
-[data-fx].is-off .pb-dot::after {
+[data-fx].is-off .pb-dot > i {
   animation-play-state: paused;
 }
 
-@keyframes pb-armA {
-  0% { opacity: 0; transform: translateY(-10px); }
-  22%, 66% { opacity: 1; transform: none; }
-  88%, 100% { opacity: 0; transform: translateY(-10px); }
+@keyframes pb-chomp-o {
+  0% { opacity: 0; }
+  50% { opacity: 1; }
+  75% { opacity: 0; }
 }
 
-@keyframes pb-armB {
-  0% { opacity: 0; transform: translateY(10px); }
-  22%, 66% { opacity: 1; transform: none; }
-  88%, 100% { opacity: 0; transform: translateY(10px); }
+@keyframes pb-chomp-m {
+  0% { opacity: 0; }
+  25% { opacity: 1; }
+  50% { opacity: 0; }
+  75% { opacity: 1; }
+}
+
+@keyframes pb-chomp-c {
+  0% { opacity: 1; }
+  25% { opacity: 0; }
 }
 
 /* Estado: el texto siempre centrado; el punto va fuera del flujo y no lo empuja. */
@@ -97,10 +148,10 @@
 .pb-st .pb-dot {
   position: absolute;
   top: 50%;
-  left: 14px;
-  width: 6px;
-  height: 6px;
-  margin-top: -3px;
+  left: 10px;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
 }
 
 .pb-st--upcoming {
@@ -132,8 +183,16 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .pb-dot::before,
-  .pb-dot::after {
+  .pb-dot[data-pac='chomp'] > i {
     animation: none;
+  }
+
+  .pb-dot[data-pac='chomp'] > .o {
+    opacity: 1;
+  }
+
+  .pb-dot[data-pac='chomp'] > .m,
+  .pb-dot[data-pac='chomp'] > .c {
+    opacity: 0;
   }
 }

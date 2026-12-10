@@ -11,10 +11,10 @@ describe('WOR-200 · vitrina', () => {
     expect(css).toMatch(/\.pb-feat,\s*\.pb-pgrid2\.is-one \.pb-pcard \{[^}]*grid-template-columns: minmax\(0, 1\.25fr\) minmax\(0, 1fr\)/);
   });
 
-  it('ambos son Card y el marco usa el radio interior', () => {
+  it('ambos son Card y la ventana recorta a 4 px', () => {
     const astro = read('components/events/Showcase.astro');
-    expect(astro).toMatch(/<Card as="article" nodes size="flush" class="pb-feat"/);
-    expect(astro).toMatch(/<Card as="article" nodes size="flush" class="pb-pcard"/);
-    expect(css).toMatch(/\.pb-browser \{[^}]*border-radius: var\(--pb-r-control/);
+    expect(astro).toMatch(/<Card as="article" size="l" class="pb-feat"/);
+    expect(astro).toMatch(/<Card as="article" size="m" class="pb-pcard"/);
+    expect(css).toMatch(/\.pb-browser \{[^}]*clip-path: var\(--pb-shape-flat\)/);
   });
 });

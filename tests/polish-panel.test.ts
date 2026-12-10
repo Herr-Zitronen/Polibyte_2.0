@@ -22,9 +22,9 @@ describe('WOR-200 · Panel reemplazado', () => {
     }
   });
 
-  it('los seis sitios usan Card con nodos', () => {
+  it('los seis sitios usan Card', () => {
     for (const f of ['event/DetailAbout', 'event/DetailRegistration', 'home/JoinCta', 'home/NextEvent', 'join/JoinForm', 'team/MemberCard'])
-      expect(read(`components/${f}.astro`), f).toMatch(/<Card[^>]*\bnodes\b/);
+      expect(read(`components/${f}.astro`), f).toMatch(/<Card\b/);
   });
 
   it('el observador de entrada se queda (indicador y cuenta regresiva) pero sin cursor ni dibujo', () => {

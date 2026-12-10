@@ -4,11 +4,13 @@
 import type { DetailTiming } from '../../lib/event-detail';
 import { TIME_ZONE } from '../../lib/events';
 import { modeLabel } from '../../lib/mode-label';
+import { pacStateForTiming } from '../../lib/pac-state';
 import { nextEventView } from '../../lib/next-event-view';
 import Button from '../Button.astro';
 import Cross from '../Cross.astro';
 import GlassBackground from '../GlassBackground.astro';
 import LiveLine from '../LiveLine.astro';
+import Pac from '../Pac.astro';
 import Tag from '../Tag.astro';
 import TagPair from '../TagPair.astro';
 
@@ -40,7 +42,7 @@ const cd = start && nextEventView({ date: start }, now);
       <nav class="pb-crumb" aria-label="Ruta">
         <a href="/eventos/">Eventos</a><span aria-hidden="true">/</span><span aria-current="page">{title}</span>
       </nav>
-      <span class="pb-dtype"><span class="pb-dot" aria-hidden="true"></span>{typeLine}</span>
+      <span class="pb-dtype"><Pac state={pacStateForTiming(timing.kind)} />{typeLine}</span>
       <h1 class="pb-th1">{title}</h1>
       <div class="pb-thero__tags">
         {place ? <TagPair label={dateText} pill={place} /> : <Tag>{dateText}</Tag>}

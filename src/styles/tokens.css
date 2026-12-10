@@ -40,10 +40,9 @@
   --pb-gutter: 32px;
   --pb-section-y: 116px;
 
-  /* §3 Tarjeta: un solo borde, radio 12 y padding propio (28 grande · 24 estándar · 20 fila). */
+  /* §3 Tarjeta E: borde de 2 px, esquinas escalonadas (8 px; 4 px las hijas y las planas) y padding propio
+     (28 grande · 24 estándar · 20 fila). Los controles sueltos siguen con radio 8. */
   --pb-r-control: 8px;
-  --pb-r-card: 12px;
-  --pb-r-flush: calc(var(--pb-r-card) - 1px); /* hijos a sangre: radio exterior − borde */
   --pb-card-pad-l: 28px;
   --pb-card-pad-m: 24px;
   --pb-card-pad-s: 20px;

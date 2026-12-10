@@ -29,7 +29,9 @@
 .pb-tutor-photo {
   position: relative;
   aspect-ratio: 4 / 5;
-  border-radius: var(--pb-r-control);
+  /* Foto inset: la tarjeta pone el padding; recorte de 4 px, concéntrico con los 8 px de la tarjeta. */
+  --s: 4px;
+  clip-path: var(--pb-shape-flat);
   overflow: clip;
   display: flex;
   align-items: center;

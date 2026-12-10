@@ -54,7 +54,7 @@
 .pb-pgrid2.is-one .pb-pcard {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
-  gap: 6px;
+  gap: 44px;
 }
 
 .pb-featL {
@@ -68,7 +68,7 @@
 .pb-featR,
 .pb-pgrid2.is-one .pb-pcardb {
   justify-content: center;
-  padding: 33px;
+  padding: 4px 0;
 }
 
 .pb-featR {
@@ -123,8 +123,10 @@
   display: flex;
   flex-direction: column;
   overflow: clip;
-  border: 1px solid var(--pb-card-line);
-  border-radius: var(--pb-r-control);
+  /* Ventana inset dentro de la tarjeta: su propio borde y el recorte a la mitad del paso (4 px). */
+  --s: 4px;
+  border: 2px solid var(--pb-white);
+  clip-path: var(--pb-shape-flat);
   background: #0b1440;
   box-sizing: border-box;
 }
@@ -220,7 +222,7 @@
 .pb-pcard {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: var(--pb-card-pad-m);
 }
 
 .pb-pcard .pb-browser {
@@ -229,7 +231,7 @@
 }
 
 .pb-pcardb {
-  padding: 25px;
+  padding: 0;
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -265,9 +267,32 @@
 
 .pb-tech {
   padding: 7px 12px;
-  border: 1px solid rgba(242, 244, 250, 0.4);
+  background: rgba(242, 244, 250, 0.08);
   border-radius: var(--pb-r-control);
-  font-size: 12px;
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Equipo y autoría: datos, no botones (sin contorno). */
+.pb-feat__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pb-feat__meta dt {
+  padding-top: 2px;
+  font-family: var(--pb-font-pixel);
+  font-size: var(--pb-fs-label);
+  letter-spacing: 0.04em;
+  color: var(--pb-muted-dark);
+}
+
+.pb-feat__meta dd {
+  margin: 0;
 }
 
 .pb-actions {
@@ -337,9 +362,9 @@
 
 /* Dos columnas: se apilan en un punto de quiebre explícito. */
 @media (max-width: 960px) {
-  .pb-featR,
-  .pb-pgrid2.is-one .pb-pcardb {
-    padding: 21px 13px;
+  .pb-feat,
+  .pb-pgrid2.is-one .pb-pcard {
+    gap: var(--pb-card-pad-m);
   }
 
   .pb-pgrid2,

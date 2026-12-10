@@ -33,6 +33,6 @@ describe('calendarRows', () => {
   });
   it('día, mes con año, tipo, lugar y estado', () => {
     expect(rows[1]).toMatchObject({ day: '07', month: 'dic 2026', type: 'competition', typeLine: 'Competencia · Microsoft', place: 'Remoto', status: 'upcoming' });
-    expect(rows[2]).toMatchObject({ day: '--', month: 'Por confirmar', typeLine: 'Del club · con GDG', place: 'Por confirmar', status: 'tbd' });
+    expect(rows[2]).toMatchObject({ day: '--', month: '', typeLine: 'Del club · con GDG', place: '', status: 'tbd' });
   });
 });

@@ -1,7 +1,9 @@
 ---
 // Recibe el estado calculado (eventStatus, H3.2), no el texto: el texto vive en STATUS_LABELS.
+import { pacState } from '../lib/pac-state';
 import { STATUS_LABELS, type EventStatus } from '../lib/status-labels';
 import '../styles/tags.css';
+import Pac from './Pac.astro';
 
 interface Props {
   status: EventStatus;
@@ -11,4 +13,4 @@ interface Props {
 const { status, dot = false } = Astro.props;
 ---
 
-<span class={`pb-st pb-st--${status}`}>{dot && <span class="pb-dot" aria-hidden="true"></span>}{STATUS_LABELS[status]}</span>
+<span class={`pb-st pb-st--${status}`}>{dot && <Pac state={pacState(status)} />}{STATUS_LABELS[status]}</span>

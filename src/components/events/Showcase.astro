@@ -9,6 +9,7 @@ import { Image } from 'astro:assets';
 import type { ShowcaseLayout } from '../../lib/showcase';
 import Card from '../Card.astro';
 import FrameCrosses from '../FrameCrosses.astro';
+import Pac from '../Pac.astro';
 import SectionChip from '../SectionChip.astro';
 import ProjectActions from './ProjectActions.astro';
 import '../../styles/showcase.css';
@@ -40,7 +41,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
 ---
 
 <section id={id} class="pb-showcase">
-  <div class="pb-showcase__bg" aria-hidden="true"></div>
+  <div class="pb-showcase__bg" aria-hidden="true"><span class="pb-dotfield pb-dotfield--right"></span></div>
   <span class="pb-dots" aria-hidden="true"></span>
   <div class="pb-container pb-showcase__wrap">
     <div class="pb-showcase__bar">
@@ -54,7 +55,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
 
     <div class="pb-vframe">
     <FrameCrosses />
-    <Card as="article" nodes size="flush" class="pb-feat" data-shot-toggle>
+    <Card as="article" size="l" class="pb-feat" data-shot-toggle>
       <div class="pb-featL">
         {
           hero.shotMobile && (
@@ -83,13 +84,14 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
         </div>
       </div>
       <div class="pb-featR">
-        <span class="pb-featR__eyebrow"><span class="pb-dot" aria-hidden="true"></span>destacado</span>
+        <span class="pb-featR__eyebrow"><Pac state="open" trail />destacado</span>
         <h3 class="pb-feat__title">{hero.title}</h3>
-        <div class="pb-pair">
-          <span class="pb-tag">{hero.team}</span>
-          {people(hero) && <span class="pb-pair__line" aria-hidden="true" />}
-          {people(hero) && <span class="pb-tag pill">{people(hero)}</span>}
-        </div>
+        <dl class="pb-feat__meta">
+          <dt>equipo</dt>
+          <dd>{hero.team}</dd>
+          {people(hero) && <dt>autoría</dt>}
+          {people(hero) && <dd>{people(hero)}</dd>}
+        </dl>
         <div class="pb-feat__problem">
           <span>qué resuelve</span>
           <p>{hero.problem}</p>
@@ -103,7 +105,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
       cards.length > 0 && (
         <div class:list={['pb-pgrid2', cards.length === 1 && 'is-one']}>
           {cards.map((p) => (
-            <Card as="article" nodes size="flush" class="pb-pcard">
+            <Card as="article" size="m" class="pb-pcard">
               <div class="pb-browser">
                 <div class="pb-bbar" aria-hidden="true">
                   <span class="pb-sq" /><span class="pb-sq" /><span class="pb-sq" />

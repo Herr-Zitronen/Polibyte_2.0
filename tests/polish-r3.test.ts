@@ -6,8 +6,8 @@ import { describe, expect, it } from 'vitest';
 const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
 describe('fondo de tarjetas', () => {
-  it('la tarjeta base es un sólido con degradado y luz superior (no transparente)', () => {
-    expect(read('styles/card.css')).toMatch(/\.pb-card \{[^}]*linear-gradient\(160deg, #16257a, #0f1a4d\)[^}]*inset 0 1px 0/);
+  it('la tarjeta base es un sólido navy 900 (no transparente)', () => {
+    expect(read('styles/card.css')).toMatch(/\.pb-card \{[^}]*--pb-card-fill: var\(--pb-navy-900\)[^}]*background: var\(--pb-card-fill\)/);
   });
   it('ninguna tarjeta se pinta con su propio fondo translúcido', () => {
     for (const f of ['styles/join.css', 'styles/join-cta.css', 'styles/event-detail.css', 'styles/team.css', 'styles/next-event.css'])
@@ -28,12 +28,12 @@ describe('etiquetas a 8 px', () => {
 
 describe('indicador en bucle', () => {
   const t = read('styles/tags.css');
-  it('dos mitades que entran, se quedan y salen (3.2 s, en pasos)', () => {
-    expect(t).toMatch(/\.pb-dot::before,\s*\.pb-dot::after \{[^}]*animation: pb-arm[AB]? 3\.2s steps\(4\) infinite/s);
+  it('tres cuadros del comecocos que alternan en pasos (0.72 s)', () => {
+    expect(t).toMatch(/\.pb-dot\[data-pac='chomp'\] > \.o \{[^}]*animation: pb-chomp-o 0\.72s steps\(1, end\) infinite/s);
   });
   it('se pausa fuera de pantalla y queda fijo con movimiento reducido', () => {
-    expect(t).toMatch(/\[data-fx\]\.is-off \.pb-dot::before/);
-    expect(t.slice(t.lastIndexOf('prefers-reduced-motion'))).toMatch(/\.pb-dot::before/);
+    expect(t).toMatch(/\[data-fx\]\.is-off \.pb-dot > i/);
+    expect(t.slice(t.lastIndexOf('prefers-reduced-motion'))).toMatch(/\.pb-dot\[data-pac='chomp'\] > i/);
   });
 });
 

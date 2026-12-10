@@ -11,17 +11,6 @@
   inset: 0;
   overflow: clip;
   pointer-events: none;
-  background:
-    radial-gradient(
-      36% 26% at 86% 32%,
-      rgba(45, 79, 196, 0.4),
-      rgba(45, 79, 196, 0) 100%
-    ),
-    radial-gradient(
-      30% 20% at 10% 70%,
-      rgba(53, 124, 140, 0.24),
-      rgba(53, 124, 140, 0) 100%
-    );
 }
 
 .pb-board-in {
@@ -66,6 +55,7 @@
   grid-column: span 2;
   display: flex;
   flex-direction: column;
+  gap: var(--pb-card-pad-m);
 }
 
 .pb-mem:nth-of-type(4) {
@@ -76,8 +66,9 @@
   position: relative;
   z-index: 1;
   aspect-ratio: 1 / 1;
-  margin: 10px 10px 0;
-  border-radius: var(--pb-r-control);
+  /* La tarjeta pone el padding; la foto y el texto comparten el mismo inset. Recorte de 4 px, concéntrico. */
+  --s: 4px;
+  clip-path: var(--pb-shape-flat);
   overflow: clip;
   display: flex;
   align-items: center;
@@ -139,7 +130,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  padding: 18px var(--pb-card-pad-s) var(--pb-card-pad-m);
+  padding: 0;
 }
 
 .pb-role {
@@ -163,6 +154,9 @@
 }
 
 .pb-slink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px; /* zona de toque (HIG: 44 pt) */
   font-size: 13px;
   color: inherit;
   opacity: 0.85;
@@ -190,6 +184,14 @@
 
   .pb-mem:nth-of-type(5) {
     grid-column: 2 / span 2;
+  }
+}
+
+/* Dos por fila en celular: el padding baja a 20 px para que la foto no quede diminuta. */
+@media (max-width: 560px) {
+  .pb-card.pb-mem {
+    padding: var(--pb-card-pad-s);
+    gap: var(--pb-card-pad-s);
   }
 }
 

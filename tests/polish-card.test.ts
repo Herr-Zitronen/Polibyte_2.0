@@ -1,47 +1,21 @@
-// WOR-200 · Tarjeta del sitio: borde suave y radios concéntricos (exterior − 8 = interior).
+// WOR-200 · Tarjeta del sitio (ahora E): la usan los pasos y se apila sin aislarse del grano de página.
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 
 const read = (p: string) => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
 describe('WOR-200 · tarjeta', () => {
-  it('borde tenue (≤ 12 % de opacidad) y radio interior concéntrico', () => {
-    expect(read('styles/tokens.css')).toMatch(/--pb-card-line: rgba\(242, 244, 250, 0\.2\)/);
-    const css = read('styles/card.css');
-    expect(css).toMatch(/\.pb-card \{[^}]*border: 1px solid transparent[^}]*padding: var\(--pb-card-pad-m\)/);
-  });
-
-  it('radio 12 px sin esquina continua que lo agrande', () => {
-    expect(read('styles/tokens.css')).toMatch(/--pb-r-card:\s*12px/);
-    expect(read('styles/card.css')).not.toMatch(/squircle/);
-  });
-
   it('la usan los pasos de Unirme', () => {
     expect(read('components/join/JoinSteps.astro')).toMatch(/<Card[\s\S]*as="li"/);
   });
-});
-
-describe('WOR-200 · nodos de la tarjeta', () => {
-  const css = read('styles/card.css');
-  it('son cuadrados de 7 px a ras de la esquina', () => {
-    expect(css).toMatch(/\.pb-card__n \{[^}]*width: 7px;[^}]*height: 7px/);
-  });
-  it('fijos: sin animaciones', () => {
-    expect(css).not.toMatch(/animation|transition|@keyframes/);
-  });
-  it('Card.astro los dibuja ocultos al lector de pantalla', () => {
-    expect(read('components/Card.astro')).toMatch(/<i class="pb-card__n n1" aria-hidden="true"/);
+  it('sin esquina continua (squircle): el recorte es escalonado', () => {
+    expect(read('styles/card.css')).not.toMatch(/squircle/);
   });
 });
 
-describe('WOR-200 · hijos a sangre dentro de la tarjeta', () => {
-  it('la foto de la directiva va inset con el radio de control', () => {
-    expect(read('styles/team.css')).toMatch(/\.pb-photo \{[^}]*margin: 10px 10px 0;[^}]*border-radius: var\(--pb-r-control\)/);
-  });
-});
-
-describe('WOR-200 · sin aislamiento de apilamiento en la tarjeta', () => {
-  it('la tarjeta no aísla: las capturas (z 11) siguen sobre el grano de página', () => {
-    expect(read('styles/card.css')).not.toMatch(/isolation:/);
+describe('WOR-200 · la tarjeta sube sobre el grano de página', () => {
+  it('z 11 (bajo la barra z 20) y fija su propio contexto para que la sombra quede detrás de la hoja', () => {
+    expect(read('styles/card.css')).toMatch(/\.pb-card \{[^}]*z-index: 11[^}]*\}/);
+    expect(read('styles/card.css')).toMatch(/\.pb-card \{[^}]*isolation: isolate/);
   });
 });

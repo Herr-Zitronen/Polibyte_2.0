@@ -15,7 +15,7 @@ const body = Astro.slots.has('default') ? (await Astro.slots.render('default')).
 ---
 
 <section id="sobre" class="pb-dabout">
-  <div class="pb-dabout__bg" aria-hidden="true"></div>
+  <div class="pb-dabout__bg" aria-hidden="true"><span class="pb-stair"></span><span class="pb-dotfield pb-dotfield--left"></span></div>
   <div class="pb-container pb-dabout__wrap">
     <div class="pb-dgrid">
       <div class="pb-dabout__text">
@@ -23,7 +23,7 @@ const body = Astro.slots.has('default') ? (await Astro.slots.render('default')).
         <h2 class="pb-dabout__lead">{pitch ?? summary}</h2>
         {body && <div class="pb-dbody" set:html={body} />}
       </div>
-      <Card nodes size="flush" class="pb-dfacts">
+      <Card size="flush" class="pb-dfacts">
         <dl>
           {
             facts.map((f) => (

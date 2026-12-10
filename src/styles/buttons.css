@@ -73,6 +73,38 @@
   font-size: 14px;
 }
 
+/* Sello E del botón que lleva al formulario externo: esquinas de 4 px y sombra sólida de un paso (como la tarjeta). */
+.pb-b1.pix {
+  --s: 4px;
+  --sh: 4px;
+  position: relative;
+  isolation: isolate;
+  margin: 0 4px 4px 0;
+  border-radius: 0;
+  clip-path: var(--pb-shape-up);
+}
+
+.pb-b1.pix .pb-b1__box {
+  border-radius: 0;
+}
+
+.pb-b1.pix::after {
+  content: '';
+  position: absolute;
+  inset: calc(var(--sh) - 1px) calc(-1 * var(--sh) - 1px) calc(-1 * var(--sh) - 1px) calc(var(--sh) - 1px);
+  z-index: -1;
+  background: var(--pb-card-cast, var(--pb-navy-950));
+  clip-path: polygon(
+    calc(100% - var(--sh)) 0,
+    100% 0,
+    100% 100%,
+    0 100%,
+    0 calc(100% - var(--sh)),
+    calc(100% - var(--sh)) calc(100% - var(--sh))
+  );
+  pointer-events: none;
+}
+
 /* Sobre fondo claro: invertidos */
 .pb-on-light .pb-b1,
 .pb-on-light .pb-b2 {

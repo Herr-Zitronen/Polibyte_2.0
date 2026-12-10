@@ -7,6 +7,7 @@ import { typeLine } from '../../lib/events';
 import type { EventData } from '../../content/schemas';
 import Button from '../Button.astro';
 import Card from '../Card.astro';
+import Pac from '../Pac.astro';
 import TagPair from '../TagPair.astro';
 import Tag from '../Tag.astro';
 import '../../styles/next-event.css';
@@ -24,12 +25,12 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
 {
   event && view && (
     <div class="pb-container pb-next-wrap">
-      <Card nodes size="flush" id="proximo" class="pb-panel">
+      <Card size="flush" id="proximo" class="pb-panel">
         <div class="pb-pgrid" data-countdown={eventStart(event).toISOString()}>
           <div class="pb-pc pb-pc-info">
             <div class="pb-pc-stack">
               <span class="pb-plabel">
-                <span class="pb-dot" aria-hidden="true" />
+                <Pac state="chomp" />
                 Próximo evento
               </span>
               <h2 class="pb-pname">{event.title}</h2>
@@ -112,10 +113,10 @@ const [typeLabel, org] = event ? typeLine(event).split(' · ') : [];
 {
   !event && (
     <div class="pb-container pb-next-wrap">
-      <Card nodes size="flush" id="proximo" class="pb-panel pb-panel--tbd">
+      <Card size="flush" id="proximo" class="pb-panel pb-panel--tbd">
         <div class="pb-tbd">
           <span class="pb-plabel">
-            <span class="pb-dot" aria-hidden="true" />
+            <Pac state="open" />
             Próximo evento
           </span>
           <p class="pb-tbd-count" aria-hidden="true">-- : -- : --</p>

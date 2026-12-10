@@ -40,7 +40,7 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 
 Líneas sobre oscuro: `rgba(242,244,250,.25)` (separadores), `.45` (marcos), `.6`–`.7` (líneas principales).
 
-**Reglas del acento oro:** solo en el indicador de píxel, la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
+**Reglas del acento oro:** solo en el indicador de píxel (un comecocos de 7×7 cuyo gesto cuenta el estado del evento: mastica = próximo, boca abierta = por confirmar, boca cerrada = realizado), la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
 
 ### 2.2 Tipografía
 
@@ -77,7 +77,7 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 
 ### 3.1 Botones (solo dos)
 
-- **Radios:** tarjeta `--pb-r-card` (12px), controles `--pb-r-control` (8px). Un hijo a sangre dentro de una tarjeta usa `--pb-r-flush` (12 − 1px de borde). Líneas, cruces y etiquetas siguen rectas.
+- **Radios:** controles sueltos `--pb-r-control` (8px). La tarjeta no tiene radio: sus esquinas son escalonadas (§3.5). Dentro de una tarjeta, chips y botones son cuadrados. Líneas y cruces siguen rectas.
 - **Tarjeta** (`Card.astro`): ver §3.5. Es el único contenedor de tarjeta del sitio.
 - **Primario** (`.pb-b1`): marco de 1px `rgba(242,244,250,.7)`, radio 8px (`--pb-r-control`), padding 4px; dentro, caja blanca `#FFFFFF` con texto `#1A2C78`, radio 3px (concéntrico: 8 − 1 − 4), padding 14px 22px, 15px/500. Hover: la caja sube 2px.
 - **Secundario** (`.pb-b2`): contorno de 1px, radio 8px, padding 18px 26px (misma altura total que el primario). Hover: fondo blanco, texto azul.
@@ -104,14 +104,15 @@ Prohibido: cursiva en titulares; MAYÚSCULAS manuales (Silkscreen ya es de caja 
 - Cruz: 25×25px, trazos de 1px, centrada en la intersección. Solo donde hay una intersección real.
 - Línea viva: un destello blanco (18% del largo) recorre la línea cada 9s. Se usa en líneas importantes: bajo el título de "Próximos eventos", borde superior de listas, línea vertical del calendario, años del archivo.
 
-### 3.5 Tarjetas con nodos (`Card`)
+### 3.5 Tarjeta E (`Card`)
 
 Próximo evento, datos clave, inscripción, formulario de ingreso, cuadro "Únete" y tarjetas de la directiva.
-- Hoja **opaca y nítida**: superficie lisa (oscura degradada o blanca) con borde de 1px con luz (degradado 135°: destello arriba-izquierda, tenue abajo-derecha). Es contenido, no vidrio: la guía de Apple reserva Liquid Glass para controles flotantes. Sin `backdrop-filter`, sin grano propio.
 - Va **sobre** el grano de página (`z-index: 11`, bajo la barra z 20) para que el ruido fijo no se deslice sobre ella al hacer scroll. Las secciones `.pb-glass` con tarjetas no crean contexto de apilamiento (`:has(.pb-card)`).
-- Padding propio con `size`: `l` 28px (Qué hacemos), `m` 24px (por defecto), `s` 20px, `flush` 0 (el contenido trae el suyo). Tokens `--pb-card-pad-l/m/s`. Las imágenes dentro de una tarjeta van con inset (foto de la directiva 10px) y radio 8px (`--pb-r-control`).
-- Cuatro **nodos cuadrados** de 7px, uno por lado, centrados en el borde (−4px) y a 24px o más de cualquier esquina. Su posición varía por tarjeta (tres juegos por `:nth-child(3n+…)`). Fijos; también visibles con movimiento reducido.
-- Sin dibujo del borde, sin pulso, sin luz que siga al cursor. Los marcos de lista y vitrina usan **cruces** en las esquinas; las tarjetas usan **cuadrados**.
+- Padding propio con `size`: `l` 28px (proyecto destacado, Qué hacemos), `m` 24px (por defecto: miembro, proyecto en tarjeta), `s` 20px, `flush` 0 (el contenido trae el suyo). Tokens `--pb-card-pad-l/m/s`. **Nada va pegado al borde**: la tarjeta pone el padding y la imagen o ventana de captura queda inset con su propio borde de 2px y recorte de 4px (concéntrico con los 8px de la tarjeta). Foto y texto de una tarjeta comparten el mismo inset.
+- **Forma:** borde de 2px (`--pb-card-edge`), hoja opaca (`--pb-card-fill`), esquinas escalonadas de 8px con `clip-path` y **sombra sólida** a un paso (`::after` en L, `--pb-card-cast`), todo dentro de una sola silueta. Sin radios ni filtros. En zona clara: hoja blanca, borde y sombra de tinta.
+- **Elevada o plana:** la tarjeta suelta se eleva (con sombra). En listas de tarjetas iguales (`flat`: Qué hacemos, filas de eventos, pasos, calendario) va a media escala (esquinas y sombra de 4px) y solo la activa o seleccionada se eleva (`:has(.sel)`, el último paso). La sombra necesita 8px libres (4px en lista) a la derecha y abajo.
+- **Botón que abre el formulario externo** (`.pb-b1.pix`): mismo sello, esquinas de 4px y sombra de 4px.
+- Sin dibujo del borde, sin pulso, sin luz que siga al cursor y sin nodos. Los marcos de lista y vitrina usan **cruces** en las esquinas; la tarjeta se reconoce por su sombra y sus esquinas escalonadas.
 
 ### 3.6 Filas de eventos
 
@@ -131,6 +132,8 @@ La fila seleccionada es un poco más clara, con brillo superior de 1px y sin bar
 - **Una sola capa de grano por página** (`.pb-grain--page` en `Base.astro`): `position: fixed`, opacidad 0.55, `z-index` 10 (sobre el contenido, bajo la barra). Queda quieta respecto a la ventana, como grano de película, y no se rasteriza al hacer scroll (F12: antes había ~15 capas, una por sección y franja, y eran de lo más caro del scroll). Nunca dos granos superpuestos (forman rectángulos visibles); la única excepción es el menú móvil, que vive en la top layer.
 - Paralaje: cada capa sobresale solo lo que exige su recorrido (portada: lejos 170 px arriba, cerca 110 px abajo; secciones: ±90/±70 px). En ≤820 px solo se mueve el paralaje de las portadas.
 - Imágenes en `assets/backgrounds/` (8–12 KB cada una; la niebla con transparencia: original de 36 KB en `assets/`, y en `src/assets/` a 640 px y 14 KB).
+
+- **Fondos de sección sin manchas de luz** (`global.css`): nunca un `radial-gradient` grande de fondo. Se usan dos piezas planas y estáticas dentro de un contenedor `overflow: clip`: `.pb-stair` (escalera de píxeles, ocho peldaños que suben al borde derecho; Próximos eventos, directiva, detalle del evento) y `.pb-dotfield` (puntos finos del titular; por defecto a los dos lados, `--right` y `--left` a un solo lado; en tinta sobre papel). Calendario (claro), vitrina, directiva y detalle lo llevan para dar profundidad. Hero y vidrio mantienen su bruma.
 
 ### 3.9 Barra superior
 
@@ -172,7 +175,7 @@ Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 | Vidrio acanalado y líneas siguen al cursor | Cursor | un solo listener + rAF, `transform` directo, solo en elementos visibles. Líneas del hero ±8/±6 px (`lineOffset`, transición 0.9 s); vidrio ±3.5 px en X (`reedOffset`, 1.1 s). Sin `will-change`: el `translate3d` en línea ya mantiene la capa |
 | Barra y menú móvil entran escalonados | Carga / abrir | `opacity` + `translateY`, `animation-fill-mode: backwards` (visibles por defecto) |
 | Cubo iso del calendario gira | Scroll | línea de tiempo `--pb-cal` de `.pb-calgrid` (`view-timeline-name`), rango `cover 0% → 100%`; `rotateY` de −62° a −12°, pose media (−37°) sin soporte o con movimiento reducido |
-| Indicador de píxel se arma una vez (no late); celdas de progreso se llenan; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; sin parpadeos infinitos en el indicador |
+| Comecocos del indicador mastica solo si el evento es próximo (tres cuadros que alternan con `opacity` en `steps(1)`, se pausa fuera de pantalla y queda abierto y quieto con movimiento reducido); celdas de progreso se llenan; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; sin otro bucle infinito que el del comecocos |
 | "soft" + "ware" se unen | Scroll | `view()`, rango `cover 0% → 40%` |
 | Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 16%`, sube 24px (WOR-200) |
 | Scroll con inercia | Rueda | **Lenis** en escritorio (no se carga en táctiles ni con movimiento reducido: ahí el scroll es nativo); se pausa al salir de la página. Su rAF solo corre mientras hay movimiento (`createOnDemandLoop`). Lenis también suaviza los saltos a anclas: `global.css` no pone `scroll-behavior: smooth` |
