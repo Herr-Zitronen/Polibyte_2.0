@@ -5,14 +5,24 @@
   navigation: auto;
 }
 
-/* WOR-200: cruce directo. La página vieja se queda opaca debajo y la nueva se funde encima en 0.2 s:
-   nunca hay un cuadro vacío entre las dos (era el parpadeo al cambiar de página). */
+/* Oscurecido (decisión de Joel, 2026-12-10; antes, cruce directo de 0.2 s). La vieja baja al azul marino en 400 ms
+   (ease-in), se queda 100 ms en azul y la nueva sube en 700 ms con una curva lenta al final. Total 1.2 s.
+   El fondo es del propio pseudo de la transición, así que nunca hay un cuadro vacío (el parpadeo de WOR-200).
+   Barra (pb-header), subrayado (pb-navcur) y grano son grupos con nombre: se pintan encima, quietos. */
+::view-transition {
+  background: var(--pb-navy-950);
+}
+
 ::view-transition-old(root) {
-  animation: none;
+  animation: pb-vt-out 400ms cubic-bezier(0.4, 0, 1, 1) both;
 }
 
 ::view-transition-new(root) {
-  animation: pb-vt-in 0.2s cubic-bezier(0, 0, 0.2, 1) both;
+  animation: pb-vt-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+@keyframes pb-vt-out {
+  to { opacity: 0; }
 }
 
 /* El grano fijo es igual en las dos páginas: ni se funde ni se mueve. */
@@ -25,10 +35,15 @@
   display: none;
 }
 
-::view-transition-group(pb-navcur),
-::view-transition-group(pb-evtitle) {
+::view-transition-group(pb-navcur) {
   animation-duration: 0.45s;
   animation-timing-function: var(--pb-ease-out);
+}
+
+/* El nombre del evento viaja durante toda la transición: llega junto con la página nueva. */
+::view-transition-group(pb-evtitle) {
+  animation-duration: 1200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @keyframes pb-vt-in {
@@ -83,11 +98,20 @@ html.lenis body {
    de entrada esperan; arrancan al mostrarse (prerenderingchange quita la clase). */
 .pb-prerender *,
 .pb-prerender *::before,
-.pb-prerender *::after {
+.pb-prerender *::after,
+/* Lo mismo mientras la transición tapa la página nueva (los 500 ms en que sale la vieja y queda el azul):
+   Base.astro pone pb-vt-wait en pagereveal y la quita cuando la nueva empieza a subir. */
+.pb-vt-wait *,
+.pb-vt-wait *::before,
+.pb-vt-wait *::after {
   animation-play-state: paused !important;
 }
 
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition {
+    background: none;
+  }
+
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {

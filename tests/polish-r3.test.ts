@@ -38,10 +38,9 @@ describe('indicador en bucle', () => {
 });
 
 describe('transición entre páginas', () => {
-  it('la página vieja no se funde a 0; la nueva entra encima', () => {
-    const c = read('styles/transitions.css');
-    expect(c).toMatch(/::view-transition-old\(root\) \{\s*animation: none;/);
-    expect(c).toMatch(/::view-transition-new\(root\) \{\s*animation: pb-vt-in 0\.2s/);
+  // Reemplazado por el oscurecido (feat/transicion-oscura, tests/polish-vt-dark.test.ts).
+  it('la página nueva entra encima con pb-vt-in', () => {
+    expect(read('styles/transitions.css')).toMatch(/::view-transition-new\(root\) \{\s*animation: pb-vt-in /);
   });
   it('precarga al pasar el cursor con speculation rules, sin JavaScript', () => {
     expect(read('layouts/Base.astro')).toMatch(/type="speculationrules"/);

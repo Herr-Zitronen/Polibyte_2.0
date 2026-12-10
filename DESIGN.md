@@ -177,7 +177,7 @@ Animado por piezas (bits, llaves, núcleo), con pasos secos (`steps`):
 | Cubo iso del calendario gira | Scroll | línea de tiempo `--pb-cal` de `.pb-calgrid` (`view-timeline-name`), rango `cover 0% → 100%`; `rotateY` de −62° a −12°, pose media (−37°) sin soporte o con movimiento reducido |
 | Comecocos del indicador mastica solo si el evento es próximo (tres cuadros que alternan con `opacity` en `steps(1)`, se pausa fuera de pantalla y queda abierto y quieto con movimiento reducido); celdas de progreso se llenan; los 8 bits se teclean | Entrada del panel (`.is-in`) | `scaleY` con `steps(2)` escalonado 15 ms por celda; bits con opacidad + `translateY`, 80 ms entre bits; sin otro bucle infinito que el del comecocos |
 | "soft" + "ware" se unen | Scroll | `view()`, rango `cover 0% → 40%` |
-| Apariciones de bloques | Scroll | `view()`, `entry 0% → cover 16%`, sube 24px (WOR-200) |
+| Apariciones de bloques (`data-reveal`, `data-reveal="fade"`) | Entrada en pantalla, una sola vez | Un IntersectionObserver en `fx.ts` pone `.is-shown`; sube 24 px en 0.6 s; los que entran juntos se escalonan 75 ms (tope 6 pasos, `src/lib/reveal.ts`). Solo ocultos con JS (`pb-js`); si el script no corre, se muestran a los 4 s |
 | Scroll con inercia | Rueda | **Lenis** en escritorio (no se carga en táctiles ni con movimiento reducido: ahí el scroll es nativo); se pausa al salir de la página. Su rAF solo corre mientras hay movimiento (`createOnDemandLoop`). Lenis también suaviza los saltos a anclas: `global.css` no pone `scroll-behavior: smooth` |
 
 Curvas: `cubic-bezier(.16,1,.3,1)` (entrada suave), `cubic-bezier(.7,0,.2,1)` (trazos). Pixel art: `steps()`.
@@ -206,9 +206,9 @@ Tapa el primer segundo, cuando el navegador decodifica el nevado, carga las fuen
 ### 4.1 Transiciones entre páginas
 
 View Transitions API nativa (`@view-transition { navigation: auto; }`), sin JS:
-- **A.** La barra queda quieta (`view-transition-name: pb-header` en la fila de contenido), el subrayado del menú se desliza al link nuevo (`pb-navcur` en el link actual), el contenido se funde (salida 160ms, entrada 240ms). El grano de página tiene su propio `view-transition-name` y no se funde.
-- **B.** El nombre del evento viaja de la lista/panel al título de su página de detalle (`view-transition-name: pb-evtitle`, **único por página**).
-- Con movimiento reducido: sin animación.
+- **A. Oscurecido** (decisión de Joel, 2026-12-10): la página vieja baja al azul marino `--pb-navy-950` en 400 ms (ease-in), se queda 100 ms y la nueva sube en 700 ms con `cubic-bezier(.22,1,.36,1)` (1.2 s en total). El azul es el fondo de `::view-transition`. La barra queda quieta encima (`pb-header`), el subrayado del menú se desliza al link nuevo (`pb-navcur`) y el grano de página tiene su propio nombre y no se funde. Mientras la página nueva está tapada, sus animaciones de entrada esperan (`pb-vt-wait`).
+- **B.** El nombre del evento viaja de la lista/panel al título de su página de detalle (`view-transition-name: pb-evtitle`, **único por página**), durante los 1.2 s de la transición.
+- Con movimiento reducido: sin animación ni fondo azul (cambio instantáneo).
 - Las páginas pre-renderizadas (reglas de especulación) no corren sus animaciones de entrada hasta mostrarse.
 
 ---
