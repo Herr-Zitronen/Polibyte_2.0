@@ -6,7 +6,10 @@
   box-sizing: border-box;
 }
 
+/* Lienzo del color del pie (lo último de cada página). Sin fondo propio, <html> heredaba el azul de body y Safari iOS
+   lo mostraba como una franja abajo al colapsar o mostrar su barra, y en el rebote del final. */
 html {
+  background: var(--pb-navy-950);
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }

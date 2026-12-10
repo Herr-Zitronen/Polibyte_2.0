@@ -122,8 +122,12 @@
    Antes había ~15 capas (una por sección y franja) que se rasterizaban al desplazarse; esta se compone
    una vez y el scroll no la toca. Queda quieta respecto a la ventana, como el grano de una película.
    Su view-transition-name evita que se funda o se capture dos veces entre páginas (no es ancestro de ningún blur). */
+/* Alto del viewport grande (lvh), no inset: 0: en Safari iOS el viewport chico se recalcula al terminar la animación
+   de la barra inferior y, mientras tanto, abajo quedaba una franja sin grano. */
 .pb-grain--page {
   position: fixed;
+  inset: 0 0 auto;
+  height: 100lvh;
   z-index: 10;
   pointer-events: none;
   opacity: 0.55;
