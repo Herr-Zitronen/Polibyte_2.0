@@ -119,7 +119,8 @@ function initReveal(): void {
     { rootMargin: '0px 0px -10% 0px' },
   );
   const observe = () => els.forEach((el) => io.observe(el));
-  if (document.prerendering) document.addEventListener('prerenderingchange', observe, { once: true });
+  // `prerendering` aún no está en los tipos del DOM de TypeScript.
+  if ((document as Document & { prerendering?: boolean }).prerendering) document.addEventListener('prerenderingchange', observe, { once: true });
   else observe();
 }
 
