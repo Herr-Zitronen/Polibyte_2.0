@@ -29,9 +29,11 @@ test('40 celdas y la actual en el acento', async ({ page }) => {
   await expect(now).toHaveCSS('background-color', 'rgb(242, 210, 122)');
 });
 
-test('sin próximo evento el panel no está en el DOM', async ({ page }) => {
+// WOR-200: sin evento con fecha, el panel se queda con «Fecha por confirmar» y el contador en guiones.
+test('sin próximo evento el panel dice «Fecha por confirmar», sin cuenta regresiva', async ({ page }) => {
   await page.goto('/lab/next-event-none/');
-  await expect(page.locator('#proximo')).toHaveCount(0);
+  await expect(page.locator('#proximo.pb-panel--tbd')).toHaveCount(1);
+  await expect(page.locator('#proximo .pb-pname')).toHaveText('Fecha por confirmar');
   await expect(page.locator('[data-countdown]')).toHaveCount(0);
 });
 

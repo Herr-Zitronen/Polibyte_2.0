@@ -45,7 +45,7 @@ test('enlaces del pie: sin marcadores ni anclas de relleno', async ({ page }) =>
 test.describe('linterna', () => {
   test.beforeEach(({ page }) => test.skip(page.viewportSize()!.width <= 820, 'solo con cursor (escritorio)'));
 
-  test('hover ilumina el grupo a 0.75 con --x/--y junto al cursor; sin hover, 0', async ({ page }) => {
+  test('hover ilumina el grupo a 0.42 (luz suave, WOR-200) con --x/--y junto al cursor; sin hover, 0', async ({ page }) => {
     await page.goto('/');
     const lamp = page.locator('.pb-foot .pb-lamp');
     const lit = lamp.locator('.lit');
@@ -55,7 +55,7 @@ test.describe('linterna', () => {
     const px = box.x + box.width * 0.3;
     const py = box.y + box.height * 0.5;
     await page.mouse.move(px, py);
-    await expect(lit).toHaveCSS('opacity', '0.75');
+    await expect(lit).toHaveCSS('opacity', '0.42');
     const vars = () =>
       lamp.evaluate((el) => {
         const cs = getComputedStyle(el);
