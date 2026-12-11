@@ -57,6 +57,13 @@ describe('pantalla de entrada', () => {
     expect(css).toMatch(/html\.pb-intro-on \.pb-intro\s*\{[^}]*display:\s*grid/);
   });
 
+  // Safari 26 (iOS): una capa fija que toca el borde inferior vuelve sólida la píldora de la barra.
+  it('en táctil no es fija: va sobre el documento, al alto de la ventana', () => {
+    const touch = css.match(/@media \(hover: none\), \(pointer: coarse\) \{([\s\S]*?)\n {2}\}/)?.[1] ?? '';
+    expect(touch).toMatch(/html\.pb-intro-on \.pb-intro \{[^}]*position: absolute;[^}]*top: 0;[^}]*height: 100lvh;/);
+    expect(touch).not.toMatch(/inset: 0/);
+  });
+
   it('queda bajo el grano de página (z 10): no pinta un grano propio', () => {
     const z = Number(css.match(/html\.pb-intro-on \.pb-intro\s*\{[^}]*z-index:\s*(\d+)/)?.[1]);
     expect(z).toBeLessThan(10);

@@ -118,6 +118,39 @@ html.lenis body {
   }
 }
 
+/* Táctil: el mismo oscurecido, con una capa del documento en vez de la transición de vista (scripts/page-fade.ts).
+   No es fija: va en body (relative en táctil, glass.css), mide una ventana y se pone donde está la vista
+   (--pb-fade-top). Sobre el grano y las tarjetas (z 11), bajo la barra (z 20), que queda quieta encima.
+   La vieja baja en 400 ms y se navega a los 500; la nueva llega tapada, espera 100 ms (pb-vt-wait la pausa
+   junto con sus entradas, Base.astro) y sube en 700. */
+:is(html.pb-fade-out, html.pb-fade-in) body::before {
+  content: '';
+  position: absolute;
+  top: var(--pb-fade-top, 0px);
+  right: 0;
+  left: 0;
+  height: 100lvh;
+  z-index: 15;
+  background: var(--pb-navy-950);
+  pointer-events: none;
+}
+
+html.pb-fade-out body::before {
+  animation: pb-fade-cover 400ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html.pb-fade-in body::before {
+  animation: pb-fade-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pb-fade-cover {
+  from { opacity: 0; }
+}
+
+@keyframes pb-fade-reveal {
+  to { opacity: 0; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   ::view-transition {
     background: none;
@@ -133,5 +166,9 @@ html.lenis body {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  :is(html.pb-fade-out, html.pb-fade-in) body::before {
+    display: none;
   }
 }

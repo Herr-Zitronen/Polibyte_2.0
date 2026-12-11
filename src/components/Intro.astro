@@ -163,6 +163,19 @@ const runs = pixelRuns(7);
     }
   }
 
+  /* Safari 26 (iOS): una capa fija que toca el borde inferior vuelve sólida la píldora de la barra. En táctil la
+     entrada va sobre el documento (body es relative ahí, glass.css), al alto de la ventana grande: al cargar la
+     página está arriba del todo, así que tapa lo mismo. Sin inset: 0, que la estiraría a todo el documento. */
+  @media (hover: none), (pointer: coarse) {
+    html.pb-intro-on .pb-intro {
+      position: absolute;
+      top: 0;
+      right: 0;
+      left: 0;
+      height: 100lvh;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     .pb-intro {
       display: none !important;
