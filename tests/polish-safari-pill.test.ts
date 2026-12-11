@@ -23,9 +23,8 @@ describe('píldora translúcida de Safari iOS', () => {
     expect(touch).toMatch(/\.pb-grain--page \{[^}]*view-transition-name: none;/);
   });
 
-  it('sin cambios en la integración con Safari que no hacen falta (igual que anthropic.com)', () => {
-    const base = read('layouts/Base.astro');
-    expect(base).toMatch(/<meta name="viewport" content="width=device-width, initial-scale=1" \/>/);
+  // viewport-fit=cover llegó después, por las zonas seguras (tests/polish-safe-area.test.ts); el theme-color sigue igual.
+  it('el theme-color sigue siendo uno solo (Safari 26 no lo usa para la barra; Chrome Android sí)', () => {
     expect(read('components/Seo.astro')).toMatch(/<meta name="theme-color" content="#1A2C78" \/>/);
   });
 

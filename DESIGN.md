@@ -137,6 +137,8 @@ La fila seleccionada es un poco más clara, con brillo superior de 1px y sin bar
 
 ### 3.9 Barra superior
 
+**Zonas seguras (iPhone, 2026-12-10).** `viewport-fit=cover`. La fila de la barra suma `env(safe-area-inset-top)` a su padding superior (16 px; 12 px en celular) y el desenfoque crece lo mismo, así que llega detrás de la hora sin ningún fondo nuevo. El menú móvil respeta la isla arriba y el indicador abajo. El pie suma `env(safe-area-inset-bottom)` (más 24 px solo en táctil). Los márgenes laterales usan `--pb-gutter-l/-r` (`max(--pb-gutter, inset)`) para no quedar bajo la muesca en horizontal. En escritorio y en casi todo Android, `env()` vale 0: nada cambia.
+
 - Fija arriba, de lado a lado, altura 0 en el flujo (no empuja la página).
 - Tres columnas: marca | club · eventos · equipo (centrado siempre) | unirme (botón primario pequeño). Sin numeración ni flechas; enlaces de 16 px / 600 (WOR-200).
 - **Marca** (F17): escudo de la ESPOCH │ isotipo de PoliByte + nombre. El escudo (`src/assets/brand/espoch-shield.svg`, solo escudo y libro, sin la palabra) mide lo mismo que el isotipo (33 px de alto), usa `currentColor` y es solo identidad: no es enlace (`role="img"`, `aria-label="ESPOCH"`). Los separa una línea de 1 px × 28 px en `currentColor` al 35 % (blanca sobre azul, tinta sobre papel) con 14 px a cada lado (10 px en ≤ 380). El enlace a Inicio sigue en el bloque de PoliByte.

@@ -57,7 +57,7 @@ p:not(.pb-h1) {
 .pb-container {
   max-width: var(--pb-container);
   margin-inline: auto;
-  padding-inline: var(--pb-gutter);
+  padding-inline: var(--pb-gutter-l) var(--pb-gutter-r);
 }
 
 .pb-section {

@@ -54,7 +54,8 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
+  /* Cerrar queda bajo la Dynamic Island, no detrás. */
+  padding: calc(12px + env(safe-area-inset-top)) var(--pb-gutter-r) 12px var(--pb-gutter-l);
 }
 
 .pb-sheet a {
@@ -65,7 +66,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  padding: 24px 16px;
+  padding: 24px var(--pb-gutter-r) 24px var(--pb-gutter-l);
   border-top: 1px solid var(--pb-line-sep);
 }
 
@@ -102,7 +103,8 @@
 .pb-sheet__cta {
   position: relative;
   margin-top: auto;
-  padding: 24px 16px 32px;
+  /* «Quiero unirme» queda sobre el indicador de inicio. */
+  padding: 24px var(--pb-gutter-r) calc(32px + env(safe-area-inset-bottom)) var(--pb-gutter-l);
 }
 
 @keyframes pb-sheet-in {
