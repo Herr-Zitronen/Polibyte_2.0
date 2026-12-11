@@ -1,6 +1,6 @@
 ---
 // Tarjeta de la directiva (H7.1). Foto o iniciales en pixel art; redes como enlaces simples iguales.
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import Card from '../Card.astro';
 import PixelInitials from './PixelInitials.astro';
 import { socialLinks, type BoardMember } from '../../lib/board';
@@ -17,7 +17,7 @@ const links = socialLinks(m);
     <span class="pb-shade" aria-hidden="true"></span>
     {
       m.photo ? (
-        <Image src={m.photo} alt={m.name} widths={[360, 720]} sizes="(max-width: 379px) 100vw, (max-width: 960px) 50vw, 360px" class="pb-pic" />
+        <Picture formats={['avif', 'webp']} src={m.photo} alt={m.name} widths={[360, 720]} sizes="(max-width: 379px) 100vw, (max-width: 960px) 50vw, 360px" class="pb-pic" />
       ) : (
         <PixelInitials name={m.name} />
       )

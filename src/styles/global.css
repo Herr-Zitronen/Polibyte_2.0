@@ -24,6 +24,12 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Fotos y capturas van en <Picture> (AVIF + WebP): el envoltorio no cuenta en el layout y la <img> sigue siendo
+   hija directa a efectos de flex y de posición absoluta (.pb-shot, .pb-pic). */
+picture {
+  display: contents;
+}
+
 img,
 svg {
   display: block;

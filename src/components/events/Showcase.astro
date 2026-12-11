@@ -5,7 +5,7 @@
 // 3+ → panel + 2 tarjetas + filas. Sin enlaces, integrantes o stack no se pinta el contenedor vacío.
 // Se usa en /eventos (id "destacados") y en el detalle de cada evento publicado (id "proyectos").
 import type { ImageMetadata } from 'astro';
-import { Image } from 'astro:assets';
+import { Picture } from 'astro:assets';
 import type { ShowcaseLayout } from '../../lib/showcase';
 import Card from '../Card.astro';
 import FrameCrosses from '../FrameCrosses.astro';
@@ -71,13 +71,13 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
               <span class="pb-sq"></span><span class="pb-sq"></span><span class="pb-sq"></span>
               <span class="pb-bbar__url">{host(hero.demoUrl)}</span>
             </div>
-            <Image class="pb-shot" src={hero.shotDesktop} alt={`Captura de escritorio de ${hero.title}`} widths={[640, 960]} sizes="(max-width: 960px) 100vw, 720px" />
+            <Picture formats={['avif', 'webp']} class="pb-shot" src={hero.shotDesktop} alt={`Captura de escritorio de ${hero.title}`} widths={[640, 960]} sizes="(max-width: 960px) 100vw, 720px" />
           </div>
           {
             hero.shotMobile && (
               <div class="pb-phone" data-view="mob" hidden>
                 <span class="pb-notch" aria-hidden="true" />
-                <Image class="pb-shot" src={hero.shotMobile} alt={`Captura móvil de ${hero.title}`} width={320} />
+                <Picture formats={['avif', 'webp']} class="pb-shot" src={hero.shotMobile} alt={`Captura móvil de ${hero.title}`} width={320} />
               </div>
             )
           }
@@ -111,7 +111,7 @@ const people = (p: ShowcaseItem) => p.members.filter((m) => m.trim()).join(', ')
                   <span class="pb-sq" /><span class="pb-sq" /><span class="pb-sq" />
                   <span class="pb-bbar__url">{host(p.demoUrl)}</span>
                 </div>
-                <Image class="pb-shot" src={p.shotDesktop} alt={`Captura de ${p.title}`} widths={[480, 720]} sizes="(max-width: 960px) 100vw, 640px" loading="lazy" />
+                <Picture formats={['avif', 'webp']} class="pb-shot" src={p.shotDesktop} alt={`Captura de ${p.title}`} widths={[480, 720]} sizes="(max-width: 960px) 100vw, 640px" loading="lazy" />
               </div>
               <div class="pb-pcardb">
                 <h3 class="pb-pcard__title">{p.title}</h3>
