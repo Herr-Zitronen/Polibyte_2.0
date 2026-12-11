@@ -28,12 +28,14 @@ describe('píldora translúcida de Safari iOS', () => {
     expect(read('components/Seo.astro')).toMatch(/<meta name="theme-color" content="#1A2C78" \/>/);
   });
 
-  it('en táctil, la transición entre páginas no pinta un fondo sólido sobre toda la pantalla', () => {
-    // Era lo único distinto entre la primera carga (píldora translúcida) y llegar con un clic (bloque azul):
-    // ::view-transition es una capa fija y sólida que toca el borde inferior durante 1,2 s.
+  it('en táctil no hay transición entre páginas (su capa fija dejaba sólida la píldora)', () => {
+    // Era lo único distinto entre la primera carga (píldora translúcida) y llegar con un clic (bloque azul).
+    // Quitar el fondo de ::view-transition no bastó (#63): la capa de la transición y sus capturas siguen siendo
+    // una superposición fija a pantalla completa que toca el borde inferior durante 1,2 s.
     const vt = read('styles/transitions.css');
     const touchVt = vt.match(/@media \(hover: none\), \(pointer: coarse\) \{([\s\S]*?)\n\}/)?.[1] ?? '';
-    expect(touchVt).toMatch(/::view-transition \{\s*background: none;/);
+    expect(touchVt).toMatch(/@view-transition \{\s*navigation: none;\s*\}/);
+    expect(touchVt).not.toMatch(/::view-transition \{/);
     // Con cursor se mantiene el oscurecido sobre el azul marino.
     expect(vt).toMatch(/^::view-transition \{\s*background: var\(--pb-navy-950\);/m);
   });

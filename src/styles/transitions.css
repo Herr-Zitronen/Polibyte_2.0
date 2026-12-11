@@ -107,13 +107,14 @@ html.lenis body {
   animation-play-state: paused !important;
 }
 
-/* Safari 26 (iOS): el fondo de ::view-transition es una capa fija y sólida que toca el borde inferior durante toda la
-   transición, y la píldora de la barra se quedaba sólida al llegar con un clic (en la primera carga, translúcida).
-   En táctil, sin fondo propio: el oscurecido sigue viéndose porque debajo de las capturas queda el lienzo de
-   <html>, que ya es azul marino (global.css). Con cursor, igual que antes. */
+/* Safari 26 (iOS): durante la transición, ::view-transition y sus capturas (old/new root) son una capa fija a pantalla
+   completa que toca el borde inferior 1,2 s, y la píldora de la barra se quedaba sólida al llegar con un clic (en la
+   primera carga, translúcida). Quitarle el fondo no bastó: el problema es la capa, no su color. En táctil no hay
+   transición entre páginas; el lienzo de <html> es azul marino (global.css), así que el cambio no destella en blanco.
+   Con cursor, el oscurecido sigue igual. */
 @media (hover: none), (pointer: coarse) {
-  ::view-transition {
-    background: none;
+  @view-transition {
+    navigation: none;
   }
 }
 
