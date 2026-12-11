@@ -1,0 +1,10 @@
+---
+// Cruz 25×25 centrada en una intersección real (DESIGN §3.4). Estática.
+interface Props {
+  x: string;
+  y: string;
+}
+const { x, y } = Astro.props;
+---
+
+<span class="pb-x" style={`left: ${x}; top: ${y}`} aria-hidden="true"></span>

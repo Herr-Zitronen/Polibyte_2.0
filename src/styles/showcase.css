@@ -1,0 +1,403 @@
+/* Proyectos destacados (DESIGN §5.2, design/Eventos.dc.html #destacados). */
+.pb-showcase {
+  position: relative;
+  display: flow-root;
+  background: var(--pb-navy-900);
+  color: var(--pb-white);
+}
+
+.pb-showcase__bg {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.pb-showcase__wrap {
+  position: relative;
+  padding-bottom: 120px;
+}
+
+.pb-showcase__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--pb-line-sep);
+}
+
+.pb-showcase__bar h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pb-showcase__event,
+.pb-featR__eyebrow {
+  font-family: var(--pb-font-pixel);
+  font-size: var(--pb-fs-label);
+}
+
+.pb-showcase__lead {
+  margin: 56px 0;
+  max-width: 760px;
+  font-weight: 500;
+  font-size: var(--pb-fs-quote);
+  letter-spacing: -0.05em;
+  line-height: 1.08;
+}
+
+/* Panel y tarjeta horizontal: misma retícula, mismo margen y mismo marco (WOR-200). */
+.pb-feat,
+.pb-pgrid2.is-one .pb-pcard {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  gap: 44px;
+}
+
+.pb-featL {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.pb-featR,
+.pb-pgrid2.is-one .pb-pcardb {
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.pb-featR {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.pb-featR__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.pb-feat__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(34px, 3.6vw, 52px);
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.pb-feat__problem {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pb-feat__problem span {
+  font-family: var(--pb-font-pixel);
+  font-size: 12px;
+  opacity: 0.85;
+}
+
+.pb-feat__problem p {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.pb-stage {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.pb-browser {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: clip;
+  /* Ventana inset dentro de la tarjeta: su propio borde y el recorte a la mitad del paso (4 px). */
+  --s: 4px;
+  border: 2px solid var(--pb-white);
+  clip-path: var(--pb-shape-flat);
+  background: #0b1440;
+  box-sizing: border-box;
+}
+
+.pb-bbar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--pb-line-sep);
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.pb-bbar__url {
+  margin-left: 8px;
+  overflow: clip;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pb-sq {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: rgba(242, 244, 250, 0.55);
+}
+
+.pb-shot {
+  display: block;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  background: linear-gradient(160deg, var(--pb-blue-700), var(--pb-navy-900));
+}
+
+.pb-phone {
+  height: 100%;
+  aspect-ratio: 9 / 19;
+  border: 1.5px solid rgba(242, 244, 250, 0.7);
+  border-radius: 26px;
+  padding: 8px;
+  box-sizing: border-box;
+  background: #0b1440;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pb-phone[hidden],
+.pb-browser[hidden] {
+  display: none;
+}
+
+.pb-notch {
+  align-self: center;
+  width: 34%;
+  height: 6px;
+  border-radius: 6px;
+  background: rgba(242, 244, 250, 0.35);
+}
+
+.pb-phone .pb-shot {
+  border-radius: 17px; /* 26 − (1.5 + 8) */
+}
+
+.pb-swap {
+  animation: pb-swap 0.6s var(--pb-ease-out);
+}
+
+@keyframes pb-swap {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Tarjetas */
+.pb-pgrid2 {
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pb-pcard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pb-card-pad-m);
+}
+
+.pb-pcard .pb-browser {
+  aspect-ratio: 16 / 10;
+  height: auto;
+}
+
+.pb-pcardb {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pb-pcardb p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.pb-pcard__title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 30px;
+  letter-spacing: -0.06em;
+  line-height: 1;
+}
+
+.pb-meta {
+  font-size: var(--pb-fs-label);
+  opacity: 0.85;
+}
+
+.pb-stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pb-tech {
+  padding: 7px 12px;
+  background: rgba(242, 244, 250, 0.08);
+  border-radius: var(--pb-r-control);
+  font-size: 13px;
+  line-height: 1.2;
+}
+
+/* Equipo y autoría: datos, no botones (sin contorno). */
+.pb-feat__meta {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 8px 20px;
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.pb-feat__meta dt {
+  padding-top: 2px;
+  font-family: var(--pb-font-pixel);
+  font-size: var(--pb-fs-label);
+  letter-spacing: 0.04em;
+  color: var(--pb-muted-dark);
+}
+
+.pb-feat__meta dd {
+  margin: 0;
+}
+
+.pb-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: auto;
+}
+
+/* PR B · Un solo destacado además del panel: tarjeta horizontal a ancho completo (nunca media columna vacía). */
+.pb-pgrid2.is-one {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.pb-pgrid2.is-one .pb-pcard .pb-browser {
+  align-self: center;
+}
+
+/* Filas */
+.pb-more {
+  margin-top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.pb-more h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.pb-plist {
+  position: relative;
+  border-top: 1px solid rgba(242, 244, 250, 0.6);
+}
+
+.pb-prow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+  gap: 20px;
+  align-items: center;
+  padding: 22px 8px;
+  border-bottom: 1px solid rgba(242, 244, 250, 0.22);
+}
+
+.pb-pn {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+  transition: transform 0.6s var(--pb-ease-out);
+}
+
+/* PR B: hover solo con cursor (en táctil se queda pegado tras tocar). */
+@media (hover: hover) {
+  .pb-prow:hover .pb-pn {
+    transform: translateX(12px);
+  }
+}
+
+.pb-pn__title {
+  font-weight: 700;
+  font-size: var(--pb-fs-list);
+  letter-spacing: -0.05em;
+}
+
+/* Dos columnas: se apilan en un punto de quiebre explícito. */
+@media (max-width: 960px) {
+  .pb-feat,
+  .pb-pgrid2.is-one .pb-pcard {
+    gap: var(--pb-card-pad-m);
+  }
+
+  .pb-pgrid2,
+  .pb-prow,
+  .pb-feat,
+  .pb-pgrid2.is-one .pb-pcard {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .pb-prow {
+    gap: 12px;
+  }
+}
+
+/* WOR-200: la vitrina va dentro de un marco de líneas con cruces; las tarjetas llevan cuadrados. */
+.pb-vframe {
+  position: relative;
+  border-block: 1px solid var(--pb-line-main);
+  padding-block: 32px;
+}
+
+.pb-plist {
+  border-bottom: 1px solid rgba(242, 244, 250, 0.6);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-swap,
+  .pb-pn {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .pb-prow:hover .pb-pn {
+    transform: none;
+  }
+}

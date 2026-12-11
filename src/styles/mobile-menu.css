@@ -1,0 +1,137 @@
+/* DESIGN.md §3.9 · Menú móvil: hoja a pantalla completa con vidrio y links grandes numerados. */
+.pb-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  color: inherit;
+  background: transparent;
+  border: 1px solid currentColor;
+  border-radius: var(--pb-r-control);
+  cursor: pointer;
+}
+
+.pb-menu-btn span {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  box-shadow: 0 5px 0 currentColor;
+  transform: translateY(-2.5px);
+}
+
+.pb-sheet {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  overflow: auto;
+  color: var(--pb-white);
+  /* F13 (WOR-99): sin desenfoque del fondo. Joel (2026-12-10): opaca y lisa como las tarjetas, sin grano. En Safari 26
+     la píldora de la barra toma el color de esta hoja fija; translúcida y con grano no coincidía y se veía un recuadro. */
+  background: var(--pb-navy-900);
+  border: 0;
+}
+
+.pb-sheet[open] {
+  display: flex;
+  flex-direction: column;
+  animation: pb-sheet-in 0.35s ease both;
+}
+
+.pb-sheet::backdrop {
+  background: transparent;
+}
+
+.pb-sheet__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Cerrar queda bajo la Dynamic Island, no detrás. */
+  padding: calc(12px + env(safe-area-inset-top)) var(--pb-gutter-r) 12px var(--pb-gutter-l);
+}
+
+.pb-sheet a {
+  color: inherit;
+}
+
+.pb-sheet-nav {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 24px var(--pb-gutter-r) 24px var(--pb-gutter-l);
+  border-top: 1px solid var(--pb-line-sep);
+}
+
+.pb-sheet-nav a {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 18px 4px;
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  text-decoration: none;
+  border-bottom: 1px solid var(--pb-line-sep);
+}
+
+/* Entrada escalonada de los enlaces al abrir (design/MainMovil.dc.html). Visibles por defecto: la animación
+   solo añade el "desde" (backwards). */
+.pb-sheet[open] .pb-sheet-nav a {
+  animation: pb-sheet-up 0.6s var(--pb-ease-out) backwards;
+}
+
+.pb-sheet[open] .pb-sheet-nav a:nth-child(1) {
+  animation-delay: 0.05s;
+}
+
+.pb-sheet[open] .pb-sheet-nav a:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.pb-sheet[open] .pb-sheet-nav a:nth-child(3) {
+  animation-delay: 0.15s;
+}
+
+.pb-sheet__cta {
+  position: relative;
+  margin-top: auto;
+  /* «Quiero unirme» queda sobre el indicador de inicio. */
+  padding: 24px var(--pb-gutter-r) calc(32px + env(safe-area-inset-bottom)) var(--pb-gutter-l);
+}
+
+@keyframes pb-sheet-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes pb-sheet-up {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+
+@media (max-width: 820px) {
+  .pb-menu-btn {
+    display: inline-flex;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pb-sheet[open],
+  .pb-sheet[open] .pb-sheet-nav a {
+    animation: none;
+  }
+}

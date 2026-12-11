@@ -1,0 +1,176 @@
+/* H2.4 · Transiciones entre páginas (DESIGN §4.1) y apariciones al hacer scroll.
+   View Transitions nativas entre documentos: cero JS, el navegador anima.
+   pb-header (.pb-bar-in) y pb-navcur viven en header.css; pb-evtitle en next-event.css y event-detail.css. */
+@view-transition {
+  navigation: auto;
+}
+
+/* Oscurecido (decisión de Joel, 2026-12-10; antes, cruce directo de 0.2 s). La vieja baja al azul marino en 400 ms
+   (ease-in), se queda 100 ms en azul y la nueva sube en 700 ms con una curva lenta al final. Total 1.2 s.
+   El fondo es del propio pseudo de la transición, así que nunca hay un cuadro vacío (el parpadeo de WOR-200).
+   Barra (pb-header), subrayado (pb-navcur) y grano son grupos con nombre: se pintan encima, quietos. */
+::view-transition {
+  background: var(--pb-navy-950);
+}
+
+::view-transition-old(root) {
+  animation: pb-vt-out 400ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: pb-vt-in 700ms cubic-bezier(0.22, 1, 0.36, 1) 500ms both;
+}
+
+@keyframes pb-vt-out {
+  to { opacity: 0; }
+}
+
+/* El grano fijo es igual en las dos páginas: ni se funde ni se mueve. */
+::view-transition-group(pb-grain),
+::view-transition-new(pb-grain) {
+  animation: none;
+}
+
+::view-transition-old(pb-grain) {
+  display: none;
+}
+
+::view-transition-group(pb-navcur) {
+  animation-duration: 0.45s;
+  animation-timing-function: var(--pb-ease-out);
+}
+
+/* El nombre del evento viaja durante toda la transición: llega junto con la página nueva. */
+::view-transition-group(pb-evtitle) {
+  animation-duration: 1200ms;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes pb-vt-in {
+  from { opacity: 0; }
+}
+
+/* Aparición al entrar en pantalla, una sola vez (fx.ts · initReveal pone .is-shown y el retraso del lote en --pb-d).
+   Solo se ocultan con JS (pb-js, en Base.astro): sin JS todo queda visible. Si fx.ts no llegara a correr,
+   pb-reveal-failsafe los muestra a los 4 s. data-reveal="fade" se funde sin subir. */
+.pb-js [data-reveal]:not(.is-shown) {
+  opacity: 0;
+  transform: translateY(24px);
+  animation: pb-reveal-failsafe 0s 4s forwards;
+}
+
+.pb-js [data-reveal='fade']:not(.is-shown) {
+  transform: none;
+}
+
+[data-reveal].is-shown {
+  animation: pb-reveal 0.6s var(--pb-ease-out) backwards;
+  animation-delay: var(--pb-d, 0ms);
+}
+
+[data-reveal='fade'].is-shown {
+  animation-name: pb-reveal-fade;
+}
+
+@keyframes pb-reveal {
+  from { opacity: 0; transform: translateY(24px); }
+}
+
+@keyframes pb-reveal-fade {
+  from { opacity: 0; }
+}
+
+@keyframes pb-reveal-failsafe {
+  to { opacity: 1; transform: none; }
+}
+
+/* Lenis: el documento conserva su altura natural mientras Lenis gobierna el scroll. */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+/* F12: mientras una página se pre-renderiza (reglas de especulación de Base.astro) sus animaciones
+   de entrada esperan; arrancan al mostrarse (prerenderingchange quita la clase). */
+.pb-prerender *,
+.pb-prerender *::before,
+.pb-prerender *::after,
+/* Lo mismo mientras la transición tapa la página nueva (los 500 ms en que sale la vieja y queda el azul):
+   Base.astro pone pb-vt-wait en pagereveal y la quita cuando la nueva empieza a subir. */
+.pb-vt-wait *,
+.pb-vt-wait *::before,
+.pb-vt-wait *::after {
+  animation-play-state: paused !important;
+}
+
+/* Safari 26 (iOS): durante la transición, ::view-transition y sus capturas (old/new root) son una capa fija a pantalla
+   completa que toca el borde inferior 1,2 s, y la píldora de la barra se quedaba sólida al llegar con un clic (en la
+   primera carga, translúcida). Quitarle el fondo no bastó: el problema es la capa, no su color. En táctil no hay
+   transición entre páginas; el lienzo de <html> es azul marino (global.css), así que el cambio no destella en blanco.
+   Con cursor, el oscurecido sigue igual. */
+@media (hover: none), (pointer: coarse) {
+  @view-transition {
+    navigation: none;
+  }
+}
+
+/* Táctil: el mismo oscurecido, con una capa del documento en vez de la transición de vista (scripts/page-fade.ts).
+   No es fija: va en body (relative en táctil, glass.css) y cubre desde una pantalla por encima de la vista
+   (--pb-fade-top) hasta el final del documento. Con 100lvh quedaba una franja sin cubrir abajo en iOS 26 (la página
+   sigue tras la barra flotante); así cubre cualquier alto de pantalla y, sin alto fijo, no alarga la página.
+   Sobre el grano y las tarjetas (z 11), bajo la barra (z 20), que queda quieta encima.
+   La vieja baja en 400 ms y se navega a los 500; la nueva llega tapada, espera 100 ms (pb-vt-wait la pausa
+   junto con sus entradas, Base.astro) y sube en 700. */
+:is(html.pb-fade-out, html.pb-fade-in) body::before {
+  content: '';
+  position: absolute;
+  top: max(0px, calc(var(--pb-fade-top, 0px) - 100lvh));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  background: var(--pb-navy-950);
+  pointer-events: none;
+}
+
+html.pb-fade-out body::before {
+  animation: pb-fade-cover 400ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html.pb-fade-in body::before {
+  animation: pb-fade-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pb-fade-cover {
+  from { opacity: 0; }
+}
+
+@keyframes pb-fade-reveal {
+  to { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition {
+    background: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+
+  [data-reveal] {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  :is(html.pb-fade-out, html.pb-fade-in) body::before {
+    display: none;
+  }
+}

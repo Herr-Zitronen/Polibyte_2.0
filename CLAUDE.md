@@ -12,7 +12,7 @@ Sitio del club **PoliByte · Club de la Carrera de Software** (ESPOCH). Copia es
 ## Stack
 - Astro + TypeScript estricto, CSS propio (sin framework de UI). Islas solo donde haya interacción (filtros, menú, conmutador de vitrina, cuenta regresiva).
 - Content collections + Zod para eventos, proyectos y miembros.
-- Lenis para el scroll con inercia. View Transitions nativas (`@view-transition`).
+- Lenis para el scroll con inercia, solo en escritorio y con su rAF solo en movimiento (ver `DESIGN.md §4`). View Transitions nativas (`@view-transition`).
 - Despliegue en Cloudflare (Workers con assets estáticos), con previews por rama.
 - Pruebas: Vitest (unitarias), Playwright (E2E y capturas a 1440/1000/390), @axe-core/playwright, Lighthouse CI.
 
@@ -29,13 +29,13 @@ Nunca marques una historia como terminada sin pruebas en verde.
 
 ## Reglas de diseño que no se negocian
 - Solo dos botones (primario y secundario). Nunca estirados a ancho completo en escritorio.
-- Una sola capa de grano por sección, encima del contenido.
+- Una sola capa de grano por página, encima del contenido y bajo la barra (`Base.astro`): fija con cursor, pegada al documento en táctil (ningún elemento fijo en el borde inferior: Safari 26 pinta sólida su barra). Ninguna sección pinta la suya (solo el menú móvil, que vive en la top layer).
 - Contenedores de animaciones de scroll: `overflow: clip`, nunca `hidden`. Secciones con `display: flow-root`.
 - Ningún ancestro de un `backdrop-filter` puede tener `view-transition-name`.
 - Solo se animan `transform` y `opacity`. Nunca `filter`/`backdrop-filter`.
 - `prefers-reduced-motion` va al final del CSS y deja todo visible y quieto.
 - Layouts de dos columnas nunca se parten por falta de espacio: se apilan en un punto de quiebre explícito.
-- Amarillo `#F2E0A0` solo en acentos listados en `DESIGN.md §2.1`.
+- Acento oro `#F2D27A` (único color de acento) solo en acentos listados en `DESIGN.md §2.1`.
 - Tipos de evento: solo "Del club" y "Competencia"; el aliado es un dato.
 - La vitrina de proyectos de un evento solo aparece con `showcase: "published"`.
 

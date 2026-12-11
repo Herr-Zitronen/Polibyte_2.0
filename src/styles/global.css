@@ -1,0 +1,175 @@
+@import './tokens.css';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* Lienzo del color del pie (lo último de cada página). Sin fondo propio, <html> heredaba el azul de body y Safari iOS
+   lo mostraba como una franja abajo al colapsar o mostrar su barra, y en el rebote del final. */
+html {
+  background: var(--pb-navy-950);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--pb-blue-800);
+  color: var(--pb-white);
+  font-family: var(--pb-font-mono);
+  font-size: var(--pb-fs-body);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Fotos y capturas van en <Picture> (AVIF + WebP): el envoltorio no cuenta en el layout y la <img> sigue siendo
+   hija directa a efectos de flex y de posición absoluta (.pb-shot, .pb-pic). */
+picture {
+  display: contents;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  color: inherit;
+}
+
+/* WOR-200: lectura. El titular de Inicio queda fuera (sus letras se maquetan aparte). */
+:is(h1, h2, h3):not(.pb-h1) {
+  text-wrap: balance;
+}
+
+p:not(.pb-h1) {
+  text-wrap: pretty;
+}
+
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.pb-container {
+  max-width: var(--pb-container);
+  margin-inline: auto;
+  padding-inline: var(--pb-gutter-l) var(--pb-gutter-r);
+}
+
+.pb-section {
+  display: flow-root;
+  padding-block: var(--pb-section-y);
+}
+
+.pb-on-light {
+  background: var(--pb-paper);
+  color: var(--pb-ink);
+}
+
+/* WOR-200: contorno punteado de esquina muy redondeada que se sale del cuadro por la derecha y se desvanece
+   hacia el contenido. Estático y decorativo; el padre lo recorta (overflow: clip). */
+.pb-dots {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: min(56vw, 760px);
+  height: 460px;
+  pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 460'%3E%3Crect x='150' y='-160' width='800' height='560' rx='150' fill='none' stroke='%23F2F4FA' stroke-opacity='.55' stroke-width='2.4' stroke-linecap='round' stroke-dasharray='0 10'/%3E%3Crect x='110' y='-200' width='880' height='640' rx='190' fill='none' stroke='%23F2F4FA' stroke-opacity='.3' stroke-width='1.8' stroke-linecap='round' stroke-dasharray='0 8'/%3E%3C/svg%3E") right top / 100% 100% no-repeat;
+  -webkit-mask-image: linear-gradient(to left, #000 55%, transparent);
+  mask-image: linear-gradient(to left, #000 55%, transparent);
+}
+
+/* Fondos de sección sin manchas (reemplazan los radial-gradient).
+   .pb-stair · P4 "escalera de píxeles": ocho peldaños cuadrados que suben hacia el borde derecho, con el mismo recorte
+   escalonado que la tarjeta. Plano, estático y sin máscara radial; el padre lo recorta (overflow: clip). */
+.pb-stair {
+  --st: 48px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: var(--pb-stair-fill, rgba(45, 79, 196, 0.22));
+  /* El pie se desvanece (sin corte seco contra la sección siguiente); los peldaños de arriba quedan nítidos. */
+  -webkit-mask-image: linear-gradient(to top, transparent, #000 120px);
+  mask-image: linear-gradient(to top, transparent, #000 120px);
+  clip-path: polygon(
+    100% 100%,
+    100% calc(100% - 8 * var(--st)),
+    calc(100% - 1 * var(--st)) calc(100% - 8 * var(--st)),
+    calc(100% - 1 * var(--st)) calc(100% - 7 * var(--st)),
+    calc(100% - 2 * var(--st)) calc(100% - 7 * var(--st)),
+    calc(100% - 2 * var(--st)) calc(100% - 6 * var(--st)),
+    calc(100% - 3 * var(--st)) calc(100% - 6 * var(--st)),
+    calc(100% - 3 * var(--st)) calc(100% - 5 * var(--st)),
+    calc(100% - 4 * var(--st)) calc(100% - 5 * var(--st)),
+    calc(100% - 4 * var(--st)) calc(100% - 4 * var(--st)),
+    calc(100% - 5 * var(--st)) calc(100% - 4 * var(--st)),
+    calc(100% - 5 * var(--st)) calc(100% - 3 * var(--st)),
+    calc(100% - 6 * var(--st)) calc(100% - 3 * var(--st)),
+    calc(100% - 6 * var(--st)) calc(100% - 2 * var(--st)),
+    calc(100% - 7 * var(--st)) calc(100% - 2 * var(--st)),
+    calc(100% - 7 * var(--st)) calc(100% - 1 * var(--st)),
+    calc(100% - 8 * var(--st)) calc(100% - 1 * var(--st)),
+    calc(100% - 8 * var(--st)) 100%
+  );
+}
+
+/* .pb-dotfield · campo de puntos finos del titular, reutilizable. Por defecto se concentra en los dos lados (como en
+   Inicio); --right (P3, preparado) y --left lo cargan hacia un solo lado con un degradado lineal. Sobre papel, en tinta. */
+.pb-dotfield {
+  /* Máscara = desvanecido vertical en los dos extremos (sin cortes al borde de la sección) × desvanecido lateral. */
+  --pb-dotfield-x: linear-gradient(to right, #000, transparent 30%, transparent 70%, #000);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle, var(--pb-dotfield-ink, rgba(242, 244, 250, 0.62)) 0.8px, transparent 1.3px) 0 0 / 8px 8px;
+  opacity: var(--pb-dotfield-opacity, 0.5);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 200px, #000 calc(100% - 200px), transparent), var(--pb-dotfield-x);
+  mask-image: linear-gradient(to bottom, transparent, #000 200px, #000 calc(100% - 200px), transparent), var(--pb-dotfield-x);
+  -webkit-mask-composite: source-in;
+  mask-composite: intersect;
+}
+
+.pb-dotfield--right {
+  --pb-dotfield-x: linear-gradient(100deg, transparent 30%, #000 100%);
+}
+
+.pb-dotfield--left {
+  --pb-dotfield-x: linear-gradient(260deg, transparent 30%, #000 100%);
+}
+
+.pb-on-light .pb-dotfield {
+  --pb-dotfield-ink: rgba(19, 32, 90, 0.5);
+  --pb-dotfield-opacity: 0.35;
+}
+
+@media (max-width: 820px) {
+  .pb-stair {
+    --st: 28px;
+  }
+}
+
+.pb-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Siempre al final: todo visible y quieto. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

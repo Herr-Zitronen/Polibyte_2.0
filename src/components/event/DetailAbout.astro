@@ -1,0 +1,40 @@
+---
+// "Sobre el evento" (cuerpo Markdown) y datos clave (design/EventoDetalle.dc.html #sobre).
+import type { Fact } from '../../lib/event-detail';
+import Card from '../Card.astro';
+
+interface Props {
+  pitch?: string | undefined;
+  summary: string;
+  facts: Fact[];
+}
+
+const { pitch, summary, facts } = Astro.props;
+// PR B: sin cuerpo Markdown no se pinta un .pb-dbody vacío.
+const body = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
+---
+
+<section id="sobre" data-nav="Sobre el evento" class="pb-dabout">
+  <div class="pb-dabout__bg" aria-hidden="true"><span class="pb-stair"></span><span class="pb-dotfield pb-dotfield--left"></span></div>
+  <div class="pb-container pb-dabout__wrap">
+    <div class="pb-dgrid">
+      <div class="pb-dabout__text">
+        <span class="pb-dlabel">sobre el evento</span>
+        <h2 class="pb-dabout__lead">{pitch ?? summary}</h2>
+        {body && <div class="pb-dbody" set:html={body} />}
+      </div>
+      <Card size="flush" class="pb-dfacts">
+        <dl>
+          {
+            facts.map((f) => (
+              <>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </>
+            ))
+          }
+        </dl>
+      </Card>
+    </div>
+  </div>
+</section>
