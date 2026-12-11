@@ -17,6 +17,7 @@ export const BOARD_ORDER = [
   "Vicepresidencia",
   "Secretaría",
   "Tesorería",
+  "Webmaster",
   "Dirección creativa",
 ] as const;
 

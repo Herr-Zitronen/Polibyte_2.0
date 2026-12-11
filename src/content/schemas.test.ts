@@ -48,9 +48,9 @@ describe('memberSchema', () => {
     expect(() => memberSchema(fakeImage).parse({ ...m, role: 'Jefe', period: '2026–2027' })).toThrow();
   });
 
-  it('la directiva 2026–2027 tiene Dirección creativa en lugar de Webmaster', () => {
-    expect(memberSchema(fakeImage).parse({ ...m, role: 'Dirección creativa', period: '2026–2027' }).role).toBe('Dirección creativa');
-    expect(() => memberSchema(fakeImage).parse({ ...m, role: 'Webmaster', period: '2026–2027' })).toThrow();
+  it('la directiva 2026–2027 tiene Webmaster y Dirección creativa', () => {
+    for (const role of ['Webmaster', 'Dirección creativa'])
+      expect(memberSchema(fakeImage).parse({ ...m, role, period: '2026–2027' }).role).toBe(role);
   });
 });
 

@@ -2,14 +2,21 @@
 import { expect, test } from "@playwright/test";
 
 type Box = { x: number; y: number; width: number; height: number };
-const boxes = async (
-  page: import("@playwright/test").Page,
-): Promise<[Box, Box, Box, Box, Box]> => {
+const boxes = async (page: import("@playwright/test").Page): Promise<Box[]> => {
   const cards = page.locator("#directiva .pb-mem");
-  await expect(cards).toHaveCount(5);
-  return (await Promise.all(
-    (await cards.all()).map(async (c) => (await c.boundingBox())!),
-  )) as [Box, Box, Box, Box, Box];
+  await expect(cards).toHaveCount(6);
+  return Promise.all((await cards.all()).map(async (c) => (await c.boundingBox())!));
+};
+const at = (b: Box[], i: number): Box => b[i]!;
+/** Filas por su y (±1 px), de arriba abajo. */
+const rows = (b: Box[]): Box[][] => {
+  const out: Box[][] = [];
+  for (const x of [...b].sort((p, q) => p.y - q.y)) {
+    const row = out.find((r) => Math.abs(r[0]!.y - x.y) <= 1);
+    if (row) row.push(x);
+    else out.push([x]);
+  }
+  return out;
 };
 
 test("orden por cargo", async ({ page }) => {
@@ -19,41 +26,30 @@ test("orden por cargo", async ({ page }) => {
     "Vicepresidencia",
     "Secretaría",
     "Tesorería",
+    "Webmaster",
     "Dirección creativa",
   ]);
 });
 
-test("1440: 3 arriba y 2 abajo centradas, todas del mismo tamaño", async ({
-  page,
-}) => {
+test("1440: dos filas de 3, todas del mismo tamaño", async ({ page }) => {
   test.skip(page.viewportSize()!.width !== 1440, "solo 1440");
   await page.goto("/equipo/");
   const b = await boxes(page);
   for (const x of b) {
-    expect(Math.abs(x.width - b[0].width)).toBeLessThanOrEqual(1);
-    expect(Math.abs(x.height - b[0].height)).toBeLessThanOrEqual(1);
+    expect(Math.abs(x.width - at(b, 0).width)).toBeLessThanOrEqual(1);
+    expect(Math.abs(x.height - at(b, 0).height)).toBeLessThanOrEqual(1);
   }
-  expect(Math.abs(b[1].y - b[0].y)).toBeLessThanOrEqual(1);
-  expect(Math.abs(b[2].y - b[0].y)).toBeLessThanOrEqual(1);
-  expect(b[3].y).toBeGreaterThan(b[0].y + b[0].height - 1);
-  expect(Math.abs(b[4].y - b[3].y)).toBeLessThanOrEqual(1);
-  const grid = (await page.locator("#directiva .pb-dir").boundingBox())!;
-  const bottomCenter = (b[3].x + b[4].x + b[4].width) / 2;
-  expect(
-    Math.abs(bottomCenter - (grid.x + grid.width / 2)),
-  ).toBeLessThanOrEqual(1);
+  expect(rows(b).map((r) => r.length)).toEqual([3, 3]);
+  // La segunda fila arranca alineada con la primera (sin desplazamiento de "fila incompleta").
+  expect(Math.abs(at(b, 3).x - at(b, 0).x)).toBeLessThanOrEqual(1);
 });
 
-test("390: dos por fila y la quinta centrada (PR B)", async ({ page }) => {
+test("390: dos por fila, tres filas completas (PR B)", async ({ page }) => {
   test.skip(page.viewportSize()!.width !== 390, "solo 390");
   await page.goto("/equipo/");
   const b = await boxes(page);
-  expect(Math.abs(b[0].y - b[1].y)).toBeLessThanOrEqual(1);
-  expect(Math.abs(b[2].y - b[3].y)).toBeLessThanOrEqual(1);
-  expect(b[2].y).toBeGreaterThan(b[0].y);
-  expect(b[4].y).toBeGreaterThan(b[2].y);
-  const grid = (await page.locator("#directiva .pb-dir").boundingBox())!;
-  expect(Math.abs(b[4].x + b[4].width / 2 - (grid.x + grid.width / 2))).toBeLessThanOrEqual(1);
+  expect(rows(b).map((r) => r.length)).toEqual([2, 2, 2]);
+  expect(Math.abs(at(b, 4).x - at(b, 0).x)).toBeLessThanOrEqual(1);
 });
 
 test("miembro sin foto: SVG de iniciales en pixel art con nombre accesible", async ({

@@ -26,7 +26,7 @@ Un archivo `.md` por persona (`directiva-1.md` … `directiva-5.md`, `tutor.md`)
 
 ```yaml
 ---
-role: Presidencia          # Presidencia | Vicepresidencia | Secretaría | Tesorería | Dirección creativa | Tutor
+role: Presidencia          # Presidencia | Vicepresidencia | Secretaría | Tesorería | Webmaster | Dirección creativa | Tutor
 name: 'Ana Pérez'          # obligatorio
 photo: ./ana-perez.jpg     # opcional (sin foto se muestran las iniciales)
 instagram: '@anaperez'     # opcional

@@ -1,6 +1,6 @@
 ---
 role: Tutor
-name: 'Ing. Gisel Katerine Bastidas Guacho, Mgs.'
+name: 'Ing. Gisel Bastidas, Mgs.'
 photo: ./tutor.webp
 title: Docente de Software y Telemática
 faculty: Facultad de Informática y Electrónica

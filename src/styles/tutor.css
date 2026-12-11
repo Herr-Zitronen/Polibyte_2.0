@@ -23,12 +23,14 @@
   display: grid;
   grid-template-columns: 300px minmax(0, 1fr);
   gap: 24px;
-  align-items: end;
+  /* Joel (2026-12-10): foto y texto alineados arriba (con end, la foto quedaba más baja que el nombre). */
+  align-items: start;
 }
 
 .pb-tutor-photo {
   position: relative;
-  aspect-ratio: 4 / 5;
+  /* Cuadrada, como las fotos de la directiva. */
+  aspect-ratio: 1 / 1;
   /* Foto inset: la tarjeta pone el padding; recorte de 4 px, concéntrico con los 8 px de la tarjeta. */
   --s: 4px;
   clip-path: var(--pb-shape-flat);
