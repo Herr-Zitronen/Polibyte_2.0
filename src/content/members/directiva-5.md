@@ -1,7 +1,8 @@
 ---
-role: Webmaster
-name: '[Nombre 5]'
+role: Dirección creativa
+name: Gregori Hernandez
 photo: ./directiva-5.webp
-instagram: '@polibyte'
+instagram: '@grekooklr'
+github: https://github.com/grekooklr
 period: 2026–2027
 ---

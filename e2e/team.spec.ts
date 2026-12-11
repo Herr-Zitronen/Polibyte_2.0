@@ -19,7 +19,7 @@ test("orden por cargo", async ({ page }) => {
     "Vicepresidencia",
     "Secretaría",
     "Tesorería",
-    "Webmaster",
+    "Dirección creativa",
   ]);
 });
 

@@ -9,7 +9,7 @@ describe('findTutor', () => {
     expect(findTutor([m('Presidencia'), m('Tutor', { title: 'PhD' })])?.title).toBe('PhD');
   });
   it('sin tutor devuelve undefined (la sección no aparece)', () => {
-    expect(findTutor([m('Presidencia'), m('Webmaster')])).toBeUndefined();
+    expect(findTutor([m('Presidencia'), m('Dirección creativa')])).toBeUndefined();
   });
 });
 

@@ -17,7 +17,7 @@ export const BOARD_ORDER = [
   "Vicepresidencia",
   "Secretaría",
   "Tesorería",
-  "Webmaster",
+  "Dirección creativa",
 ] as const;
 
 export function boardMembers<T extends { role: string }>(members: T[]): T[] {

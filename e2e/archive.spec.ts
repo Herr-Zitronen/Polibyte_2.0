@@ -1,4 +1,6 @@
 // H5.4 · Archivo por año (DESIGN §5). Fixtures en /lab/archive.
+import { readdirSync, readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { expect, test } from '@playwright/test';
 
 test('encabezados de año en orden descendente', async ({ page }) => {
@@ -22,9 +24,18 @@ test('línea viva en cada año', async ({ page }) => {
   for (const y of await years.all()) await expect(y.locator(':scope > .pb-hl')).toHaveCount(1);
 });
 
-test('la página /eventos/ incluye el archivo', async ({ page }) => {
+// El archivo solo existe con eventos concluidos (sin ellos, /eventos/ no lo pinta). Se decide con el contenido real.
+const hasPastEvents = readdirSync(resolve(import.meta.dirname, '../src/content/events'))
+  .filter((f) => f.endsWith('.md'))
+  .some((f) => {
+    const d = readFileSync(resolve(import.meta.dirname, '../src/content/events', f), 'utf8').match(/^date:\s*(\S+)/m)?.[1];
+    return d !== undefined && new Date(`${d}T23:59:59-05:00`) < new Date();
+  });
+
+test('la página /eventos/ incluye el archivo si hay eventos concluidos (y si no, no lo pinta)', async ({ page }) => {
   await page.goto('/eventos/');
-  await expect(page.locator('#archivo .pb-year').first()).toBeVisible();
+  if (hasPastEvents) await expect(page.locator('#archivo .pb-year').first()).toBeVisible();
+  else await expect(page.locator('#archivo')).toHaveCount(0);
 });
 
 test('el año cabe en su columna sin tocar la línea vertical', async ({ page }) => {
