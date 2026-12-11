@@ -1,7 +1,8 @@
 // Fixtures de laboratorio para H5.2: proyectos del evento 'hack' de recap-fixtures.
 import type { ImageMetadata } from 'astro';
 import mobile from '../assets/backgrounds/fog.webp';
-import desktop from '../content/projects/kiroween-2026/polibyte-web.webp';
+// Captura de laboratorio (antes, la de un proyecto de KIROWEEN): vive aparte del contenido real.
+import desktop from '../assets/fixtures/showcase-desktop.webp';
 
 const base = {
   event: 'hack',
