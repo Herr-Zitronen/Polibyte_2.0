@@ -137,7 +137,7 @@ La fila seleccionada es un poco más clara, con brillo superior de 1px y sin bar
 
 ### 3.9 Barra superior
 
-**Menú de líneas lateral** (`SectionNav.astro`, 2026-12-10). Solo barras, sin texto, en el borde izquierdo (24 px) y centrado en vertical, una por cada `section[id][data-nav]` de la página (el nombre va en `data-nav` y en el `aria-label` del enlace). Línea de 2 px y 28 px: inactiva escalada a 16 px (`scaleX`) con opacidad 0.3; activa a 28 px con opacidad 1, en oro sobre secciones oscuras y tinta sobre claras; 300 ms ease-out. La activa la marca un IntersectionObserver con la franja central (`-45% 0px -45% 0px`). Los enlaces son anclas normales (Lenis las suaviza). Solo desde 1400 px, donde hay margen libre a la izquierda del contenido; con menos de dos secciones no se muestra.
+**Menú de líneas lateral** (`SectionNav.astro`, 2026-12-10). Solo barras, sin texto, en el borde izquierdo (24 px) y centrado en vertical, una por cada `section[id][data-nav]` de la página (el nombre va en `data-nav` y en el `aria-label` del enlace). Línea de 2 px y 28 px, una cada 24 px (zona clicable mínima de WCAG 2.2): inactiva escalada a 16 px (`scaleX`) con opacidad 0.3; activa a 28 px con opacidad 1, en oro sobre secciones oscuras y tinta sobre claras; 300 ms ease-out. La activa la marca un IntersectionObserver con la franja central (`-45% 0px -45% 0px`). Los enlaces son anclas normales (Lenis las suaviza). Solo desde 1400 px, donde hay margen libre a la izquierda del contenido; con menos de dos secciones no se muestra.
 
 - Fija arriba, de lado a lado, altura 0 en el flujo (no empuja la página).
 - Tres columnas: marca | club · eventos · equipo (centrado siempre) | unirme (botón primario pequeño). Sin numeración ni flechas; enlaces de 16 px / 600 (WOR-200).

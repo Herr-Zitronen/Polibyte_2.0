@@ -52,6 +52,10 @@ describe('SectionNav', () => {
     expect(css).toMatch(/\.pb-snav \{\s*display: none;/);
   });
 
+  it('cada enlace mide al menos 24 px de alto (WCAG 2.2, target-size), aunque la línea mida 2', () => {
+    expect(css).toMatch(/\.pb-snav a \{[^}]*padding: 11px 0;/);
+  });
+
   it('entre el grano (10) y la barra (20)', () => {
     const z = Number(css.match(/z-index: (\d+);/)?.[1]);
     expect(z).toBeGreaterThan(11);

@@ -22,10 +22,11 @@
     color: var(--pb-ink);
   }
 
-  /* Zona clicable de 10 px de alto por línea (2 px visibles + 4 px arriba y abajo): 8 px de aire entre líneas. */
+  /* Zona clicable de 24 px de alto por línea (2 px visibles + 11 px arriba y abajo), el mínimo de WCAG 2.2
+     (target-size): las líneas quedan cada 24 px. */
   .pb-snav a {
     display: block;
-    padding: 4px 0;
+    padding: 11px 0;
     border-radius: 2px;
   }
 
