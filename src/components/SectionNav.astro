@@ -1,0 +1,15 @@
+---
+// Menú de líneas lateral (DESIGN §3.9): solo barras, sin texto, en el borde izquierdo y centrado. Los enlaces los
+// arma src/scripts/section-nav.ts con las secciones que llevan data-nav. Sin JS, o con menos de dos secciones,
+// queda oculto. Solo se ve desde 1400 px, donde no tapa el texto.
+import '../styles/section-nav.css';
+---
+
+<nav class="pb-snav" aria-label="Secciones de la página" data-snav hidden></nav>
+
+<script>
+  import { initSectionNav } from '../scripts/section-nav';
+
+  const nav = document.querySelector<HTMLElement>('[data-snav]');
+  if (nav) initSectionNav(nav);
+</script>
