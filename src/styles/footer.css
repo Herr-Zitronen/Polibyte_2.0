@@ -5,6 +5,8 @@
   overflow: clip;
   background: #0d1438;
   color: #f2f4fa;
+  /* El wordmark queda sobre el indicador de inicio del iPhone (0 en escritorio). */
+  padding-bottom: env(safe-area-inset-bottom);
   /* F12: bajo el pliegue, el navegador no la pinta hasta que se acerca. */
 }
 
@@ -98,6 +100,13 @@
 @media (hover: hover) {
   .pb-lamp:hover .lit {
     opacity: 0.42;
+  }
+}
+
+/* En táctil, aire extra al final: la píldora de Safari flota encima y debajo se ve el pie difuminado. */
+@media (hover: none), (pointer: coarse) {
+  .pb-foot {
+    padding-bottom: calc(24px + env(safe-area-inset-bottom));
   }
 }
 
