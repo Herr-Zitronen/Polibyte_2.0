@@ -13,7 +13,15 @@ describe('vitrina de proyectos · guardia de contenido', () => {
 
   const published = events.filter((e) => /^showcase:\s*published\s*$/m.test(e.fm));
 
-  it('al menos un evento concluido tiene la vitrina publicada', () => {
+  // Joel (2026-12-10): sin vitrina por ahora, a propósito (no hay proyectos cargados). La guardia sigue valiendo
+  // en cuanto haya proyectos: si existen, algún evento concluido tiene que publicarlos.
+  const projectFiles = (dir: string): string[] =>
+    readdirSync(dir, { withFileTypes: true }).flatMap((d) =>
+      d.isDirectory() ? projectFiles(join(dir, d.name)) : d.name.endsWith('.md') ? [d.name] : [],
+    );
+  const hasProjects = existsSync(join(CONTENT, 'projects')) && projectFiles(join(CONTENT, 'projects')).length > 0;
+
+  it.runIf(hasProjects)('si hay proyectos cargados, al menos un evento concluido tiene la vitrina publicada', () => {
     const past = published.filter((e) => {
       const d = e.fm.match(/^date:\s*(\S+)/m)?.[1];
       return d && new Date(d) < new Date();

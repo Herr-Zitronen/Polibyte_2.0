@@ -47,6 +47,11 @@ describe('memberSchema', () => {
   it('rechaza cargos fuera de la lista', () => {
     expect(() => memberSchema(fakeImage).parse({ ...m, role: 'Jefe', period: '2026–2027' })).toThrow();
   });
+
+  it('la directiva 2026–2027 tiene Webmaster y Dirección creativa', () => {
+    for (const role of ['Webmaster', 'Dirección creativa'])
+      expect(memberSchema(fakeImage).parse({ ...m, role, period: '2026–2027' }).role).toBe(role);
+  });
 });
 
 describe('projectSchema', () => {

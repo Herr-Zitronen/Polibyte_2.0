@@ -92,7 +92,10 @@
 .pb-right {
   display: flex;
   align-items: center;
-  justify-self: end;
+  /* Ocupa toda su columna (alineado a la derecha): así el chip no puede salirse hacia el menú. */
+  justify-self: stretch;
+  justify-content: flex-end;
+  min-width: 0;
   gap: 10px;
 }
 
@@ -356,7 +359,10 @@
    y los dígitos suben por su ranura. */
 .pb-chip {
   display: none;
-  flex: none;
+  /* Joel (2026-12-10): con un título largo pisaba el menú. Como mucho la mitad de la columna; el título se corta con "…". */
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 50%;
   align-items: center;
   gap: 10px;
   height: 40px;
@@ -375,6 +381,16 @@
     visibility 0.4s,
     opacity 0.4s,
     transform 0.8s var(--pb-ease-out);
+}
+
+.pb-chip > :not(.pb-chip-t) {
+  flex: none;
+}
+
+.pb-chip-t {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .pb-chip .pb-chip-n {

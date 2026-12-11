@@ -93,6 +93,9 @@ test.describe('movimiento reducido', () => {
   test('captura de la sección', async ({ page }) => {
     await page.goto('/');
     await page.locator('#que-hacemos').scrollIntoViewIfNeeded();
+    // A 390 la sección es más alta que la pantalla: la captura se toma desplazando y la barra fija caía en otro
+    // sitio en cada toma ("two consecutive stable screenshots" nunca coincidían). La captura es de la sección.
+    await page.addStyleTag({ content: '.pb-hdr { visibility: hidden !important; }' });
     await expect(page.locator('#que-hacemos')).toHaveScreenshot('que-hacemos.png');
   });
 });

@@ -75,5 +75,6 @@ test('en /eventos/ el calendario va antes del archivo', async ({ page }) => {
   await page.goto('/eventos/');
   const ids = await page.locator('main > section[id]').evaluateAll((els) => els.map((e) => e.id));
   expect(ids.indexOf('calendario')).toBeGreaterThanOrEqual(0);
-  expect(ids.indexOf('calendario')).toBeLessThan(ids.indexOf('archivo'));
+  // Sin eventos concluidos no hay archivo (e2e/archive.spec.ts); si lo hay, va después.
+  if (ids.includes('archivo')) expect(ids.indexOf('calendario')).toBeLessThan(ids.indexOf('archivo'));
 });

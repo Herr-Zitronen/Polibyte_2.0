@@ -1,8 +1,9 @@
 ---
 role: Tutor
-name: '[Nombre del tutor]'
-title: '[Cargo docente]'
+name: 'Ing. Gisel Bastidas, Mgs.'
+photo: ./tutor.webp
+title: Docente de Software y Telemática
 faculty: Facultad de Informática y Electrónica
-about: '[Contenido de ejemplo] Acompaña al club.'
+about: Docente responsable del club PoliByte. Acompaña y guía al equipo en sus actividades y eventos.
 period: 2026–2027
 ---

@@ -17,6 +17,8 @@ const PAIRS: Record<string, string> = {
 /** Secciones condicionales (dependen de los datos): se aceptan si existen en su fixture de /lab/. */
 const FIXTURE: Record<string, string> = {
   recap: "/lab/recap/",
+  // Sin eventos concluidos /eventos/ no pinta el archivo (2026-12: aún no hay ninguno).
+  archivo: "/lab/archive/",
   destacados: "/lab/showcase/",
   cronograma: "/lab/event-detail/upcoming/",
   inscripcion: "/lab/event-detail/upcoming/",
