@@ -63,8 +63,16 @@ const speculation = JSON.stringify({
         document.addEventListener('prerenderingchange', () => document.documentElement.classList.remove('pb-prerender'), { once: true });
       }
       // PR C: si se llega por una transición de vista, la barra no repite su entrada (sigue quieta en pantalla).
+      // Oscurecido (transitions.css): la página nueva está tapada 500 ms. Sus animaciones de entrada esperan
+      // (pb-vt-wait) hasta que empieza a subir; si la transición se salta o termina antes, se sueltan igual.
       addEventListener('pagereveal', (e) => {
-        if (e.viewTransition) document.documentElement.classList.add('pb-vt-nav');
+        const vt = e.viewTransition;
+        if (!vt) return;
+        const root = document.documentElement;
+        const release = () => root.classList.remove('pb-vt-wait');
+        root.classList.add('pb-vt-nav', 'pb-vt-wait');
+        vt.ready.then(() => setTimeout(release, 500), release);
+        vt.finished.finally(release);
       });
     </script>
     {/* Pantalla de entrada (Intro.astro). Aquí, en <head> y en línea, para decidir antes del primer pintado.

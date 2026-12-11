@@ -177,9 +177,10 @@ describe('A4 · Lenis', () => {
 
 describe('A6 · transiciones entre páginas', () => {
   const css = read('src/styles/transitions.css');
-  it('cruce directo: la vieja no se funde, la nueva entra en 0.2 s', () => {
-    expect(css).toMatch(/::view-transition-old\(root\)\s*\{[^}]*animation:\s*none/);
-    expect(css).toMatch(/::view-transition-new\(root\)\s*\{[^}]*0\.2s/);
+  // Desde feat/transicion-oscura el detalle se prueba en tests/polish-vt-dark.test.ts.
+  it('oscurecido: la vieja sale en 400 ms, la nueva entra en 700 ms', () => {
+    expect(css).toMatch(/::view-transition-old\(root\)\s*\{[^}]*400ms/);
+    expect(css).toMatch(/::view-transition-new\(root\)\s*\{[^}]*700ms/);
   });
   it('el grano de página no se funde entre páginas', () => {
     expect(read('src/styles/glass.css')).toMatch(/\.pb-grain--page\s*\{[^}]*view-transition-name:\s*pb-grain/);
