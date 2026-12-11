@@ -53,3 +53,19 @@ test('el chip aparece en la barra al pasar el panel (solo ≥1180 px)', async ({
     await expect(chip).toBeHidden();
   }
 });
+
+test('el chip no pisa el menú: como mucho la mitad de su columna, título con "…" (≥1180 px)', async ({ page }) => {
+  test.skip(page.viewportSize()!.width < 1180, 'el chip solo existe desde 1180 px');
+  await page.goto('/');
+  const chip = page.locator('.pb-hdr .pb-chip');
+  test.skip((await chip.count()) === 0, 'sin próximo evento no hay chip');
+  await page.locator('#proximo').evaluate((el) => window.scrollTo({ top: el.getBoundingClientRect().bottom + window.scrollY + 50, behavior: 'instant' }));
+  await expect(chip).toBeVisible();
+  await expect(chip).toHaveCSS('transform', 'none', { timeout: 3000 });
+  const c = (await chip.boundingBox())!;
+  const nav = (await page.locator('.pb-hdr .pb-nav').boundingBox())!;
+  const right = (await page.locator('.pb-hdr .pb-right').boundingBox())!;
+  expect(c.x, 'el chip empieza después del menú').toBeGreaterThanOrEqual(nav.x + nav.width);
+  expect(c.width).toBeLessThanOrEqual(right.width / 2 + 1);
+  await expect(chip.locator('.pb-chip-t')).toHaveCSS('text-overflow', 'ellipsis');
+});
