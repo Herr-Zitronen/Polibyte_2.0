@@ -40,7 +40,7 @@ Este documento es la fuente de verdad visual. Las páginas de `design/` son el p
 
 Líneas sobre oscuro: `rgba(242,244,250,.25)` (separadores), `.45` (marcos), `.6`–`.7` (líneas principales).
 
-**Reglas del acento oro:** solo en el indicador de píxel (un comecocos de 7×7 cuyo gesto cuenta el estado del evento: mastica = próximo, boca abierta = por confirmar, boca cerrada = realizado), la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
+**Reglas del acento oro:** solo en el indicador de píxel (un comecocos de 7×7 cuyo gesto cuenta el estado del evento: mastica = próximo, boca abierta = por confirmar, boca cerrada = realizado), la etiqueta "Próximo", el número grande del detalle de evento, la celda actual del progreso, los cargos de la directiva, la línea activa del menú lateral sobre secciones oscuras y el núcleo del isotipo al pasar el mouse. Nunca en botones ni textos largos. Nunca como color de texto sobre papel.
 
 ### 2.2 Tipografía
 
@@ -138,6 +138,8 @@ La fila seleccionada es un poco más clara, con brillo superior de 1px y sin bar
 ### 3.9 Barra superior
 
 **Zonas seguras (iPhone, 2026-12-10).** `viewport-fit=cover`. La fila de la barra suma `env(safe-area-inset-top)` a su padding superior (16 px; 12 px en celular) y el desenfoque crece lo mismo, así que llega detrás de la hora sin ningún fondo nuevo. El menú móvil respeta la isla arriba y el indicador abajo. El pie suma `env(safe-area-inset-bottom)` (más 24 px solo en táctil). Los márgenes laterales usan `--pb-gutter-l/-r` (`max(--pb-gutter, inset)`) para no quedar bajo la muesca en horizontal. En escritorio y en casi todo Android, `env()` vale 0: nada cambia.
+
+**Menú de líneas lateral** (`SectionNav.astro`, 2026-12-10). Solo barras, sin texto, en el borde izquierdo (24 px) y centrado en vertical, una por cada `section[id][data-nav]` de la página (el nombre va en `data-nav` y en el `aria-label` del enlace). Línea de 2 px y 28 px, una cada 24 px (zona clicable mínima de WCAG 2.2): inactiva escalada a 16 px (`scaleX`) con opacidad 0.3; activa a 28 px con opacidad 1, en oro sobre secciones oscuras y tinta sobre claras; 300 ms ease-out. La activa la marca un IntersectionObserver con la franja central (`-45% 0px -45% 0px`). Los enlaces son anclas normales (Lenis las suaviza). Solo desde 1400 px, donde hay margen libre a la izquierda del contenido; con menos de dos secciones no se muestra.
 
 - Fija arriba, de lado a lado, altura 0 en el flujo (no empuja la página).
 - Tres columnas: marca | club · eventos · equipo (centrado siempre) | unirme (botón primario pequeño). Sin numeración ni flechas; enlaces de 16 px / 600 (WOR-200).

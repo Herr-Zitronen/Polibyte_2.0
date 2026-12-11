@@ -14,7 +14,7 @@ const { pitch, summary, facts } = Astro.props;
 const body = Astro.slots.has('default') ? (await Astro.slots.render('default')).trim() : '';
 ---
 
-<section id="sobre" class="pb-dabout">
+<section id="sobre" data-nav="Sobre el evento" class="pb-dabout">
   <div class="pb-dabout__bg" aria-hidden="true"><span class="pb-stair"></span><span class="pb-dotfield pb-dotfield--left"></span></div>
   <div class="pb-container pb-dabout__wrap">
     <div class="pb-dgrid">
