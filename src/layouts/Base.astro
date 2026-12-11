@@ -7,6 +7,7 @@ import SectionNav from '../components/SectionNav.astro';
 import Seo from '../components/Seo.astro';
 import Intro from '../components/Intro.astro';
 import { INTRO } from '../lib/intro';
+import { FADE_FLAG_MAX_AGE_MS } from '../lib/page-fade';
 import { assertContentIntegrity } from '../content/integrity';
 import '../styles/global.css';
 import '../styles/glass.css';
@@ -75,6 +76,35 @@ const speculation = JSON.stringify({
         vt.ready.then(() => setTimeout(release, 500), release);
         vt.finished.finally(release);
       });
+    </script>
+    {/* Táctil: oscurecido sin transición de vista (scripts/page-fade.ts, transitions.css). Si se llega con el clic
+         que bajó la página vieja al azul, la nueva se tapa desde el primer pintado y sube. pb-vt-wait pausa sus
+         entradas (y la propia subida) 100 ms: el rato en azul. La marca solo vale si es de hace un momento. */}
+    <script is:inline define:vars={{ FADE_MAX_AGE: FADE_FLAG_MAX_AGE_MS }}>
+      (() => {
+        const arrive = () => {
+          let t;
+          try {
+            t = sessionStorage.getItem('pb-fade');
+            sessionStorage.removeItem('pb-fade');
+          } catch {
+            return;
+          }
+          const age = Date.now() - Number(t);
+          if (!t || !(age >= 0 && age < FADE_MAX_AGE)) return;
+          if (!matchMedia('(hover: none), (pointer: coarse)').matches) return;
+          if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+          const root = document.documentElement;
+          const done = () => root.classList.remove('pb-fade-in');
+          root.classList.add('pb-vt-nav', 'pb-vt-wait', 'pb-fade-in');
+          setTimeout(() => root.classList.remove('pb-vt-wait'), 100);
+          addEventListener('animationend', (e) => e.animationName === 'pb-fade-reveal' && done());
+          setTimeout(done, 3000);
+        };
+        // Chrome Android pre-renderiza al tocar, antes de que el clic deje la marca: se decide al activarse.
+        if (document.prerendering) document.addEventListener('prerenderingchange', arrive, { once: true });
+        else arrive();
+      })();
     </script>
     {/* Pantalla de entrada (Intro.astro). Aquí, en <head> y en línea, para decidir antes del primer pintado.
          Una vez por visita (sessionStorage; cualquier página la da por vista), nunca con movimiento reducido
@@ -151,8 +181,10 @@ const speculation = JSON.stringify({
     <script>
       import { initFx } from '../scripts/fx';
       import { initLenis } from '../scripts/lenis';
+      import { initPageFade } from '../scripts/page-fade';
       initFx();
       initLenis();
+      initPageFade();
       // Panel de diagnóstico de fluidez: solo con ?diag (docs/SESSIONS.md). Nadie más descarga nada.
       if (new URLSearchParams(location.search).has('diag')) void import('../scripts/diag').then((m) => m.initDiag());
     </script>

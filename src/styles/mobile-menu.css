@@ -33,9 +33,9 @@
   padding: 0;
   overflow: auto;
   color: var(--pb-white);
-  /* F13 (WOR-99): fondo sólido, sin desenfoque del fondo. La hoja tapa toda la pantalla, así que el desenfoque
-     apenas se veía y costaba lo mismo que el de la barra. El grano propio de la hoja da la textura. */
-  background: rgba(15, 26, 77, 0.94);
+  /* F13 (WOR-99): sin desenfoque del fondo. Joel (2026-12-10): opaca y lisa como las tarjetas, sin grano. En Safari 26
+     la píldora de la barra toma el color de esta hoja fija; translúcida y con grano no coincidía y se veía un recuadro. */
+  background: var(--pb-navy-900);
   border: 0;
 }
 

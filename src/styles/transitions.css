@@ -107,14 +107,50 @@ html.lenis body {
   animation-play-state: paused !important;
 }
 
-/* Safari 26 (iOS): el fondo de ::view-transition es una capa fija y sólida que toca el borde inferior durante toda la
-   transición, y la píldora de la barra se quedaba sólida al llegar con un clic (en la primera carga, translúcida).
-   En táctil, sin fondo propio: el oscurecido sigue viéndose porque debajo de las capturas queda el lienzo de
-   <html>, que ya es azul marino (global.css). Con cursor, igual que antes. */
+/* Safari 26 (iOS): durante la transición, ::view-transition y sus capturas (old/new root) son una capa fija a pantalla
+   completa que toca el borde inferior 1,2 s, y la píldora de la barra se quedaba sólida al llegar con un clic (en la
+   primera carga, translúcida). Quitarle el fondo no bastó: el problema es la capa, no su color. En táctil no hay
+   transición entre páginas; el lienzo de <html> es azul marino (global.css), así que el cambio no destella en blanco.
+   Con cursor, el oscurecido sigue igual. */
 @media (hover: none), (pointer: coarse) {
-  ::view-transition {
-    background: none;
+  @view-transition {
+    navigation: none;
   }
+}
+
+/* Táctil: el mismo oscurecido, con una capa del documento en vez de la transición de vista (scripts/page-fade.ts).
+   No es fija: va en body (relative en táctil, glass.css) y cubre desde una pantalla por encima de la vista
+   (--pb-fade-top) hasta el final del documento. Con 100lvh quedaba una franja sin cubrir abajo en iOS 26 (la página
+   sigue tras la barra flotante); así cubre cualquier alto de pantalla y, sin alto fijo, no alarga la página.
+   Sobre el grano y las tarjetas (z 11), bajo la barra (z 20), que queda quieta encima.
+   La vieja baja en 400 ms y se navega a los 500; la nueva llega tapada, espera 100 ms (pb-vt-wait la pausa
+   junto con sus entradas, Base.astro) y sube en 700. */
+:is(html.pb-fade-out, html.pb-fade-in) body::before {
+  content: '';
+  position: absolute;
+  top: max(0px, calc(var(--pb-fade-top, 0px) - 100lvh));
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 15;
+  background: var(--pb-navy-950);
+  pointer-events: none;
+}
+
+html.pb-fade-out body::before {
+  animation: pb-fade-cover 400ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+html.pb-fade-in body::before {
+  animation: pb-fade-reveal 700ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pb-fade-cover {
+  from { opacity: 0; }
+}
+
+@keyframes pb-fade-reveal {
+  to { opacity: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -132,5 +168,9 @@ html.lenis body {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+
+  :is(html.pb-fade-out, html.pb-fade-in) body::before {
+    display: none;
   }
 }

@@ -206,8 +206,11 @@ describe('F11 · títulos de pestaña con pageTitle()', () => {
 
 describe('F13 · menú móvil sin backdrop-filter', () => {
   const menu = read('src/styles/mobile-menu.css');
-  it('la hoja usa fondo sólido rgba(15, 26, 77, 0.94) y no desenfoca', () => {
+  // Joel, 2026-12-10: opaca y lisa como las tarjetas. En Safari 26 la píldora de la barra toma el color de la
+  // hoja fija; con translucidez y grano encima no coincidía y se veía un recuadro.
+  it('la hoja usa el fondo opaco de las tarjetas (navy-900), sin grano y sin desenfoque', () => {
     expect(menu).not.toMatch(/backdrop-filter/);
-    expect(menu).toMatch(/\.pb-sheet\s*\{[^}]*background:\s*rgba\(15, 26, 77, 0\.94\)/);
+    expect(menu).toMatch(/\.pb-sheet\s*\{[^}]*background:\s*var\(--pb-navy-900\)/);
+    expect(read('src/components/MobileMenu.astro')).not.toMatch(/pb-grain/);
   });
 });
