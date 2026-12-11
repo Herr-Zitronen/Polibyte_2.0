@@ -14,7 +14,8 @@
   top: 0;
   right: 0;
   left: 0;
-  height: 92px;
+  /* Con viewport-fit=cover, el desenfoque llega también detrás de la hora y la Dynamic Island. */
+  height: calc(92px + env(safe-area-inset-top));
   pointer-events: none;
 }
 
@@ -79,7 +80,8 @@
   gap: 12px;
   max-width: var(--pb-container);
   margin: 0 auto;
-  padding: 16px var(--pb-gutter);
+  /* La fila baja bajo la Dynamic Island (env() vale 0 en escritorio y en casi todo Android). */
+  padding: calc(16px + env(safe-area-inset-top)) var(--pb-gutter-r) 16px var(--pb-gutter-l);
   view-transition-name: pb-header;
 }
 
@@ -409,7 +411,8 @@
 @media (max-width: 820px) {
   .pb-bar-in {
     grid-template-columns: minmax(0, 1fr) auto;
-    padding-block: 12px;
+    padding-top: calc(12px + env(safe-area-inset-top));
+    padding-bottom: 12px;
   }
 
   .pb-nav {

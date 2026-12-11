@@ -38,6 +38,10 @@
   /* §2.3 Layout */
   --pb-container: 1320px;
   --pb-gutter: 32px;
+  /* Margen lateral que nunca queda bajo la muesca del iPhone en horizontal (con viewport-fit=cover). En escritorio
+     y en casi todo Android, env() vale 0 y son iguales a --pb-gutter. */
+  --pb-gutter-l: max(var(--pb-gutter), env(safe-area-inset-left));
+  --pb-gutter-r: max(var(--pb-gutter), env(safe-area-inset-right));
   --pb-section-y: 116px;
 
   /* §3 Tarjeta E: borde de 2 px, esquinas escalonadas (8 px; 4 px las hijas y las planas) y padding propio
