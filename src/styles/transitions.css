@@ -119,17 +119,19 @@ html.lenis body {
 }
 
 /* Táctil: el mismo oscurecido, con una capa del documento en vez de la transición de vista (scripts/page-fade.ts).
-   No es fija: va en body (relative en táctil, glass.css), mide una ventana y se pone donde está la vista
-   (--pb-fade-top). Sobre el grano y las tarjetas (z 11), bajo la barra (z 20), que queda quieta encima.
+   No es fija: va en body (relative en táctil, glass.css) y cubre desde una pantalla por encima de la vista
+   (--pb-fade-top) hasta el final del documento. Con 100lvh quedaba una franja sin cubrir abajo en iOS 26 (la página
+   sigue tras la barra flotante); así cubre cualquier alto de pantalla y, sin alto fijo, no alarga la página.
+   Sobre el grano y las tarjetas (z 11), bajo la barra (z 20), que queda quieta encima.
    La vieja baja en 400 ms y se navega a los 500; la nueva llega tapada, espera 100 ms (pb-vt-wait la pausa
    junto con sus entradas, Base.astro) y sube en 700. */
 :is(html.pb-fade-out, html.pb-fade-in) body::before {
   content: '';
   position: absolute;
-  top: var(--pb-fade-top, 0px);
+  top: max(0px, calc(var(--pb-fade-top, 0px) - 100lvh));
   right: 0;
+  bottom: 0;
   left: 0;
-  height: 100lvh;
   z-index: 15;
   background: var(--pb-navy-950);
   pointer-events: none;

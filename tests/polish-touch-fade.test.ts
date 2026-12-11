@@ -13,10 +13,14 @@ const TOUCH = '(hover: none), (pointer: coarse)';
 describe('oscurecido entre páginas en táctil', () => {
   const layer = css.match(/:is\(html\.pb-fade-out, html\.pb-fade-in\) body::before \{([^}]*)\}/)?.[1] ?? '';
 
-  it('la capa es del documento, al alto de la ventana, nunca fija', () => {
+  // Con 100lvh quedaba una franja sin cubrir abajo en iOS 26 (la página sigue tras la barra flotante de Safari).
+  // Ahora va de una pantalla por encima de la vista hasta el final del documento: cubre cualquier alto de pantalla
+  // y no alarga la página (bottom: 0, sin alto fijo).
+  it('la capa es del documento y cubre desde encima de la vista hasta el final, nunca fija', () => {
     expect(layer).toMatch(/position: absolute;/);
-    expect(layer).toMatch(/top: var\(--pb-fade-top, 0px\);/);
-    expect(layer).toMatch(/height: 100lvh;/);
+    expect(layer).toMatch(/top: max\(0px, calc\(var\(--pb-fade-top, 0px\) - 100lvh\)\);/);
+    expect(layer).toMatch(/bottom: 0;/);
+    expect(layer).not.toMatch(/height:/);
     expect(layer).not.toMatch(/fixed/);
     expect(layer).toMatch(/background: var\(--pb-navy-950\);/);
     expect(layer).toMatch(/pointer-events: none;/);

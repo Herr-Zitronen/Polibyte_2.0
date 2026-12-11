@@ -22,7 +22,7 @@ export function initPageFade(): void {
     if (!url) return;
     e.preventDefault();
     leaving = true;
-    // La capa mide una ventana y se pone donde está la vista (no tapa todo el documento).
+    // La capa cubre desde una pantalla por encima de la vista hasta el final del documento (transitions.css).
     root.style.setProperty('--pb-fade-top', `${scrollY}px`);
     root.classList.add('pb-fade-out');
     try {
