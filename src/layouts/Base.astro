@@ -83,7 +83,7 @@ const speculation = JSON.stringify({
     <script is:inline define:vars={{ FADE_MAX_AGE: FADE_FLAG_MAX_AGE_MS }}>
       (() => {
         const arrive = () => {
-          let t = null;
+          let t;
           try {
             t = sessionStorage.getItem('pb-fade');
             sessionStorage.removeItem('pb-fade');
