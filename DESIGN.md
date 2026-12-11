@@ -206,7 +206,7 @@ Tapa el primer segundo, cuando el navegador decodifica el nevado, carga las fuen
 ### 4.1 Transiciones entre páginas
 
 View Transitions API nativa (`@view-transition { navigation: auto; }`), sin JS:
-- **A. Oscurecido** (decisión de Joel, 2026-12-10): la página vieja baja al azul marino `--pb-navy-950` en 400 ms (ease-in), se queda 100 ms y la nueva sube en 700 ms con `cubic-bezier(.22,1,.36,1)` (1.2 s en total). El azul es el fondo de `::view-transition`. La barra queda quieta encima (`pb-header`), el subrayado del menú se desliza al link nuevo (`pb-navcur`) y el grano de página tiene su propio nombre y no se funde. Mientras la página nueva está tapada, sus animaciones de entrada esperan (`pb-vt-wait`).
+- **A. Oscurecido** (decisión de Joel, 2026-12-10): la página vieja baja al azul marino `--pb-navy-950` en 400 ms (ease-in), se queda 100 ms y la nueva sube en 700 ms con `cubic-bezier(.22,1,.36,1)` (1.2 s en total). El azul es el fondo de `::view-transition` (en táctil, el lienzo de `html`: un fondo sólido en el pseudo dejaba sólida la píldora de Safari 26 al llegar con un clic). La barra queda quieta encima (`pb-header`), el subrayado del menú se desliza al link nuevo (`pb-navcur`) y el grano de página tiene su propio nombre y no se funde. Mientras la página nueva está tapada, sus animaciones de entrada esperan (`pb-vt-wait`).
 - **B.** El nombre del evento viaja de la lista/panel al título de su página de detalle (`view-transition-name: pb-evtitle`, **único por página**), durante los 1.2 s de la transición.
 - Con movimiento reducido: sin animación ni fondo azul (cambio instantáneo).
 - Las páginas pre-renderizadas (reglas de especulación) no corren sus animaciones de entrada hasta mostrarse.
