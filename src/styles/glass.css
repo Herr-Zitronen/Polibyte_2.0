@@ -134,6 +134,23 @@
   view-transition-name: pb-grain;
 }
 
+/* Safari 26 (iOS): un elemento fijo pegado al borde inferior hace que la píldora de la barra se pinte sólida en vez
+   de difuminar la página. En táctil, el grano se pega al documento: misma textura y misma capa, pero se desplaza
+   con el contenido. Sin view-transition-name: va dentro de la captura de la página, no como una del alto de todo
+   el documento. Con cursor sigue fijo a la ventana (F12). */
+@media (hover: none), (pointer: coarse) {
+  body {
+    position: relative;
+  }
+
+  .pb-grain--page {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    view-transition-name: none;
+  }
+}
+
 /* Secciones de vidrio con tarjetas: el contexto de apilamiento de la sección (isolation) y el de .pb-content (z 2) dejaban
    la tarjeta bajo el grano fijo (z 10) y el ruido se deslizaba sobre ella. Sin ellos, .pb-card (z 11) participa en el contexto de la
    página; el fondo sigue detrás porque va antes en el DOM y .pb-content queda posicionado sin z-index. */

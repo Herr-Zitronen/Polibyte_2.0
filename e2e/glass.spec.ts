@@ -13,7 +13,14 @@ test('una sola capa de grano por página: fija, decorativa, sobre el contenido y
   await expect(page.locator('.pb-grain:not(dialog .pb-grain)')).toHaveCount(1);
   await expect(grain).toHaveAttribute('aria-hidden', 'true');
   await expect(grain).toHaveCSS('pointer-events', 'none');
-  await expect(grain).toHaveCSS('position', 'fixed');
+  // Con cursor, fija a la ventana (F12). En táctil, pegada al documento: un fijo en el borde inferior vuelve sólida
+  // la píldora de Safari 26 (tests/polish-safari-pill.test.ts).
+  const touch = await page.evaluate(() => matchMedia('(hover: none), (pointer: coarse)').matches);
+  await expect(grain).toHaveCSS('position', touch ? 'absolute' : 'fixed');
+  if (touch) {
+    const [gh, dh] = await page.evaluate(() => [document.querySelector('.pb-grain--page')!.getBoundingClientRect().height, document.body.scrollHeight]);
+    expect(Math.abs(gh - dh)).toBeLessThanOrEqual(1);
+  }
   const zGrain = Number(await grain.evaluate((el) => getComputedStyle(el).zIndex));
   const zContent = Number(await sections.first().locator('.pb-content').evaluate((el) => getComputedStyle(el).zIndex));
   expect(zGrain).toBeGreaterThan(zContent);
