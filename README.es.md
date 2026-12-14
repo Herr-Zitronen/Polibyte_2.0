@@ -16,10 +16,8 @@
 
 </div>
 
-<!-- TODO(demo): reemplazar por la captura corta con movimiento cuando se grabe: docs/media/demo.webp -->
 <p align="center">
-  <img src="design/screens/Main-1440.webp" alt="Página de inicio de PoliByte en escritorio" width="72%">
-  <img src="design/screens/Main-390.webp" alt="Página de inicio de PoliByte en móvil" width="20%">
+  <img src="docs/media/demo.gif" alt="Recorrido por la página de inicio de PoliByte: portada, próximo evento, resumen de eventos y sección para unirse" width="760">
 </p>
 
 ## Lo más destacado

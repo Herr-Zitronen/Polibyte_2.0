@@ -16,10 +16,8 @@
 
 </div>
 
-<!-- TODO(demo): replace with the short motion capture once recorded: docs/media/demo.webp -->
 <p align="center">
-  <img src="design/screens/Main-1440.webp" alt="PoliByte home page on desktop" width="72%">
-  <img src="design/screens/Main-390.webp" alt="PoliByte home page on mobile" width="20%">
+  <img src="docs/media/demo.gif" alt="Scrolling through the PoliByte home page: hero, next event, events overview and join section" width="760">
 </p>
 
 ## Highlights
