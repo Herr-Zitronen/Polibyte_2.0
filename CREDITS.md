@@ -1,6 +1,6 @@
 # Créditos
 
-El código de este repositorio usa la licencia MIT (ver `LICENSE`). Las imágenes de esta lista no: cada una lleva su propia licencia.
+El código propio de este repositorio tiene todos los derechos reservados (ver `LICENSE`). Las imágenes y recursos de terceros de esta lista no: cada uno lleva su propia licencia.
 
 ## Foto del Chimborazo
 

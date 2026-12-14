@@ -13,9 +13,9 @@ const EMOJI = /\p{Extended_Pictographic}/u;
 const prose = (md: string) => md.replace(/```[\s\S]*?```/g, '');
 
 describe('Licencia', () => {
-  it('MIT a nombre del autor', () => {
+  it('All Rights Reserved a nombre del autor', () => {
     const license = read('LICENSE');
-    expect(license).toMatch(/^MIT License/);
+    expect(license).toMatch(/^All Rights Reserved/);
     expect(license).toMatch(/Copyright \(c\) 2026 Joel Guerrero/);
   });
 });
@@ -52,8 +52,8 @@ describe('Créditos de la foto del Chimborazo', () => {
     expect(existsSync(resolve(ROOT, 'assets/backgrounds/chimborazo-original.png'))).toBe(false);
   });
 
-  it('el README aclara que la licencia MIT no cubre la foto (LICENSE queda intacto para que GitHub lo reconozca)', () => {
-    expect(read('README.md')).toMatch(/MIT.*CREDITS\.md/);
+  it('el README aclara que la licencia no cubre la foto (LICENSE queda intacto)', () => {
+    expect(read('README.md')).toMatch(/All Rights Reserved.*CREDITS\.md/s);
   });
 });
 
