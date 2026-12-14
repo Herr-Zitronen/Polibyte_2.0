@@ -7,7 +7,7 @@
 [English](README.md) · [Español](README.es.md)
 
 [![CI](https://github.com/Herr-Zitronen/Polibyte_2.0/actions/workflows/ci.yml/badge.svg)](https://github.com/Herr-Zitronen/Polibyte_2.0/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: All Rights Reserved](https://img.shields.io/badge/license-All%20Rights%20Reserved-red.svg)](LICENSE)
 ![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
 ![TypeScript strict](https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white)
 ![Cloudflare Workers](https://img.shields.io/badge/Cloudflare-Workers-F38020?logo=cloudflare&logoColor=white)
@@ -84,7 +84,7 @@ Read [`CONTRIBUTING.md`](CONTRIBUTING.md). Security reports go through the priva
 
 ## License and credits
 
-Code is [MIT](LICENSE). The Chimborazo background images are derived from a CC BY-SA 4.0 photograph; see [`CREDITS.md`](CREDITS.md).
+Code is [All Rights Reserved](LICENSE) — no use, copy, or distribution without explicit permission. The Chimborazo background images are derived from a CC BY-SA 4.0 photograph; see [`CREDITS.md`](CREDITS.md).
 
 ## Author and contact
 
