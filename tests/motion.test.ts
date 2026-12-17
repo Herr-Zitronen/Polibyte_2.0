@@ -196,7 +196,7 @@ describe('F9 · iconos', () => {
 });
 
 describe('F11 · títulos de pestaña con pageTitle()', () => {
-  for (const p of ['index.astro', '404.astro', 'equipo/index.astro', 'eventos/index.astro', 'eventos/[slug].astro', 'unirme/index.astro'])
+  for (const p of ['index.astro', '404.astro', 'equipo/index.astro', 'eventos/index.astro', 'eventos/[slug].astro', '../components/join/JoinPage.astro'])
     it(`src/pages/${p} usa pageTitle`, () => {
       const src = read(`src/pages/${p}`);
       expect(src).toMatch(/from '[./]+lib\/page-title'/);

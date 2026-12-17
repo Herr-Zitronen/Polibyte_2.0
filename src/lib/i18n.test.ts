@@ -64,6 +64,6 @@ describe('diccionarios', () => {
     expect(keys(en).sort()).toEqual(keys(es).sort());
   });
   it('ningún texto queda vacío', () => {
-    for (const d of [es, en]) for (const k of keys(d)) expect(k.split('.').reduce<any>((a, c) => a[c], d)).not.toBe('');
+    for (const d of [es, en]) for (const k of keys(d)) expect(k.split('.').reduce<unknown>((a, c) => (a as Record<string, unknown>)[c], d)).not.toBe('');
   });
 });

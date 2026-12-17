@@ -4,18 +4,18 @@ import Button from '../Button.astro';
 import Card from '../Card.astro';
 import '../../styles/glass.css';
 import '../../styles/join.css';
+import { localeFromPath, localePath } from '../../lib/i18n';
+import { t } from '../../i18n';
 
-const steps = [
-  { n: '01', title: 'Llenas el formulario', text: 'Con tus datos y lo que te interesa construir.' },
-  { n: '02', title: 'Te sumamos al grupo', text: 'Te escribimos y te agregamos al grupo del club.' },
-  { n: '03', title: 'Asistes a tu primera reunión', text: 'Tu ingreso se concreta cuando asistes a las reuniones presenciales del club.' },
-];
+const locale = localeFromPath(Astro.url.pathname);
+const d = t(locale).join;
+const steps = d.steps.map((s, i) => ({ n: String(i + 1).padStart(2, '0'), ...s }));
 ---
 
-<section id="pasos" data-nav="Cómo es el ingreso" class="pb-section pb-on-light pb-join-steps" data-theme="light">
+<section id="pasos" data-nav={d.stepsNav} class="pb-section pb-on-light pb-join-steps" data-theme="light">
   <div class="pb-container">
     <div class="pb-join-steps__grid">
-      <h2 class="pb-join-steps__title" data-reveal>Cómo es el ingreso</h2>
+      <h2 class="pb-join-steps__title" data-reveal>{d.stepsNav}</h2>
       <ol class="pb-steps">
         {
           steps.map((s, i) => (
@@ -31,7 +31,7 @@ const steps = [
       </ol>
     </div>
     <div class="pb-join-steps__actions">
-      <Button variant="secondary" href="/">Volver al inicio</Button>
+      <Button variant="secondary" href={localePath('/', locale)}>{d.back}</Button>
     </div>
   </div>
 </section>

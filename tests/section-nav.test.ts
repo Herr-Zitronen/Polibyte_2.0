@@ -29,8 +29,8 @@ describe('SectionNav', () => {
       'components/team/TeamHero.astro': /id="top"[^>]*data-nav="Portada"/,
       'components/team/Board.astro': /id="directiva"[^>]*data-nav="Directiva"/,
       'components/team/Tutor.astro': /id="tutor"[^>]*data-nav="Tutor"/,
-      'components/join/JoinForm.astro': /id="top"[^>]*data-nav="Formulario"/,
-      'components/join/JoinSteps.astro': /id="pasos"[^>]*data-nav="Cómo es el ingreso"/,
+      'components/join/JoinForm.astro': /id="top"[^>]*data-nav=\{d\.formNav\}/,
+      'components/join/JoinSteps.astro': /id="pasos"[^>]*data-nav=\{d\.stepsNav\}/,
     };
     for (const [file, re] of Object.entries(labelled)) expect(read(file), file).toMatch(re);
   });

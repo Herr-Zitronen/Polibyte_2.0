@@ -17,7 +17,9 @@ export default defineConfig({
   site: SITE,
   output: 'static',
   trailingSlash: 'ignore',
-  integrations: [sitemap({ filter: isPublic })],
+  // i18n: español en la raíz, inglés en /en/ (solo las páginas traducidas; ver TRANSLATED_ROUTES en src/lib/i18n.ts).
+  i18n: { defaultLocale: 'es', locales: ['es', 'en'], routing: { prefixDefaultLocale: false } },
+  integrations: [sitemap({ filter: isPublic, i18n: { defaultLocale: 'es', locales: { es: 'es-EC', en: 'en-US' } } })],
   // CSS incrustado en el HTML: el sitio es pequeño (~12 KB comprimidos) y así el primer pintado
   // no espera 3 hojas que bloquean el render (Lighthouse, 4G simulado: H2.3).
   build: { inlineStylesheets: 'always' },
