@@ -1,0 +1,29 @@
+/* Selector de idioma: texto en mayúsculas, sin caja extra (solo hay dos botones en el sitio, DESIGN §3.1). */
+.pb-lang {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 44px;
+  padding-inline: 0.5rem;
+  font: 600 0.75rem/1 var(--pb-font-mono, ui-monospace, monospace);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  text-decoration: none;
+  opacity: 0.8;
+}
+.pb-lang:focus-visible {
+  opacity: 1;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+@media (hover: hover) {
+  .pb-lang:hover {
+    opacity: 1;
+    text-decoration: underline;
+    text-underline-offset: 0.3em;
+  }
+}
+.pb-sheet .pb-lang {
+  align-self: flex-start;
+  padding-inline: 0;
+}

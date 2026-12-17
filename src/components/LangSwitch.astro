@@ -1,0 +1,29 @@
+---
+// Selector de idioma (i18n). Solo aparece en páginas traducidas: enlaza a la misma página en el otro idioma.
+// El enlace lleva `lang` y `hreflang` del destino y su nombre en su propio idioma (WCAG 3.1.2).
+import { LOCALES, isTranslated, localeFromPath, localePath } from '../lib/i18n';
+import { t } from '../i18n';
+import '../styles/lang-switch.css';
+
+interface Props {
+  class?: string;
+}
+const { class: extra } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const other = LOCALES.find((l) => l !== locale)!;
+const d = t(locale);
+---
+
+{
+  isTranslated(Astro.url.pathname) && (
+    <a
+      class:list={['pb-lang', extra]}
+      href={localePath(Astro.url.pathname, other)}
+      lang={other}
+      hreflang={other}
+      aria-label={`${d.lang.switchTo} ${d.lang[other]}`}
+    >
+      <span aria-hidden="true">{other}</span>
+    </a>
+  )
+}

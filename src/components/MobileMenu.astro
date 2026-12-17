@@ -4,33 +4,39 @@
 // El botón que lo abre vive en Header.astro.
 import Button from './Button.astro';
 import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { localeFromPath, localePath } from '../lib/i18n';
+import { t } from '../i18n';
 import '../styles/glass.css';
 import '../styles/mobile-menu.css';
 
 // Sin "unirme" en la lista: abajo ya está el botón "Quiero unirme" (decisión de Joel, PR B).
+const locale = localeFromPath(Astro.url.pathname);
+const d = t(locale);
 const LINKS = [
-  { label: 'club', href: '/' },
-  { label: 'eventos', href: '/eventos/' },
-  { label: 'equipo', href: '/equipo/' },
+  { label: d.nav.club, href: '/' },
+  { label: d.nav.events, href: '/eventos/' },
+  { label: d.nav.team, href: '/equipo/' },
 ];
 ---
 
-<dialog id="pb-menu" class="pb-sheet" aria-modal="true" aria-label="Menú" data-menu>
+<dialog id="pb-menu" class="pb-sheet" aria-modal="true" aria-label={d.menu.label} data-menu>
   <div class="pb-sheet__top">
-    <Logo subtitle={false} />
-    <button type="button" class="pb-b2 sm" data-menu-close>cerrar</button>
+    <Logo subtitle={false} href={localePath('/', locale)} />
+    <button type="button" class="pb-b2 sm" data-menu-close>{d.menu.close}</button>
   </div>
-  <nav class="pb-sheet-nav" aria-label="Menú móvil">
+  <nav class="pb-sheet-nav" aria-label={d.menu.mobileNav}>
     {
       LINKS.map((l) => (
-        <a href={l.href}>
+        <a href={localePath(l.href, locale)}>
           {l.label}
         </a>
       ))
     }
   </nav>
+  <LangSwitch />
   <div class="pb-sheet__cta">
-    <Button variant="primary" href="/unirme/">Quiero unirme</Button>
+    <Button variant="primary" href={localePath('/unirme/', locale)}>{d.menu.cta}</Button>
   </div>
 </dialog>
 

@@ -7,6 +7,8 @@ import SectionNav from '../components/SectionNav.astro';
 import Seo from '../components/Seo.astro';
 import Intro from '../components/Intro.astro';
 import { INTRO } from '../lib/intro';
+import { localeFromPath } from '../lib/i18n';
+import { t } from '../i18n';
 import { FADE_FLAG_MAX_AGE_MS } from '../lib/page-fade';
 import { assertContentIntegrity } from '../content/integrity';
 import '../styles/global.css';
@@ -33,7 +35,8 @@ interface Props {
 
 await assertContentIntegrity();
 
-const { title, cover, description = 'PoliByte · Club de la Carrera de Software (ESPOCH)', noindex = false, header = true, intro = false } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const { title, cover, description = t(locale).seo.defaultDescription, noindex = false, header = true, intro = false } = Astro.props;
 // Prerender de la página siguiente (Chromium): la transición arranca con ella ya renderizada. Fuera /lab/.
 // perf/fluidez-real: 'conservative' pre-renderiza al pulsar el enlace, no al dejar el cursor encima (con
 // 'moderate' se pre-renderizaba una página entera en mitad del scroll si el puntero caía sobre un enlace).
@@ -47,7 +50,7 @@ const speculation = JSON.stringify({
 ---
 
 <!doctype html>
-<html lang="es" data-intro={intro ? '' : undefined}>
+<html lang={locale} data-intro={intro ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />

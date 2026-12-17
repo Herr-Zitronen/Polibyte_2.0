@@ -2,6 +2,7 @@
 // Metadatos por página (H9.1): título, descripción, canónica, Open Graph, Twitter, favicons y manifiesto.
 import { ogPages } from '../lib/og-pages';
 import { absoluteUrl, ogImagePath } from '../lib/seo';
+import { alternates, localeFromPath, ogLocale } from '../lib/i18n';
 
 interface Props {
   title: string;
@@ -11,6 +12,8 @@ const { title, description } = Astro.props;
 // `site` viene de astro.config (dominio definitivo pendiente: ver WOR-85).
 const site = Astro.site ?? Astro.url;
 const known = (await ogPages()).map((p) => p.slug);
+const locale = localeFromPath(Astro.url.pathname);
+const langs = alternates(Astro.url.pathname, site);
 const canonical = absoluteUrl(Astro.url.pathname, site);
 const image = absoluteUrl(ogImagePath(Astro.url.pathname, known), site);
 ---
@@ -19,7 +22,8 @@ const image = absoluteUrl(ogImagePath(Astro.url.pathname, known), site);
 <meta name="description" content={description} />
 <link rel="canonical" href={canonical} />
 <meta property="og:type" content="website" />
-<meta property="og:locale" content="es_EC" />
+<meta property="og:locale" content={ogLocale(locale)} />
+{langs.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)}
 <meta property="og:site_name" content="PoliByte" />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />

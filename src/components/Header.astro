@@ -2,16 +2,21 @@
 // Barra superior (DESIGN §3.9). El view-transition-name va en .pb-bar-in, nunca en un ancestro del blur.
 import Button from './Button.astro';
 import Logo from './Logo.astro';
+import LangSwitch from './LangSwitch.astro';
+import { localeFromPath, localePath, stripLocale } from '../lib/i18n';
+import { t } from '../i18n';
 import '../styles/header.css';
 import '../styles/mobile-menu.css';
 
+const locale = localeFromPath(Astro.url.pathname);
+const d = t(locale);
 const LINKS = [
-  { label: 'club', href: '/' },
-  { label: 'eventos', href: '/eventos/' },
-  { label: 'equipo', href: '/equipo/' },
+  { label: d.nav.club, href: '/' },
+  { label: d.nav.events, href: '/eventos/' },
+  { label: d.nav.team, href: '/equipo/' },
 ];
 
-const path = Astro.url.pathname.replace(/\/?$/, '/');
+const path = stripLocale(Astro.url.pathname).replace(/\/?$/, '/');
 const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
 ---
 
@@ -23,11 +28,11 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
   </div>
   <header class="pb-bar">
     <div class="pb-bar-in">
-      <Logo />
-      <nav class="pb-nav" aria-label="Principal">
+      <Logo href={localePath('/', locale)} />
+      <nav class="pb-nav" aria-label={d.nav.label}>
         {
           LINKS.map((l) => (
-            <a href={l.href} aria-current={isCurrent(l.href) ? 'page' : undefined}>
+            <a href={localePath(l.href, locale)} aria-current={isCurrent(l.href) ? 'page' : undefined}>
               {l.label}
             </a>
           ))
@@ -35,8 +40,9 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       </nav>
       <div class="pb-right">
         <slot name="chip" />
-        <Button variant="primary" size="sm" href="/unirme/" class="pb-join">unirme</Button>
-        <button type="button" class="pb-menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="pb-menu" data-menu-open>
+        <LangSwitch />
+        <Button variant="primary" size="sm" href={localePath('/unirme/', locale)} class="pb-join">{d.nav.join}</Button>
+        <button type="button" class="pb-menu-btn" aria-label={d.nav.openMenu} aria-expanded="false" aria-controls="pb-menu" data-menu-open>
           <span aria-hidden="true"></span>
         </button>
       </div>
