@@ -48,7 +48,7 @@ Flujo por historia:
 ## Prompt para abrir una sesión
 ```
 Lee CLAUDE.md, docs/SESSIONS.md y el issue WOR-XX de Linear (proyecto PoliByte 2.0).
-Crea la rama indicada en el issue desde staging. Escribe primero las pruebas y muéstrame que fallan
+Trabaja en la rama de este worktree; si no existe, créala desde staging. Escribe primero las pruebas y muéstrame que fallan
 (Vitest local; E2E/Lighthouse solo en GitHub Actions, nunca en mi laptop). Implementa hasta verde,
 refactoriza y abre el PR hacia staging. Pregúntame antes de cada push.
 Si la prueba depende de la fecha, usa fixtures con reloj fijo en /lab/ (no el contenido real).
