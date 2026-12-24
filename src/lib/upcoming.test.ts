@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { upcomingRows } from './upcoming';
+import { refreshDaysUntil, upcomingRows } from './upcoming';
 
 const now = new Date('2026-11-09T12:00:00-05:00');
 const d = (s: string) => new Date(`${s}T00:00:00-05:00`);
@@ -33,5 +33,35 @@ describe('upcomingRows', () => {
   it('typeLine, fecha corta y días restantes', () => {
     const [r] = upcomingRows([ev('a', d('2026-11-20'), { ally: 'GDG' })], now);
     expect(r).toMatchObject({ typeLine: 'Del club · con GDG', date: '20 nov 2026', big: '11', small: 'días para el 20 nov 2026' });
+  });
+});
+
+describe('refreshDaysUntil (en el navegador)', () => {
+  const el = (iso: string, text: string) => ({ dataset: { daysTo: iso } as DOMStringMap, textContent: text });
+  const target = d('2027-01-22').toISOString();
+
+  it('sustituye el número del build por los días que faltan hoy', () => {
+    const node = el(target, '32');
+    refreshDaysUntil([node], new Date('2026-12-24T12:00:00-05:00'));
+    expect(node.textContent).toBe('29');
+  });
+
+  it('cuenta días del calendario de Riobamba, no de la zona del visitante', () => {
+    const node = el(target, '32');
+    // 25 dic 03:00 UTC todavía es 24 dic en Riobamba.
+    refreshDaysUntil([node], new Date('2026-12-25T03:00:00Z'));
+    expect(node.textContent).toBe('29');
+  });
+
+  it('nunca muestra un número negativo si el evento ya pasó', () => {
+    const node = el(target, '2');
+    refreshDaysUntil([node], new Date('2027-01-25T12:00:00-05:00'));
+    expect(node.textContent).toBe('0');
+  });
+
+  it('cada fila con fecha lleva la fecha que lee el navegador', () => {
+    const [dated, tbd] = upcomingRows([ev('a', d('2027-01-22')), ev('x')], now);
+    expect(dated!.iso).toBe(target);
+    expect(tbd!.iso).toBeUndefined();
   });
 });
