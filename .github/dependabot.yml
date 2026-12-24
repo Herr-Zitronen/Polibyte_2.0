@@ -10,6 +10,10 @@ updates:
       day: monday
       timezone: America/Guayaquil
     open-pull-requests-limit: 3
+    # TypeScript 7 no es compatible con @astrojs/check ni typescript-eslint (PR #74).
+    ignore:
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
     commit-message:
       prefix: chore
       include: scope

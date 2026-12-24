@@ -25,8 +25,11 @@ Pure logic lives in `src/lib/` with its test next to it (`*.test.ts`). Component
 ## Checks
 
 ```bash
+npm run test    # unit tests
 npm run check   # types, lint and unit tests
 ```
+
+`npm run check` runs `astro check`, which is heavy. On a modest machine run only `npm run test` locally and let CI do the rest.
 
 Playwright (end-to-end, screenshots at 1440, 1000 and 390 px), axe and Lighthouse run in GitHub Actions on every pull request. Visual baselines are generated on Linux in CI.
 
