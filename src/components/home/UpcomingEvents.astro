@@ -14,9 +14,11 @@ import '../../styles/upcoming.css';
 
 interface Props {
   rows: UpcomingRow[];
+  /** false en el laboratorio: su fecha "de hoy" es fija y no debe recalcularse. */
+  live?: boolean;
 }
 
-const { rows } = Astro.props;
+const { rows, live = true } = Astro.props;
 const total = String(rows.length).padStart(2, '0');
 // PR B: si ningún evento tiene fecha todavía, el CTA no invita a inscribirse a algo sin fecha.
 const onlyTbd = rows.length > 0 && rows.every((r) => r.status === 'tbd');
@@ -62,7 +64,7 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
                 <span class="pb-tag">{r.typeLine}</span>
                 <p class="pb-dsum">{r.summary}</p>
                 <div class="pb-dcount">
-                  <span class="pb-dbig">{r.big}</span>
+                  <span class="pb-dbig" data-days-to={live ? r.iso : undefined}>{r.big}</span>
                   <span>{r.small}</span>
                 </div>
                 <div>
@@ -109,5 +111,7 @@ const layers = [-84, -70, -56, -42, -28, -14, 0];
 
 <script>
   import { initEventPicker } from '../../scripts/event-picker';
+  import { refreshDaysUntil } from '../../lib/upcoming';
   initEventPicker();
+  refreshDaysUntil(document.querySelectorAll<HTMLElement>('[data-days-to]'), new Date());
 </script>

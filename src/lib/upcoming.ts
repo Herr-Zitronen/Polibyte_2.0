@@ -25,6 +25,8 @@ export interface UpcomingRow {
   /** Días que faltan ("11") o "--". */
   big: string;
   small: string;
+  /** Fecha del evento en ISO; sin fecha no se define. */
+  iso?: string | undefined;
 }
 
 const DAY_MS = 86_400_000;
@@ -39,6 +41,11 @@ export function shortDate(d: Date): string {
 /** Días calendario (Riobamba) entre hoy y la fecha. */
 function daysUntil(d: Date, now: Date): number {
   return Math.round((Date.parse(localDay(d)) - Date.parse(localDay(now))) / DAY_MS);
+}
+
+/** El número del build envejece: el navegador lo recalcula con la fecha de `data-days-to`. */
+export function refreshDaysUntil(els: Iterable<Pick<HTMLElement, 'dataset' | 'textContent'>>, now: Date): void {
+  for (const el of els) el.textContent = String(Math.max(0, daysUntil(new Date(el.dataset['daysTo']!), now)));
 }
 
 /** Próximos con fecha (ascendente) y luego los "por confirmar"; máximo `max`. */
@@ -57,6 +64,7 @@ export function upcomingRows<T extends Row>(events: readonly T[], now: Date, max
       summary: e.summary,
       typeLine: typeLine(e),
       date,
+      iso: e.date?.toISOString(),
       status: e.date ? 'upcoming' : 'tbd',
       isNext: i === 0 && !!e.date,
       big: days === undefined ? '--' : String(days),
