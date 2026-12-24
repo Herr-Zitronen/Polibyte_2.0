@@ -37,13 +37,13 @@ Dónde corre cada prueba (para no congelar la laptop):
 | Lighthouse CI | — | ✅ |
 
 Flujo por historia:
-1. `git switch staging && git pull` → `git switch -c feat/hX.Y-nombre`.
+1. En Orca, crear un worktree nuevo (la base es `origin/staging`) con la rama `feat/nombre`. Sin Orca: `git switch staging && git pull` → `git switch -c feat/nombre`.
 2. **Rojo**: escribir las pruebas. Las unitarias se ven fallar localmente. Las E2E se escriben primero pero no se empujan solo para verlas fallar (cuesta una corrida completa).
 3. **Verde + refactor**: `npm run test` local; luego un único push + PR → Actions en verde.
 4. PR `feat/hX.Y-nombre → staging`; solo se puede unir con CI en verde. Al unir → despliegue a staging.
 5. Revisar en la URL de staging (capturas 1440/1000/390 en los artefactos de Actions).
 6. PR `staging → main` (puede agrupar varias historias). Al unir → producción.
-7. Borrar la rama (GitHub lo hace solo al unir el PR si se activa *Automatically delete head branches*).
+7. Borrar el worktree en Orca. GitHub borra la rama remota al unir el PR.
 
 ## Prompt para abrir una sesión
 ```
@@ -93,10 +93,5 @@ Si quieres más detalle: graba en DevTools → Performance una pasada por la zon
 | 6 | WOR-84 H2.4 → WOR-85 L1 |
 
 ## Estado actual
-- H0.1 (WOR-57) terminada: proyecto Astro + CI. Staging: https://staging-polibyte-site.der-zitronen-saft.workers.dev
-- Worker de Cloudflare: `polibyte-site` (producción: https://polibyte-site.der-zitronen-saft.workers.dev, solo desde `main`).
-- Las historias se trabajan en orden (ver tabla); el estado de cada una vive en su issue de Linear.
-
-## Pendiente del usuario
-- En GitHub: rama por defecto `main`; proteger `main` (solo PR desde `staging`, CI en verde).
-- Contenido real (ver issue WOR-85).
+- El sitio está publicado. Producción (solo desde `main`): https://polibyte-site.der-zitronen-saft.workers.dev. Revisión: https://staging-polibyte-site.der-zitronen-saft.workers.dev (Worker `polibyte-site`).
+- Las historias del lanzamiento (tabla de arriba) se trabajaron en ese orden; el estado de cada una y el trabajo nuevo viven en Linear.

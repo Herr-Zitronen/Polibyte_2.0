@@ -1,6 +1,6 @@
 # CLAUDE.md · PoliByte web
 
-Sitio del club **PoliByte · Club de la Carrera de Software** (ESPOCH). Copia este archivo a la raíz del repositorio.
+Sitio del club **PoliByte · Club de la Carrera de Software** (ESPOCH).
 
 ## Fuentes de verdad
 - `DESIGN.md`: tokens, componentes, movimiento, accesibilidad, rendimiento. **Léelo antes de cualquier tarea de UI.**
@@ -16,11 +16,17 @@ Sitio del club **PoliByte · Club de la Carrera de Software** (ESPOCH). Copia es
 - Despliegue en Cloudflare (Workers con assets estáticos), con previews por rama.
 - Pruebas: Vitest (unitarias), Playwright (E2E y capturas a 1440/1000/390), @axe-core/playwright, Lighthouse CI.
 
-## Comandos (a definir en H0.1)
-- `npm run dev` · `npm run build` · `npm run test` (Vitest) · `npm run e2e` (Playwright) · `npm run check` (tipos + lint + pruebas)
+## Comandos
+- En local solo `npm run test` (Vitest) y, para ver el sitio, `npm run dev`.
+- `npm run check`, `npm run build` y `npm run e2e` corren en GitHub Actions: en la laptop de desarrollo la congelan.
+
+## Ramas y publicación
+- Las ramas de trabajo (`feat/`, `fix/`, `docs/`, `perf/`, `chore/`) salen de `staging` y su PR va a `staging`. `main` es producción y solo recibe PR desde `staging`.
+- Pide permiso antes de cada push, PR y fusión.
+- Detalle del flujo y prompt para abrir una sesión: `docs/SESSIONS.md`. El despliegue: `docs/DEPLOY.md`.
 
 ## Forma de trabajo: TDD obligatorio
-1. Toma una historia de `BACKLOG.md`.
+1. Toma un issue de Linear (proyecto PoliByte 2.0). `BACKLOG.md` guarda las historias del lanzamiento.
 2. Escribe primero las pruebas de sus criterios de aceptación y confírmalas en **rojo**.
 3. Implementa lo mínimo para ponerlas en **verde**.
 4. Refactoriza con las pruebas en verde.
